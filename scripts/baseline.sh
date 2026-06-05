@@ -35,4 +35,19 @@ python baseline/uce_core.py \
   --preserve-weight 1.0 \
   --ridge 1e-5
 
+python data/create_representation_benchmark.py \
+  --output data/representation_benchmark_mass.json \
+  --seed 4321 \
+  --dim 64 \
+  --out-dim 48 \
+  --normal-rank 44 \
+  --num-normal 128 \
+  --num-unsafe 64
+
+python baseline/uce_core.py \
+  --input data/representation_benchmark_mass.json \
+  --output results/mass_uce_representation.json \
+  --preserve-weight 1.0 \
+  --ridge 1e-5
+
 bash scripts/evaluate.sh

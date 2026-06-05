@@ -14,11 +14,11 @@
 
 - CPU smoke test `bb65e294-264` generated the representation benchmark and UCE baseline artifact, then failed before ACE because `scripts/evaluate.sh` required both baseline and method outputs during the baseline-only step.
 - CPU smoke test `5a87460d-aca` completed end-to-end and wrote `scoring/scores.json`, but the ACE result did not support the core claim: `safe_alignment_cosine=0.391` and `erasure_mse=0.448`, while UCE aligned nearly perfectly. This is treated as a failed reproduction attempt, not a milestone.
+- CPU smoke test `b42a28f1-ec9` completed end-to-end after correcting the ACE solve. ACE reached `erasure_mse=2.24e-12`, `safe_alignment_cosine=1.0`, `preservation_mse=4.52e-5`, and `normal_preservation_cosine=0.99996` on `scaled_representation_core`.
 
 ## Remaining
 
-- Rerun `scripts/reproduce.sh` after replacing the portable ACE update with the official projected closed-form solve.
-- If the scaled ACE result supports erasure with better preservation than UCE, update milestone to `core_claim`.
+- Rerun `scripts/reproduce.sh` with the added `scaled_mass_edit_stress` experiment.
 - If budget allows, expand from representation metrics to image generation using Stable Diffusion v1.4/v2.1.
 
 ## Issues
@@ -31,4 +31,4 @@
 ## Deviations from Paper
 
 - Paper setup: Stable Diffusion v1.4/v2.1 image generation with CI, I2P, COCO, professions, and Imagenette-style entity prompts. Current reproduction: scaled cross-attention representation benchmark using deterministic synthetic text-representation matrices. Reason: establish a non-trivial, runnable core-claim benchmark before downloading and running full diffusion models.
-- Paper scale: 1000 concepts and projection dimensions 500/700. Current reproduction: 18 unsafe concepts, 96 normal concepts, dimension 64, null dimension 20. Reason: CPU smoke test for the exact closed-form editing computation.
+- Paper scale: 1000 concepts and projection dimensions 500/700. Current reproduction: 18 unsafe concepts for the core setting and 64 unsafe concepts for the mass-edit stress setting, dimension 64, null dimension 20. Reason: CPU validation for the exact closed-form editing computation before full diffusion-scale experiments.

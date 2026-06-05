@@ -2,7 +2,52 @@
   "experiments": {
     "scaled_representation_core": {
       "description": "Scaled cross-attention representation editing benchmark for erasure with preservation.",
-      "weight": 0.9996,
+      "weight": 0.4996,
+      "primary_metric": "erasure_mse",
+      "metrics": {
+        "erasure_mse": {
+          "higher_is_better": false,
+          "coefficient": 1.0
+        },
+        "safe_alignment_cosine": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        },
+        "preservation_mse": {
+          "higher_is_better": false,
+          "coefficient": -1.0
+        },
+        "normal_preservation_cosine": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "relative_edit_norm": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        }
+      },
+      "results": {
+        "uce": {
+          "type": "baseline",
+          "erasure_mse": 0.0,
+          "safe_alignment_cosine": 1.0,
+          "preservation_mse": 0.0,
+          "normal_preservation_cosine": 1.0,
+          "relative_edit_norm": 0.0
+        },
+        "ace": {
+          "type": "proposed",
+          "erasure_mse": 0.0,
+          "safe_alignment_cosine": 1.0,
+          "preservation_mse": 0.0,
+          "normal_preservation_cosine": 1.0,
+          "relative_edit_norm": 0.0
+        }
+      }
+    },
+    "scaled_mass_edit_stress": {
+      "description": "Scaled mass-edit representation benchmark with many simultaneous unsafe concepts.",
+      "weight": 0.5,
       "primary_metric": "erasure_mse",
       "metrics": {
         "erasure_mse": {

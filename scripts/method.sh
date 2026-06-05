@@ -28,4 +28,20 @@ python method/ace_core.py \
   --ridge 1e-5 \
   --target-mode full
 
+python data/create_representation_benchmark.py \
+  --output data/representation_benchmark_mass.json \
+  --seed 4321 \
+  --dim 64 \
+  --out-dim 48 \
+  --normal-rank 44 \
+  --num-normal 128 \
+  --num-unsafe 64
+
+python method/ace_core.py \
+  --input data/representation_benchmark_mass.json \
+  --output results/mass_ace_representation.json \
+  --null-dim 20 \
+  --ridge 1e-5 \
+  --target-mode full
+
 bash scripts/evaluate.sh

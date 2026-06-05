@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -30,5 +30,10 @@
 - ACE did not support the core claim on that run (`erasure_mse=0.448`, `safe_alignment_cosine=0.391`), so no milestone above `none` is claimed.
 - Replaced the portable ACE update with the official projected closed-form solve and prepared a rerun.
 
+### [2026-06-05 09:05] - core_claim
+- CPU smoke job `b42a28f1-ec9` completed end-to-end after the ACE solve correction.
+- ACE achieved near-perfect unsafe-to-safe alignment and near-perfect normal preservation on `scaled_representation_core`.
+- Added a second mass-edit stress experiment and prepared a CPU rerun to test an additional setting.
+
 ## Stop Justification
-- Not stopped. A revised CPU test job is being submitted after correcting the ACE update.
+- Not stopped. A CPU test job is being submitted for `scaled_mass_edit_stress` to push beyond the minimum core claim.

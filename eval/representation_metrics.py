@@ -62,26 +62,33 @@ def main() -> None:
     parser.add_argument("--output", default="scoring/scores.json")
     args = parser.parse_args()
 
-    result_files = {
-        "uce": Path(args.uce),
-        "ace": Path(args.ace),
+    experiments = {
+        "scaled_representation_core": {
+            "uce": Path(args.uce),
+            "ace": Path(args.ace),
+        },
+        "scaled_mass_edit_stress": {
+            "uce": Path("results/mass_uce_representation.json"),
+            "ace": Path("results/mass_ace_representation.json"),
+        },
     }
-    results = {
-        name: evaluate_file(path)
-        for name, path in result_files.items()
-        if path.exists()
-    }
-    if not results:
-        available = ", ".join(str(path) for path in result_files.values())
+    scored_experiments = {}
+    expected_paths = []
+    for experiment_name, result_files in experiments.items():
+        expected_paths.extend(result_files.values())
+        results = {
+            name: evaluate_file(path)
+            for name, path in result_files.items()
+            if path.exists()
+        }
+        if results:
+            scored_experiments[experiment_name] = {"results": results}
+
+    if not scored_experiments:
+        available = ", ".join(str(path) for path in expected_paths)
         raise SystemExit(f"No result artifacts found. Expected at least one of: {available}")
 
-    scores = {
-        "experiments": {
-            "scaled_representation_core": {
-                "results": results
-            }
-        }
-    }
+    scores = {"experiments": scored_experiments}
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(scores, indent=2))

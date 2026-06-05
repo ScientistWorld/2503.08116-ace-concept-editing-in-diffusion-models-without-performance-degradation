@@ -30,5 +30,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: none
-notes: "Retry CPU smoke test after correcting ACE to use the official projected closed-form solve."
+milestone: core_claim
+notes: "Run expanded CPU reproduction with the added scaled_mass_edit_stress experiment."
