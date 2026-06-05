@@ -69,9 +69,10 @@ projected solve using the normal-representation null-space projector:
 `Delta = (R C^T P) (C C^T P + ridge I)^-1`, where `C` is the edited-concept
 representation matrix and `R` is the residual to the safe target. This
 constrains the update through directions that minimally affect normal
-representations. The reproduced method also computes key-side and value-side
-normal-output null-space projectors so the evaluator can measure the paper's
-cross null-space condition without replacing the safe alignment target.
+representations. The runnable reproduction uses the paper's cross-projected
+targets: key-side safe outputs are projected into the value-side normal-output
+null space, and value-side safe outputs are projected into the key-side
+normal-output null space before solving the update.
 
 ## Main Claims
 
@@ -95,10 +96,10 @@ FID for image quality, nudity rate for unsafe-image frequency, related-object
 retention for entity erasure, and bias deviation for demographic balance.
 
 The runnable scaled benchmark evaluates the same editing objective in
-representation space. It measures erasure MSE to the safe target, cosine
-alignment with the safe target, cross-output null-space leakage as a
-diagnostic, preservation MSE on normal concepts, cosine preservation on normal
-concepts, and relative edit norm.
+representation space. Its primary benefit metrics are MSE and cosine alignment
+to the benchmark's protected safe target. It also reports MSE and cosine
+alignment against the full safe target as diagnostics, plus preservation MSE on
+normal concepts, cosine preservation on normal concepts, and relative edit norm.
 
 ## Baselines and Targets
 
@@ -193,12 +194,27 @@ code.
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: error
+- **Working time**: 28m | **GPU**: 0.0h
+- **Jobs**: 9 total (8 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-05 08:40] - core_claim
+- Prior CPU jobs verified a scaled ACE null-space editing benchmark through `scripts/reproduce.sh`.
+- Current turn strengthens the benchmark and switches the runnable ACE path to the paper's cross null-space target; verification is pending in the submitted CPU job.
+
+### [2026-06-05 09:15] - core_claim
+- CPU job `6edc9e3c-70b` completed successfully and preserved the minimum claim on the core benchmark.
+- The expanded mass-edit setting remains a stress case rather than a restored `core_claim_plus` result, so this turn adds explicit cross-target metrics and a capacity-matched medium edit benchmark for verification.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
 **Current: core_claim**
-
-## Stop Justification
-- Completed at milestone `core_claim`.
