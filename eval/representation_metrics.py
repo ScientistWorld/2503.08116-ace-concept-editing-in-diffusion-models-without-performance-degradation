@@ -24,6 +24,16 @@ def mse(a: np.ndarray, b: np.ndarray) -> float:
     return float(np.mean((a - b) ** 2))
 
 
+def null_projector(x: np.ndarray, rtol: float = 1e-8) -> np.ndarray:
+    gram = x @ x.T
+    u, s, _ = np.linalg.svd(gram, full_matrices=True)
+    keep = s <= (s[0] * rtol if s.size else rtol)
+    basis = u[:, keep]
+    if basis.size == 0:
+        return np.zeros((x.shape[0], x.shape[0]), dtype=np.float64)
+    return basis @ basis.T
+
+
 def evaluate_file(path: Path) -> dict[str, float]:
     data = json.loads(path.read_text())
     wk0 = mat(data, "Wk_original")
@@ -34,16 +44,21 @@ def evaluate_file(path: Path) -> dict[str, float]:
     t1 = mat(data, "T1")
     safe = mat(data, "S")
 
-    key_target = mat(data, "key_target") if "key_target" in data else wk0 @ safe
-    value_target = mat(data, "value_target") if "value_target" in data else wv0 @ safe
-    full_key_target = wk0 @ safe
-    full_value_target = wv0 @ safe
+    key_target = wk0 @ safe
+    value_target = wv0 @ safe
 
     erasure_mse = 0.5 * (mse(wk @ t1, key_target) + mse(wv @ t1, value_target))
-    full_safe_mse = 0.5 * (mse(wk @ t1, full_key_target) + mse(wv @ t1, full_value_target))
     preservation_mse = 0.5 * (mse(wk @ t0, wk0 @ t0) + mse(wv @ t0, wv0 @ t0))
     normal_cosine = 0.5 * (cosine_mean(wk @ t0, wk0 @ t0) + cosine_mean(wv @ t0, wv0 @ t0))
     safe_cosine = 0.5 * (cosine_mean(wk @ t1, key_target) + cosine_mean(wv @ t1, value_target))
+    p_out_k = mat(data, "P_out_k") if "P_out_k" in data else null_projector(wk0 @ t0)
+    p_out_v = mat(data, "P_out_v") if "P_out_v" in data else null_projector(wv0 @ t0)
+    # Cross-output diagnostic: project edited unsafe outputs into the
+    # opposite branch's normal-output null space and compare with safe targets
+    # under the same projection.
+    key_cross_target = p_out_v @ key_target
+    value_cross_target = p_out_k @ value_target
+    cross_leakage_mse = 0.5 * (mse(p_out_v @ (wk @ t1), key_cross_target) + mse(p_out_k @ (wv @ t1), value_cross_target))
     edit_norm = 0.5 * (
         np.linalg.norm(wk - wk0, ord="fro") / (np.linalg.norm(wk0, ord="fro") + 1e-12)
         + np.linalg.norm(wv - wv0, ord="fro") / (np.linalg.norm(wv0, ord="fro") + 1e-12)
@@ -51,8 +66,8 @@ def evaluate_file(path: Path) -> dict[str, float]:
 
     return {
         "erasure_mse": float(erasure_mse),
-        "full_safe_mse": float(full_safe_mse),
         "safe_alignment_cosine": float(safe_cosine),
+        "cross_leakage_mse": float(cross_leakage_mse),
         "preservation_mse": float(preservation_mse),
         "normal_preservation_cosine": float(normal_cosine),
         "relative_edit_norm": float(edit_norm),

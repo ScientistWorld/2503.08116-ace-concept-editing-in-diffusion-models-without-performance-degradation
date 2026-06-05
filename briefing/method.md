@@ -18,11 +18,9 @@ projected solve using the normal-representation null-space projector:
 `Delta = (R C^T P) (C C^T P + ridge I)^-1`, where `C` is the edited-concept
 representation matrix and `R` is the residual to the safe target. This
 constrains the update through directions that minimally affect normal
-representations. The reproduced method uses cross-output target projection:
-key-side safe targets are projected with the value-side normal-output
-null-space projector, and value-side safe targets are projected with the
-key-side normal-output null-space projector, matching ACE's cross null-space
-projection step.
+representations. The reproduced method also computes key-side and value-side
+normal-output null-space projectors so the evaluator can measure the paper's
+cross null-space condition without replacing the safe alignment target.
 
 ## Main Claims
 

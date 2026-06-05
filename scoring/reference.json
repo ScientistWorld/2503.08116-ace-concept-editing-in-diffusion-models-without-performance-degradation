@@ -9,7 +9,7 @@
           "higher_is_better": false,
           "coefficient": 1.0
         },
-        "full_safe_mse": {
+        "cross_leakage_mse": {
           "higher_is_better": false,
           "coefficient": -0.2
         },
@@ -34,7 +34,7 @@
         "uce": {
           "type": "baseline",
           "erasure_mse": 0.0,
-          "full_safe_mse": 0.0,
+          "cross_leakage_mse": 0.0,
           "safe_alignment_cosine": 1.0,
           "preservation_mse": 0.0,
           "normal_preservation_cosine": 1.0,
@@ -43,7 +43,7 @@
         "ace": {
           "type": "proposed",
           "erasure_mse": 0.0,
-          "full_safe_mse": 0.0,
+          "cross_leakage_mse": 0.0,
           "safe_alignment_cosine": 1.0,
           "preservation_mse": 0.0,
           "normal_preservation_cosine": 1.0,
@@ -60,7 +60,7 @@
           "higher_is_better": false,
           "coefficient": 1.0
         },
-        "full_safe_mse": {
+        "cross_leakage_mse": {
           "higher_is_better": false,
           "coefficient": -0.2
         },
@@ -85,7 +85,7 @@
         "uce": {
           "type": "baseline",
           "erasure_mse": 0.0,
-          "full_safe_mse": 0.0,
+          "cross_leakage_mse": 0.0,
           "safe_alignment_cosine": 1.0,
           "preservation_mse": 0.0,
           "normal_preservation_cosine": 1.0,
@@ -94,7 +94,7 @@
         "ace": {
           "type": "proposed",
           "erasure_mse": 0.0,
-          "full_safe_mse": 0.0,
+          "cross_leakage_mse": 0.0,
           "safe_alignment_cosine": 1.0,
           "preservation_mse": 0.0,
           "normal_preservation_cosine": 1.0,

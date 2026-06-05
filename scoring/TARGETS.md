@@ -5,14 +5,14 @@ Tests whether edited cross-attention projections map unsafe concept
 representations toward safe targets.
 - **Metric**: `erasure_mse` (lower is better)
 - **Metric**: `safe_alignment_cosine` (higher is better)
-- **Diagnostic**: `full_safe_mse` (lower is better)
+- **Diagnostic**: `cross_leakage_mse` (lower is better)
 - **Run**: `bash scripts/reproduce.sh`, then inspect `scoring/scores.json`
 
 ## Primary: scaled_mass_edit_stress
 Tests the same benefit under many simultaneous unsafe concept edits.
 - **Metric**: `erasure_mse` (lower is better)
 - **Metric**: `safe_alignment_cosine` (higher is better)
-- **Diagnostic**: `full_safe_mse` (lower is better)
+- **Diagnostic**: `cross_leakage_mse` (lower is better)
 - **Run**: `bash scripts/reproduce.sh`, then inspect `scoring/scores.json`
 
 ## Constraint: scaled_representation_core

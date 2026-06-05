@@ -27,7 +27,8 @@
 - Official ACE-zero code has hard-coded author paths and stale README commands, so the runnable reproduction uses a portable implementation of the paper's equations while keeping the official code as provenance.
 - Fixed after `bb65e294-264`: baseline-only scoring should be valid because `scores.json` must include methods actually run, not force every method artifact to exist.
 - Fixed after `5a87460d-aca`: the portable ACE update used a projected-context least-squares variant that did not match the official closed-form solve. The method now applies `(R C^T P) (C C^T P + ridge I)^-1`.
-- Audit fix on 2026-06-05: `scripts/method.sh` previously ran ACE with unprojected safe targets. It now uses cross-output projected targets, and result artifacts save the exact key/value targets consumed by the independent evaluator.
+- Audit experiment `c6e723c6-65f`: forcing cross-output projected targets directly into the closed-form solve completed but did not support the claim (`safe_alignment_cosine=0.0`, mass-edit `erasure_mse=0.303`). This was treated as a failed variant, not a milestone.
+- Fixed after `c6e723c6-65f`: restored the official-code-style safe target solve and kept cross-output null-space behavior as an independent diagnostic metric computed in `eval/`.
 - No open blocking issues for the scaled representation reproduction after the pending CPU container smoke test.
 
 ## Deviations from Paper

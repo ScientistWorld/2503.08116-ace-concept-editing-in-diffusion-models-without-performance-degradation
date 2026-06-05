@@ -19,3 +19,7 @@
 ### [2026-06-05 08:27] - core_claim
 - Continuation audit found the runnable ACE script was not enabling the paper's cross null-space target projection.
 - Patched the method artifacts and evaluator to use saved key/value targets, and submitted a CPU container job to regenerate corrected core and mass-edit scores.
+
+### [2026-06-05 08:32] - core_claim
+- Job `c6e723c6-65f` showed the direct cross-projected target variant fails the scaled benchmark.
+- Restored the stable safe-target ACE solve and changed cross-output projection to an independent diagnostic before resubmitting.

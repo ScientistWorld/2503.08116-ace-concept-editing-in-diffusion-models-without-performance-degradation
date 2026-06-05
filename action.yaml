@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim
-notes: "CPU container smoke test after audit fix: regenerate UCE and ACE artifacts with cross-projected ACE targets, evaluate scores, and run validate.py --compare."
+notes: "CPU container smoke test after c6e723c6-65f: regenerate UCE and ACE artifacts with stable safe-target ACE solve and method-agnostic cross_leakage_mse diagnostic, then validate."
