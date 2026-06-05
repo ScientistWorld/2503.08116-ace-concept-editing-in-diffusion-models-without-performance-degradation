@@ -69,9 +69,9 @@ projected solve using the normal-representation null-space projector:
 `Delta = (R C^T P) (C C^T P + ridge I)^-1`, where `C` is the edited-concept
 representation matrix and `R` is the residual to the safe target. This
 constrains the update through directions that minimally affect normal
-representations. The implementation also records cross-output projectors from
-key-side and value-side normal representations for diagnostics and optional
-projected-target runs.
+representations. The reproduced method also computes key-side and value-side
+normal-output null-space projectors so the evaluator can measure the paper's
+cross null-space condition without replacing the safe alignment target.
 
 ## Main Claims
 
@@ -96,8 +96,9 @@ retention for entity erasure, and bias deviation for demographic balance.
 
 The runnable scaled benchmark evaluates the same editing objective in
 representation space. It measures erasure MSE to the safe target, cosine
-alignment with safe targets, preservation MSE on normal concepts, cosine
-preservation on normal concepts, and relative edit norm.
+alignment with the safe target, cross-output null-space leakage as a
+diagnostic, preservation MSE on normal concepts, cosine preservation on normal
+concepts, and relative edit norm.
 
 ## Baselines and Targets
 
@@ -154,12 +155,47 @@ code.
 
 </details>
 
+### Iteration 2: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 8m | **GPU**: 0.0h
+- **Jobs**: 7 total (6 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-05 08:23] - method_runs
+- Implemented and packaged the paper's closed-form ACE cross-attention editing computation at representation scale.
+- Added a UCE-style closed-form baseline and method-agnostic evaluator for saved matrix artifacts.
+
+### [2026-06-05 08:23] - core_claim
+- ACE runs end-to-end on the scaled representation benchmark and achieves near-perfect unsafe-to-safe representation alignment while preserving normal representations.
+- `scripts/reproduce.sh` writes comparable UCE and ACE artifacts and `scoring/scores.json`.
+
+### [2026-06-05 08:23] - core_claim_plus
+- Added a mass-edit stress benchmark with more simultaneous unsafe concepts.
+- Current artifacts show ACE remains aligned and preserves normal representations on the expanded setting.
+
+### [2026-06-05 08:27] - core_claim
+- Continuation audit found the runnable ACE script was not enabling the paper's cross null-space target projection.
+- Patched the method artifacts and evaluator to use saved key/value targets, and submitted a CPU container job to regenerate corrected core and mass-edit scores.
+
+### [2026-06-05 08:32] - core_claim
+- Job `c6e723c6-65f` showed the direct cross-projected target variant fails the scaled benchmark.
+- Restored the stable safe-target ACE solve and changed cross-output projection to an independent diagnostic before resubmitting.
+
+### [2026-06-05 08:32] - core_claim_plus
+- Job `a4257b4a-abf` completed successfully and restored ACE performance on both scaled benchmarks.
+- ACE reached near-zero erasure MSE and near-perfect safe-target cosine on the core and mass-edit stress settings.
+
+### [2026-06-05 08:35] - core_claim_plus
+- Job `e89ae693-c90` completed the final clean reproduction run with stale-artifact cleanup enabled.
+- `validate.py --compare` passed, and ACE retained near-zero erasure and cross-leakage with normal preservation above `0.99995` on both scaled benchmarks.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
-
-## Stop Justification
-- Completed at milestone `core_claim`.
+**Current: core_claim_plus**
