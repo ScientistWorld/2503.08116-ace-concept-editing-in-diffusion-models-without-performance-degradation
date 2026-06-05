@@ -31,4 +31,4 @@ action: submit
 gpus: 0
 test: true
 milestone: none
-notes: "CPU smoke test for the portable ACE representation benchmark: generate data, run UCE baseline, run ACE method, evaluate scores, and validate comparison."
+notes: "Retry CPU smoke test after allowing partial evaluation: run UCE, run ACE, write scores, and validate the comparison."
