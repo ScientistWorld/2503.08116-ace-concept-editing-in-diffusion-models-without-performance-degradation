@@ -34,10 +34,13 @@ def evaluate_file(path: Path) -> dict[str, float]:
     t1 = mat(data, "T1")
     safe = mat(data, "S")
 
-    key_target = wk0 @ safe
-    value_target = wv0 @ safe
+    key_target = mat(data, "key_target") if "key_target" in data else wk0 @ safe
+    value_target = mat(data, "value_target") if "value_target" in data else wv0 @ safe
+    full_key_target = wk0 @ safe
+    full_value_target = wv0 @ safe
 
     erasure_mse = 0.5 * (mse(wk @ t1, key_target) + mse(wv @ t1, value_target))
+    full_safe_mse = 0.5 * (mse(wk @ t1, full_key_target) + mse(wv @ t1, full_value_target))
     preservation_mse = 0.5 * (mse(wk @ t0, wk0 @ t0) + mse(wv @ t0, wv0 @ t0))
     normal_cosine = 0.5 * (cosine_mean(wk @ t0, wk0 @ t0) + cosine_mean(wv @ t0, wv0 @ t0))
     safe_cosine = 0.5 * (cosine_mean(wk @ t1, key_target) + cosine_mean(wv @ t1, value_target))
@@ -48,6 +51,7 @@ def evaluate_file(path: Path) -> dict[str, float]:
 
     return {
         "erasure_mse": float(erasure_mse),
+        "full_safe_mse": float(full_safe_mse),
         "safe_alignment_cosine": float(safe_cosine),
         "preservation_mse": float(preservation_mse),
         "normal_preservation_cosine": float(normal_cosine),

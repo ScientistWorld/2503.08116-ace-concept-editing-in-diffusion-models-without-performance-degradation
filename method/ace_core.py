@@ -89,6 +89,8 @@ def edit_ace(data: dict, null_dim: int | None, ridge: float, target_mode: str) -
         "Wv_original": wv.tolist(),
         "Wk": wk_new.tolist(),
         "Wv": wv_new.tolist(),
+        "key_target": key_target.tolist(),
+        "value_target": value_target.tolist(),
         "T0": t0.tolist(),
         "T1": t1.tolist(),
         "S": safe.tolist(),

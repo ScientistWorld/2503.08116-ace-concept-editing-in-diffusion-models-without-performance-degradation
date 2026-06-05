@@ -37,6 +37,8 @@ def edit_uce(data: dict, preserve_weight: float, ridge: float) -> dict:
         "Wv_original": wv.tolist(),
         "Wk": wk_new.tolist(),
         "Wv": wv_new.tolist(),
+        "key_target": (wk @ safe).tolist(),
+        "value_target": (wv @ safe).tolist(),
         "T0": t0.tolist(),
         "T1": t1.tolist(),
         "S": safe.tolist(),

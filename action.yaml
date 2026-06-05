@@ -4,5 +4,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: core_claim_plus
-notes: "CPU container smoke test: run scripts/reproduce.sh to regenerate UCE and ACE representation artifacts, evaluate scores, and validate comparison."
+milestone: core_claim
+notes: "CPU container smoke test after audit fix: regenerate UCE and ACE artifacts with cross-projected ACE targets, evaluate scores, and run validate.py --compare."

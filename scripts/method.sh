@@ -26,7 +26,7 @@ python method/ace_core.py \
   --output results/ace_representation.json \
   --null-dim 20 \
   --ridge 1e-5 \
-  --target-mode full
+  --target-mode cross_projected
 
 python data/create_representation_benchmark.py \
   --output data/representation_benchmark_mass.json \
@@ -42,6 +42,6 @@ python method/ace_core.py \
   --output results/mass_ace_representation.json \
   --null-dim 20 \
   --ridge 1e-5 \
-  --target-mode full
+  --target-mode cross_projected
 
 bash scripts/evaluate.sh

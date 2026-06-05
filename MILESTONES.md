@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -15,3 +15,7 @@
 ### [2026-06-05 08:23] - core_claim_plus
 - Added a mass-edit stress benchmark with more simultaneous unsafe concepts.
 - Current artifacts show ACE remains aligned and preserves normal representations on the expanded setting.
+
+### [2026-06-05 08:27] - core_claim
+- Continuation audit found the runnable ACE script was not enabling the paper's cross null-space target projection.
+- Patched the method artifacts and evaluator to use saved key/value targets, and submitted a CPU container job to regenerate corrected core and mass-edit scores.

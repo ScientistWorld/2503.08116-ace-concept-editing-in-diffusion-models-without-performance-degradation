@@ -9,6 +9,10 @@
           "higher_is_better": false,
           "coefficient": 1.0
         },
+        "full_safe_mse": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        },
         "safe_alignment_cosine": {
           "higher_is_better": true,
           "coefficient": 0.5
@@ -30,6 +34,7 @@
         "uce": {
           "type": "baseline",
           "erasure_mse": 0.0,
+          "full_safe_mse": 0.0,
           "safe_alignment_cosine": 1.0,
           "preservation_mse": 0.0,
           "normal_preservation_cosine": 1.0,
@@ -38,6 +43,7 @@
         "ace": {
           "type": "proposed",
           "erasure_mse": 0.0,
+          "full_safe_mse": 0.0,
           "safe_alignment_cosine": 1.0,
           "preservation_mse": 0.0,
           "normal_preservation_cosine": 1.0,
@@ -54,6 +60,10 @@
           "higher_is_better": false,
           "coefficient": 1.0
         },
+        "full_safe_mse": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        },
         "safe_alignment_cosine": {
           "higher_is_better": true,
           "coefficient": 0.5
@@ -75,6 +85,7 @@
         "uce": {
           "type": "baseline",
           "erasure_mse": 0.0,
+          "full_safe_mse": 0.0,
           "safe_alignment_cosine": 1.0,
           "preservation_mse": 0.0,
           "normal_preservation_cosine": 1.0,
@@ -83,6 +94,7 @@
         "ace": {
           "type": "proposed",
           "erasure_mse": 0.0,
+          "full_safe_mse": 0.0,
           "safe_alignment_cosine": 1.0,
           "preservation_mse": 0.0,
           "normal_preservation_cosine": 1.0,
