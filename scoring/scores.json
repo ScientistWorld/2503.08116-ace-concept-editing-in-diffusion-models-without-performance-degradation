@@ -17,6 +17,24 @@
           "relative_edit_norm": 0.6023424941026089
         }
       }
+    },
+    "scaled_mass_edit_stress": {
+      "results": {
+        "uce": {
+          "erasure_mse": 7.817118238327769e-06,
+          "safe_alignment_cosine": 0.9999908475644598,
+          "preservation_mse": 6.369973680629417e-05,
+          "normal_preservation_cosine": 0.9999485919973341,
+          "relative_edit_norm": 0.6363923852101898
+        },
+        "ace": {
+          "erasure_mse": 2.0347626567431904e-05,
+          "safe_alignment_cosine": 0.9999763902279339,
+          "preservation_mse": 6.176824958517713e-05,
+          "normal_preservation_cosine": 0.9999500979093876,
+          "relative_edit_norm": 0.6373133859932607
+        }
+      }
     }
   }
 }
