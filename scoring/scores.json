@@ -5,7 +5,7 @@
         "uce": {
           "erasure_mse": 4.5822854957558775e-06,
           "safe_alignment_cosine": 0.9999948983359608,
-          "cross_leakage_mse": 0.0,
+          "cross_leakage_mse": 5.581305048877257e-07,
           "preservation_mse": 4.078906246945822e-05,
           "normal_preservation_cosine": 0.9999677950445894,
           "relative_edit_norm": 0.6011044742342689
@@ -13,7 +13,7 @@
         "ace": {
           "erasure_mse": 2.237073214520438e-12,
           "safe_alignment_cosine": 0.9999999999974147,
-          "cross_leakage_mse": 0.0,
+          "cross_leakage_mse": 2.332131538377952e-13,
           "preservation_mse": 4.515633611227503e-05,
           "normal_preservation_cosine": 0.9999641809418547,
           "relative_edit_norm": 0.6023424941026089
@@ -25,7 +25,7 @@
         "uce": {
           "erasure_mse": 7.817118238327769e-06,
           "safe_alignment_cosine": 0.9999908475644598,
-          "cross_leakage_mse": 0.0,
+          "cross_leakage_mse": 6.933195725384151e-07,
           "preservation_mse": 6.369973680629417e-05,
           "normal_preservation_cosine": 0.9999485919973341,
           "relative_edit_norm": 0.6363923852101898
@@ -33,7 +33,7 @@
         "ace": {
           "erasure_mse": 2.0347626567431904e-05,
           "safe_alignment_cosine": 0.9999763902279339,
-          "cross_leakage_mse": 0.0,
+          "cross_leakage_mse": 1.671852190723354e-06,
           "preservation_mse": 6.176824958517713e-05,
           "normal_preservation_cosine": 0.9999500979093876,
           "relative_edit_norm": 0.6373133859932607
