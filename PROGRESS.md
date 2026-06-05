@@ -16,6 +16,7 @@
 - CPU smoke test `5a87460d-aca` completed end-to-end and wrote `scoring/scores.json`, but the ACE result did not support the core claim: `safe_alignment_cosine=0.391` and `erasure_mse=0.448`, while UCE aligned nearly perfectly. This is treated as a failed reproduction attempt, not a milestone.
 - CPU smoke test `b42a28f1-ec9` completed end-to-end after correcting the ACE solve. ACE reached `erasure_mse=2.24e-12`, `safe_alignment_cosine=1.0`, `preservation_mse=4.52e-5`, and `normal_preservation_cosine=0.99996` on `scaled_representation_core`.
 - CPU smoke test `8491a5cf-01c` completed the expanded benchmark. On `scaled_mass_edit_stress`, ACE reached `erasure_mse=2.03e-5`, `safe_alignment_cosine=0.99998`, `preservation_mse=6.18e-5`, and `normal_preservation_cosine=0.99995`.
+- CPU smoke test `a4257b4a-abf` completed after the audit correction. Final scores again support `core_claim_plus`: ACE reached `erasure_mse=2.24e-12` on `scaled_representation_core` and `2.03e-5` on `scaled_mass_edit_stress`, with normal preservation cosine above `0.99995` in both settings.
 
 ## Remaining
 
@@ -29,6 +30,8 @@
 - Fixed after `5a87460d-aca`: the portable ACE update used a projected-context least-squares variant that did not match the official closed-form solve. The method now applies `(R C^T P) (C C^T P + ridge I)^-1`.
 - Audit experiment `c6e723c6-65f`: forcing cross-output projected targets directly into the closed-form solve completed but did not support the claim (`safe_alignment_cosine=0.0`, mass-edit `erasure_mse=0.303`). This was treated as a failed variant, not a milestone.
 - Fixed after `c6e723c6-65f`: restored the official-code-style safe target solve and kept cross-output null-space behavior as an independent diagnostic metric computed in `eval/`.
+- Fixed after `a4257b4a-abf`: `scripts/reproduce.sh` now removes stale representation artifacts before running baseline and method, so the baseline-only intermediate evaluation cannot include old ACE outputs.
+- Fixed after `a4257b4a-abf`: `cross_leakage_mse` now uses the smallest output singular directions instead of an exact null space that often degenerates to the zero projector.
 - No open blocking issues for the scaled representation reproduction after the pending CPU container smoke test.
 
 ## Deviations from Paper

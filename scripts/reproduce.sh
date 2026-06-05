@@ -18,6 +18,8 @@ set -e
 
 cd /home/user
 
+rm -f results/*_representation.json results/ace_representation.json results/uce_representation.json
+
 bash scripts/baseline.sh uce
 bash scripts/method.sh
 python validate.py --compare

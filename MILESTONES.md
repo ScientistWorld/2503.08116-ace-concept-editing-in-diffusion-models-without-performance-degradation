@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -23,3 +23,7 @@
 ### [2026-06-05 08:32] - core_claim
 - Job `c6e723c6-65f` showed the direct cross-projected target variant fails the scaled benchmark.
 - Restored the stable safe-target ACE solve and changed cross-output projection to an independent diagnostic before resubmitting.
+
+### [2026-06-05 08:32] - core_claim_plus
+- Job `a4257b4a-abf` completed successfully and restored ACE performance on both scaled benchmarks.
+- ACE reached near-zero erasure MSE and near-perfect safe-target cosine on the core and mass-edit stress settings.

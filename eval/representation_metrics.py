@@ -24,11 +24,14 @@ def mse(a: np.ndarray, b: np.ndarray) -> float:
     return float(np.mean((a - b) ** 2))
 
 
-def null_projector(x: np.ndarray, rtol: float = 1e-8) -> np.ndarray:
+def null_projector(x: np.ndarray, null_dim: int | None = None, rtol: float = 1e-8) -> np.ndarray:
     gram = x @ x.T
     u, s, _ = np.linalg.svd(gram, full_matrices=True)
-    keep = s <= (s[0] * rtol if s.size else rtol)
-    basis = u[:, keep]
+    if null_dim is None:
+        keep = s <= (s[0] * rtol if s.size else rtol)
+        basis = u[:, keep]
+    else:
+        basis = u[:, -null_dim:]
     if basis.size == 0:
         return np.zeros((x.shape[0], x.shape[0]), dtype=np.float64)
     return basis @ basis.T
@@ -51,8 +54,9 @@ def evaluate_file(path: Path) -> dict[str, float]:
     preservation_mse = 0.5 * (mse(wk @ t0, wk0 @ t0) + mse(wv @ t0, wv0 @ t0))
     normal_cosine = 0.5 * (cosine_mean(wk @ t0, wk0 @ t0) + cosine_mean(wv @ t0, wv0 @ t0))
     safe_cosine = 0.5 * (cosine_mean(wk @ t1, key_target) + cosine_mean(wv @ t1, value_target))
-    p_out_k = mat(data, "P_out_k") if "P_out_k" in data else null_projector(wk0 @ t0)
-    p_out_v = mat(data, "P_out_v") if "P_out_v" in data else null_projector(wv0 @ t0)
+    output_null_dim = max(1, min(4, wk0.shape[0] // 8))
+    p_out_k = null_projector(wk0 @ t0, null_dim=output_null_dim)
+    p_out_v = null_projector(wv0 @ t0, null_dim=output_null_dim)
     # Cross-output diagnostic: project edited unsafe outputs into the
     # opposite branch's normal-output null space and compare with safe targets
     # under the same projection.
