@@ -25,5 +25,10 @@
 - CPU smoke job `bb65e294-264` reached benchmark generation and UCE baseline execution.
 - The job failed because the evaluator required ACE output while running the baseline-only step; evaluation now accepts any completed result artifact.
 
+### [2026-06-05 08:55] - none
+- CPU smoke job `5a87460d-aca` completed end-to-end and produced `scoring/scores.json`.
+- ACE did not support the core claim on that run (`erasure_mse=0.448`, `safe_alignment_cosine=0.391`), so no milestone above `none` is claimed.
+- Replaced the portable ACE update with the official projected closed-form solve and prepared a rerun.
+
 ## Stop Justification
-- Not stopped. A revised CPU test job is being submitted to run the full baseline, method, evaluation, and validation pipeline.
+- Not stopped. A revised CPU test job is being submitted after correcting the ACE update.

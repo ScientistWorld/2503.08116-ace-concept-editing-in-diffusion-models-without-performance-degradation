@@ -25,6 +25,7 @@ python method/ace_core.py \
   --input data/representation_benchmark.json \
   --output results/ace_representation.json \
   --null-dim 20 \
-  --ridge 1e-5
+  --ridge 1e-5 \
+  --target-mode full
 
 bash scripts/evaluate.sh

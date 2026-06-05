@@ -13,11 +13,14 @@ unsafe concepts.
 
 The method builds unsafe text representations, normal text representations,
 and safe alignment targets. It first derives an erasure update for the
-cross-attention key and value projections. It then projects the update into the
-null space of normal text representations, so normal representations are not
-changed by the edit. Finally, it applies cross null-space projection between
-key-side and value-side normal representations to reduce residual unsafe
-influence during cross-attention.
+cross-attention key and value projections. It then applies a closed-form
+projected solve using the normal-representation null-space projector:
+`Delta = (R C^T P) (C C^T P + ridge I)^-1`, where `C` is the edited-concept
+representation matrix and `R` is the residual to the safe target. This
+constrains the update through directions that minimally affect normal
+representations. The implementation also records cross-output projectors from
+key-side and value-side normal representations for diagnostics and optional
+projected-target runs.
 
 ## Main Claims
 

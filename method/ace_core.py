@@ -41,16 +41,23 @@ def ace_update(
     input_projector: np.ndarray,
     ridge: float,
 ) -> np.ndarray:
-    """Solve min ||(W + Delta P)T1 - target|| with ridge-stabilized pinv."""
+    """Apply the ACE closed-form projected update.
 
-    editable_context = input_projector @ t1
+    This mirrors the official implementation:
+        Delta = (R C^T P) (C C^T P + ridge I)^-1
+    where C are edited-concept representations, R is the residual to the safe
+    target, and P is the normal-concept null-space projector.
+    """
+
     residual = target - w @ t1
-    gram = editable_context @ editable_context.T
-    delta = residual @ editable_context.T @ np.linalg.pinv(gram + ridge * np.eye(gram.shape[0]))
-    return w + delta @ input_projector
+    covariance = t1 @ t1.T
+    lhs = covariance @ input_projector + ridge * np.eye(covariance.shape[0])
+    rhs = residual @ t1.T @ input_projector
+    delta = np.linalg.solve(lhs.T, rhs.T).T
+    return w + delta
 
 
-def edit_ace(data: dict, null_dim: int | None, ridge: float) -> dict:
+def edit_ace(data: dict, null_dim: int | None, ridge: float, target_mode: str) -> dict:
     wk = load_matrix(data, "Wk")
     wv = load_matrix(data, "Wv")
     t0 = load_matrix(data, "T0")
@@ -61,17 +68,23 @@ def edit_ace(data: dict, null_dim: int | None, ridge: float) -> dict:
     p_out_k = null_projector(wk @ t0)
     p_out_v = null_projector(wv @ t0)
 
-    # Cross null-space projection: key targets are projected away from the
-    # value-normal subspace, and value targets away from the key-normal subspace.
-    key_target = p_out_v @ (wk @ safe)
-    value_target = p_out_k @ (wv @ safe)
+    if target_mode == "full":
+        key_target = wk @ safe
+        value_target = wv @ safe
+    elif target_mode == "cross_projected":
+        # Cross null-space projection: key targets are projected away from the
+        # value-normal subspace, and value targets away from the key-normal subspace.
+        key_target = p_out_v @ (wk @ safe)
+        value_target = p_out_k @ (wv @ safe)
+    else:
+        raise ValueError(f"Unknown target_mode: {target_mode}")
 
     wk_new = ace_update(wk, t1, key_target, p_in, ridge)
     wv_new = ace_update(wv, t1, value_target, p_in, ridge)
 
     return {
         "method": "ace",
-        "metadata": data.get("metadata", {}),
+        "metadata": {**data.get("metadata", {}), "target_mode": target_mode},
         "Wk_original": wk.tolist(),
         "Wv_original": wv.tolist(),
         "Wk": wk_new.tolist(),
@@ -91,10 +104,16 @@ def main() -> None:
     parser.add_argument("--output", default="results/ace_representation.json")
     parser.add_argument("--null-dim", type=int, default=20)
     parser.add_argument("--ridge", type=float, default=1e-5)
+    parser.add_argument(
+        "--target-mode",
+        choices=["full", "cross_projected"],
+        default="full",
+        help="Use full safe targets or optional cross-output projected targets.",
+    )
     args = parser.parse_args()
 
     data = json.loads(Path(args.input).read_text())
-    edited = edit_ace(data, null_dim=args.null_dim, ridge=args.ridge)
+    edited = edit_ace(data, null_dim=args.null_dim, ridge=args.ridge, target_mode=args.target_mode)
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(edited, indent=2))

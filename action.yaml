@@ -31,4 +31,4 @@ action: submit
 gpus: 0
 test: true
 milestone: none
-notes: "Retry CPU smoke test after allowing partial evaluation: run UCE, run ACE, write scores, and validate the comparison."
+notes: "Retry CPU smoke test after correcting ACE to use the official projected closed-form solve."

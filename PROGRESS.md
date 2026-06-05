@@ -5,7 +5,7 @@
 - Paper analysis completed for ACE: concept erasure via null-space constrained edits of diffusion cross-attention key/value projections.
 - Official ACE-zero code cloned under `method/ACE-zero` for reference.
 - Portable implementation added:
-  - `method/ace_core.py` implements the ACE null-space and cross-projection update.
+  - `method/ace_core.py` implements the ACE projected closed-form update.
   - `baseline/uce_core.py` implements the traditional closed-form UCE-style baseline.
   - `eval/representation_metrics.py` evaluates saved artifacts without importing method code.
 - `python validate.py --reference-only` passes.
@@ -13,10 +13,11 @@
 ## Results
 
 - CPU smoke test `bb65e294-264` generated the representation benchmark and UCE baseline artifact, then failed before ACE because `scripts/evaluate.sh` required both baseline and method outputs during the baseline-only step.
+- CPU smoke test `5a87460d-aca` completed end-to-end and wrote `scoring/scores.json`, but the ACE result did not support the core claim: `safe_alignment_cosine=0.391` and `erasure_mse=0.448`, while UCE aligned nearly perfectly. This is treated as a failed reproduction attempt, not a milestone.
 
 ## Remaining
 
-- Rerun `scripts/reproduce.sh` in the managed container after fixing `scripts/evaluate.sh` to score any available result artifact.
+- Rerun `scripts/reproduce.sh` after replacing the portable ACE update with the official projected closed-form solve.
 - If the scaled ACE result supports erasure with better preservation than UCE, update milestone to `core_claim`.
 - If budget allows, expand from representation metrics to image generation using Stable Diffusion v1.4/v2.1.
 
@@ -25,6 +26,7 @@
 - Login-node Python lacks NumPy; local numerical execution was not run. Dependencies are declared in `environment/setup.sh` and will be tested in the submitted job.
 - Official ACE-zero code has hard-coded author paths and stale README commands, so the runnable reproduction uses a portable implementation of the paper's equations while keeping the official code as provenance.
 - Fixed after `bb65e294-264`: baseline-only scoring should be valid because `scores.json` must include methods actually run, not force every method artifact to exist.
+- Fixed after `5a87460d-aca`: the portable ACE update used a projected-context least-squares variant that did not match the official closed-form solve. The method now applies `(R C^T P) (C C^T P + ridge I)^-1`.
 
 ## Deviations from Paper
 
