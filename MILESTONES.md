@@ -41,4 +41,4 @@
 - `scripts/reproduce.sh`, `scripts/evaluate.sh`, and `scoring/scores.json` now cover both scaled experiments.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`: the actual ACE projected closed-form algorithm runs end-to-end and supports the core claim on two scaled representation settings. Full diffusion image reproduction remains a documented optional expansion.
+- Completed at milestone `core_claim_plus`.

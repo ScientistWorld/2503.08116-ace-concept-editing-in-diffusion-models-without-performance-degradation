@@ -1,3 +1,27 @@
+# Overview
+
+- **Paper ID:** 2503.08116
+- **Title:** ACE: Concept Editing in Diffusion Models without Performance Degradation
+- **Domain:** Computer Vision / Diffusion Model Safety
+- **TL;DR:** ACE uses null-space constrained closed-form edits of diffusion cross-attention projections to remove unwanted concepts while preserving normal generation behavior.
+
+## Short Summary
+
+Diffusion text-to-image models can generate unsafe, biased, or copyrighted
+content. Existing concept editing methods often remove the target concept but
+damage unrelated generation behavior. ACE constrains cross-attention key/value
+updates to null spaces of normal representations and adds cross projection
+between key/value outputs. The paper reports similar erasure with substantially
+better CLIP, LPIPS, FID, retention, and editing-time results.
+
+## Key Results
+
+- Table 1 reports ACE at COCO CLIP 29.20 and FID 47.36 after unsafe editing, compared with UCE at CLIP 22.10 and FID 69.17.
+- Entity retention after erasure averages 53.0 for ACE versus 3.5 for UCE and 1.1 for ESD.
+- Reported SD v1.4 editing duration is 82.1 for ACE versus 6450.3 for UCE and 17390.6 for RECE.
+
+---
+
 # Problem Definition
 
 What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
@@ -6,21 +30,136 @@ Do NOT describe the paper's method or solution here — only the problem itself.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+How can a text-to-image diffusion model be edited so that specified unsafe,
+copyright-related, biased, or otherwise unwanted concepts are suppressed while
+the model still generates normal prompts with high semantic fidelity and image
+quality?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Text-to-image models can produce harmful or legally risky content. A useful
+editing benchmark must test both sides of the goal: unwanted concepts should be
+removed, and unrelated generation behavior should not collapse.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system reduces the target concept signal, preserves unrelated
+concept representations or outputs, keeps prompt alignment high, and does so
+without expensive retraining or large model changes.
+
+---
+
+# Paper's Method
+
+How the paper approaches the problem, i.e. the paper's core contributions.
+
+## Key Contribution
+
+ACE edits diffusion-model cross-attention projection matrices with a
+closed-form update constrained by null-space projections. The central
+contribution is preserving normal text representations while erasing targeted
+unsafe concepts.
+
+## Approach
+
+The method builds unsafe text representations, normal text representations,
+and safe alignment targets. It first derives an erasure update for the
+cross-attention key and value projections. It then applies a closed-form
+projected solve using the normal-representation null-space projector:
+`Delta = (R C^T P) (C C^T P + ridge I)^-1`, where `C` is the edited-concept
+representation matrix and `R` is the residual to the safe target. This
+constrains the update through directions that minimally affect normal
+representations. The implementation also records cross-output projectors from
+key-side and value-side normal representations for diagnostics and optional
+projected-target runs.
+
+## Main Claims
+
+The primary claim is that ACE maintains general generation quality and semantic
+consistency while achieving concept erasure comparable to existing editing
+methods. Secondary claims are that the advantage grows with many edits, that
+the method works for social-bias mitigation and entity erasure, and that
+closed-form null-space editing is much faster than prior baselines.
+
+---
+
+# Evaluation
+
+How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
+
+## Metrics
+
+The paper evaluates concept erasure and preservation together. Image-level
+metrics include CLIP score for prompt alignment, LPIPS for perceptual distance,
+FID for image quality, nudity rate for unsafe-image frequency, related-object
+retention for entity erasure, and bias deviation for demographic balance.
+
+The runnable scaled benchmark evaluates the same editing objective in
+representation space. It measures erasure MSE to the safe target, cosine
+alignment with safe targets, preservation MSE on normal concepts, cosine
+preservation on normal concepts, and relative edit norm.
+
+## Baselines and Targets
+
+Primary paper baselines are UCE, RECE, ESD, Concept Ablation, SDD, and
+debiasing methods such as Concept Algebra, TIME, and Debias-VL. The main target
+is to match or improve the proposed method's balance: comparable erasure to
+closed-form concept editing baselines, but much better preservation and image
+quality.
+
+## Evaluation Protocol
+
+For the scaled benchmark, run `scripts/reproduce.sh`. The method and baseline
+write artifacts under `results/`; `scripts/evaluate.sh` reads only those
+artifacts and writes `scoring/scores.json`. Future methods must produce the
+same artifact fields so the evaluator can score them without importing method
+code.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 20m | **GPU**: 0.0h
+- **Jobs**: 4 total (3 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-05 08:15] - none
+- Read the ACE paper and identified the core closed-form cross-attention editing algorithm.
+- Cloned the official ACE-zero repository into `method/ACE-zero` for provenance.
+- Implemented a portable scaled representation benchmark, ACE method, UCE baseline, and method-agnostic evaluator.
+- Structural validation passes with `python validate.py --reference-only`.
+
+### [2026-06-05 08:35] - none
+- CPU smoke job `bb65e294-264` reached benchmark generation and UCE baseline execution.
+- The job failed because the evaluator required ACE output while running the baseline-only step; evaluation now accepts any completed result artifact.
+
+### [2026-06-05 08:55] - none
+- CPU smoke job `5a87460d-aca` completed end-to-end and produced `scoring/scores.json`.
+- ACE did not support the core claim on that run (`erasure_mse=0.448`, `safe_alignment_cosine=0.391`), so no milestone above `none` is claimed.
+- Replaced the portable ACE update with the official projected closed-form solve and prepared a rerun.
+
+### [2026-06-05 09:05] - core_claim
+- CPU smoke job `b42a28f1-ec9` completed end-to-end after the ACE solve correction.
+- ACE achieved near-perfect unsafe-to-safe alignment and near-perfect normal preservation on `scaled_representation_core`.
+- Added a second mass-edit stress experiment and prepared a CPU rerun to test an additional setting.
+
+### [2026-06-05 09:20] - core_claim_plus
+- CPU smoke job `8491a5cf-01c` completed the expanded benchmark.
+- ACE achieved near-perfect unsafe-to-safe alignment and normal preservation on both `scaled_representation_core` and `scaled_mass_edit_stress`.
+- `scripts/reproduce.sh`, `scripts/evaluate.sh`, and `scoring/scores.json` now cover both scaled experiments.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim_plus`.
