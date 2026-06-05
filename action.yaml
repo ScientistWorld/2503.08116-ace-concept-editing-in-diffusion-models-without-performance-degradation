@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 0
-test: true
+action: done
 milestone: core_claim_plus
-notes: "CPU container smoke test after a4257b4a-abf: validate stale-artifact cleanup and non-degenerate cross_leakage_mse diagnostic while preserving core_claim_plus scores."
+notes: "Validated ACE representation reproduction in job e89ae693-c90; core and mass-edit scaled benchmarks pass with method-agnostic evaluation."

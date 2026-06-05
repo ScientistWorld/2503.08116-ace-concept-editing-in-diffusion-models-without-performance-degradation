@@ -27,3 +27,7 @@
 ### [2026-06-05 08:32] - core_claim_plus
 - Job `a4257b4a-abf` completed successfully and restored ACE performance on both scaled benchmarks.
 - ACE reached near-zero erasure MSE and near-perfect safe-target cosine on the core and mass-edit stress settings.
+
+### [2026-06-05 08:35] - core_claim_plus
+- Job `e89ae693-c90` completed the final clean reproduction run with stale-artifact cleanup enabled.
+- `validate.py --compare` passed, and ACE retained near-zero erasure and cross-leakage with normal preservation above `0.99995` on both scaled benchmarks.
