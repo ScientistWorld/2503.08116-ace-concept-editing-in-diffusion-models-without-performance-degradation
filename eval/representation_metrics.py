@@ -62,13 +62,23 @@ def main() -> None:
     parser.add_argument("--output", default="scoring/scores.json")
     args = parser.parse_args()
 
+    result_files = {
+        "uce": Path(args.uce),
+        "ace": Path(args.ace),
+    }
+    results = {
+        name: evaluate_file(path)
+        for name, path in result_files.items()
+        if path.exists()
+    }
+    if not results:
+        available = ", ".join(str(path) for path in result_files.values())
+        raise SystemExit(f"No result artifacts found. Expected at least one of: {available}")
+
     scores = {
         "experiments": {
             "scaled_representation_core": {
-                "results": {
-                    "uce": evaluate_file(Path(args.uce)),
-                    "ace": evaluate_file(Path(args.ace)),
-                }
+                "results": results
             }
         }
     }

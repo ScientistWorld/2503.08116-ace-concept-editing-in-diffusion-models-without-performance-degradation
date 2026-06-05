@@ -21,5 +21,9 @@
 - Implemented a portable scaled representation benchmark, ACE method, UCE baseline, and method-agnostic evaluator.
 - Structural validation passes with `python validate.py --reference-only`.
 
+### [2026-06-05 08:35] - none
+- CPU smoke job `bb65e294-264` reached benchmark generation and UCE baseline execution.
+- The job failed because the evaluator required ACE output while running the baseline-only step; evaluation now accepts any completed result artifact.
+
 ## Stop Justification
-- Not stopped. A CPU test job is being submitted to run the pipeline inside the managed container.
+- Not stopped. A revised CPU test job is being submitted to run the full baseline, method, evaluation, and validation pipeline.
