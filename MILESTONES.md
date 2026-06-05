@@ -15,7 +15,11 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-05 08:15] - none
+- Read the ACE paper and identified the core closed-form cross-attention editing algorithm.
+- Cloned the official ACE-zero repository into `method/ACE-zero` for provenance.
+- Implemented a portable scaled representation benchmark, ACE method, UCE baseline, and method-agnostic evaluator.
+- Structural validation passes with `python validate.py --reference-only`.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped. A CPU test job is being submitted to run the pipeline inside the managed container.

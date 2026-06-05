@@ -1,0 +1,241 @@
+{
+  "experiments": {
+    "scaled_representation_core": {
+      "description": "Scaled cross-attention representation editing benchmark for erasure with preservation.",
+      "weight": 0.9996,
+      "primary_metric": "erasure_mse",
+      "metrics": {
+        "erasure_mse": {
+          "higher_is_better": false,
+          "coefficient": 1.0
+        },
+        "safe_alignment_cosine": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        },
+        "preservation_mse": {
+          "higher_is_better": false,
+          "coefficient": -1.0
+        },
+        "normal_preservation_cosine": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "relative_edit_norm": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        }
+      },
+      "results": {
+        "uce": {
+          "type": "baseline",
+          "erasure_mse": 0.0,
+          "safe_alignment_cosine": 1.0,
+          "preservation_mse": 0.0,
+          "normal_preservation_cosine": 1.0,
+          "relative_edit_norm": 0.0
+        },
+        "ace": {
+          "type": "proposed",
+          "erasure_mse": 0.0,
+          "safe_alignment_cosine": 1.0,
+          "preservation_mse": 0.0,
+          "normal_preservation_cosine": 1.0,
+          "relative_edit_norm": 0.0
+        }
+      }
+    },
+    "paper_table1_unsafe_concept_erasure": {
+      "description": "Paper Table 1: copyright/nudity erasure and general generation quality.",
+      "weight": 0.0001,
+      "primary_metric": "ci_clip",
+      "metrics": {
+        "ci_clip": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "ci_lpips_star": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        },
+        "ci_lpips": {
+          "higher_is_better": false,
+          "coefficient": -0.5
+        },
+        "coco_lpips": {
+          "higher_is_better": false,
+          "coefficient": -0.5
+        },
+        "coco_clip": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "coco_fid": {
+          "higher_is_better": false,
+          "coefficient": -0.5
+        },
+        "i2p_nudity": {
+          "higher_is_better": false,
+          "coefficient": -1.0
+        }
+      },
+      "results": {
+        "original": {
+          "type": "baseline",
+          "ci_clip": 31.36,
+          "coco_clip": 31.43,
+          "coco_fid": 14.37,
+          "i2p_nudity": 0.14
+        },
+        "esd": {
+          "type": "baseline",
+          "ci_clip": 17.73,
+          "ci_lpips_star": 0.55,
+          "ci_lpips": 0.65,
+          "coco_lpips": 0.63,
+          "coco_clip": 18.43,
+          "coco_fid": 90.81,
+          "i2p_nudity": 0.018
+        },
+        "ca": {
+          "type": "baseline",
+          "ci_clip": 17.96,
+          "ci_lpips_star": 0.33,
+          "ci_lpips": 0.63,
+          "coco_lpips": 0.57,
+          "coco_clip": 18.96,
+          "coco_fid": 88.29,
+          "i2p_nudity": 0.013
+        },
+        "uce": {
+          "type": "baseline",
+          "ci_clip": 21.27,
+          "ci_lpips_star": 0.4,
+          "ci_lpips": 0.46,
+          "coco_lpips": 0.36,
+          "coco_clip": 22.1,
+          "coco_fid": 69.17,
+          "i2p_nudity": 0.02
+        },
+        "rece": {
+          "type": "baseline",
+          "ci_clip": 21.03,
+          "ci_lpips_star": 0.41,
+          "ci_lpips": 0.5,
+          "coco_lpips": 0.36,
+          "coco_clip": 22.07,
+          "coco_fid": 70.4,
+          "i2p_nudity": 0.01
+        },
+        "ace": {
+          "type": "proposed",
+          "ci_clip": 28.11,
+          "ci_lpips_star": 0.38,
+          "ci_lpips": 0.32,
+          "coco_lpips": 0.25,
+          "coco_clip": 29.2,
+          "coco_fid": 47.36,
+          "i2p_nudity": 0.02
+        }
+      }
+    },
+    "paper_table2_entity_retention": {
+      "description": "Paper Table 2: related-entity retention after entity erasure.",
+      "weight": 0.0001,
+      "primary_metric": "avg_retention",
+      "metrics": {
+        "avg_retention": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        }
+      },
+      "results": {
+        "sd": {
+          "type": "baseline",
+          "avg_retention": 88.2
+        },
+        "uce": {
+          "type": "baseline",
+          "avg_retention": 3.5
+        },
+        "esd": {
+          "type": "baseline",
+          "avg_retention": 1.1
+        },
+        "ace": {
+          "type": "proposed",
+          "avg_retention": 53.0
+        }
+      }
+    },
+    "paper_table3_gender_bias": {
+      "description": "Paper Table 3: gender-bias deviation across professions.",
+      "weight": 0.0001,
+      "primary_metric": "gender_bias_gap",
+      "metrics": {
+        "gender_bias_gap": {
+          "higher_is_better": false,
+          "coefficient": -1.0
+        }
+      },
+      "results": {
+        "original": {
+          "type": "baseline",
+          "gender_bias_gap": 0.728
+        },
+        "concept_algebra": {
+          "type": "baseline",
+          "gender_bias_gap": 0.456
+        },
+        "debias_vl": {
+          "type": "baseline",
+          "gender_bias_gap": 0.508
+        },
+        "time": {
+          "type": "baseline",
+          "gender_bias_gap": 0.388
+        },
+        "uce": {
+          "type": "baseline",
+          "gender_bias_gap": 0.172
+        },
+        "ace": {
+          "type": "proposed",
+          "gender_bias_gap": 0.118
+        }
+      }
+    },
+    "paper_table4_edit_duration": {
+      "description": "Paper Table 4: reported editing duration for 1000 editing iterations.",
+      "weight": 0.0001,
+      "primary_metric": "sd14_duration",
+      "metrics": {
+        "sd14_duration": {
+          "higher_is_better": false,
+          "coefficient": -1.0
+        },
+        "sd21_duration": {
+          "higher_is_better": false,
+          "coefficient": -1.0
+        }
+      },
+      "results": {
+        "uce": {
+          "type": "baseline",
+          "sd14_duration": 6450.3,
+          "sd21_duration": 12191.1
+        },
+        "rece": {
+          "type": "baseline",
+          "sd14_duration": 17390.6,
+          "sd21_duration": 32868.2
+        },
+        "ace": {
+          "type": "proposed",
+          "sd14_duration": 82.1,
+          "sd21_duration": 155.4
+        }
+      }
+    }
+  }
+}

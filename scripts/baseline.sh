@@ -17,4 +17,22 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+name="${1:-uce}"
+if [ "$name" != "uce" ]; then
+  echo "Unknown baseline: $name" >&2
+  exit 2
+fi
+
+mkdir -p data results
+
+if [ ! -f data/representation_benchmark.json ]; then
+  python data/create_representation_benchmark.py --output data/representation_benchmark.json
+fi
+
+python baseline/uce_core.py \
+  --input data/representation_benchmark.json \
+  --output results/uce_representation.json \
+  --preserve-weight 1.0 \
+  --ridge 1e-5
+
+bash scripts/evaluate.sh

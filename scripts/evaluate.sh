@@ -26,5 +26,17 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+if [ ! -f results/ace_representation.json ]; then
+  echo "Missing results/ace_representation.json; run scripts/method.sh first." >&2
+  exit 2
+fi
+
+if [ ! -f results/uce_representation.json ]; then
+  echo "Missing results/uce_representation.json; run scripts/baseline.sh first." >&2
+  exit 2
+fi
+
+python eval/representation_metrics.py \
+  --ace results/ace_representation.json \
+  --uce results/uce_representation.json \
+  --output scoring/scores.json

@@ -6,12 +6,19 @@ Do NOT describe the paper's method or solution here — only the problem itself.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+How can a text-to-image diffusion model be edited so that specified unsafe,
+copyright-related, biased, or otherwise unwanted concepts are suppressed while
+the model still generates normal prompts with high semantic fidelity and image
+quality?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Text-to-image models can produce harmful or legally risky content. A useful
+editing benchmark must test both sides of the goal: unwanted concepts should be
+removed, and unrelated generation behavior should not collapse.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system reduces the target concept signal, preserves unrelated
+concept representations or outputs, keeps prompt alignment high, and does so
+without expensive retraining or large model changes.
