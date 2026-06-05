@@ -10,11 +10,11 @@
           "relative_edit_norm": 0.6011044742342689
         },
         "ace": {
-          "erasure_mse": 0.44750122284344007,
-          "safe_alignment_cosine": 0.39135336014806743,
-          "preservation_mse": 0.001668939565145273,
-          "normal_preservation_cosine": 0.9986780709914658,
-          "relative_edit_norm": 3.0185980180062777
+          "erasure_mse": 2.237073214520438e-12,
+          "safe_alignment_cosine": 0.9999999999974147,
+          "preservation_mse": 4.515633611227503e-05,
+          "normal_preservation_cosine": 0.9999641809418547,
+          "relative_edit_norm": 0.6023424941026089
         }
       }
     }
