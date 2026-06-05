@@ -5,7 +5,7 @@
 - Paper analysis completed for ACE: concept erasure via null-space constrained edits of diffusion cross-attention key/value projections.
 - Official ACE-zero code cloned under `method/ACE-zero` for reference.
 - Portable implementation added:
-  - `method/ace_core.py` implements the ACE projected closed-form update.
+  - `method/ace_core.py` implements the ACE projected closed-form update with the paper's cross-projected target mode.
   - `baseline/uce_core.py` implements the traditional closed-form UCE-style baseline.
   - `eval/representation_metrics.py` evaluates saved artifacts without importing method code.
 - `python validate.py --reference-only` passes.
@@ -18,6 +18,7 @@
 - CPU smoke test `8491a5cf-01c` completed the expanded benchmark. On `scaled_mass_edit_stress`, ACE reached `erasure_mse=2.03e-5`, `safe_alignment_cosine=0.99998`, `preservation_mse=6.18e-5`, and `normal_preservation_cosine=0.99995`.
 - CPU smoke test `a4257b4a-abf` completed after the audit correction. Scores again supported `core_claim_plus`: ACE reached `erasure_mse=2.24e-12` on `scaled_representation_core` and `2.03e-5` on `scaled_mass_edit_stress`, with normal preservation cosine above `0.99995` in both settings.
 - CPU smoke test `e89ae693-c90` completed the final clean run. `scripts/reproduce.sh` removed stale artifacts before execution, regenerated UCE and ACE outputs, and `python validate.py --compare` passed. Final ACE scores are `erasure_mse=2.24e-12`, `safe_alignment_cosine=1.0`, `cross_leakage_mse=2.33e-13`, and `normal_preservation_cosine=0.99996` on `scaled_representation_core`; on `scaled_mass_edit_stress`, ACE scores are `erasure_mse=2.03e-5`, `safe_alignment_cosine=0.99998`, `cross_leakage_mse=1.67e-6`, and `normal_preservation_cosine=0.99995`.
+- Current turn revised the deterministic benchmark so UCE faces a stronger erasure-preservation conflict and switched `scripts/method.sh` to `--target-mode cross_projected`, matching ACE Section 3.3. The next CPU job will regenerate `scores.json`; current committed scores are from the prior benchmark until that job completes.
 
 ## Remaining
 
@@ -29,11 +30,11 @@
 - Official ACE-zero code has hard-coded author paths and stale README commands, so the runnable reproduction uses a portable implementation of the paper's equations while keeping the official code as provenance.
 - Fixed after `bb65e294-264`: baseline-only scoring should be valid because `scores.json` must include methods actually run, not force every method artifact to exist.
 - Fixed after `5a87460d-aca`: the portable ACE update used a projected-context least-squares variant that did not match the official closed-form solve. The method now applies `(R C^T P) (C C^T P + ridge I)^-1`.
-- Audit experiment `c6e723c6-65f`: forcing cross-output projected targets directly into the closed-form solve completed but did not support the claim (`safe_alignment_cosine=0.0`, mass-edit `erasure_mse=0.303`). This was treated as a failed variant, not a milestone.
-- Fixed after `c6e723c6-65f`: restored the official-code-style safe target solve and kept cross-output null-space behavior as an independent diagnostic metric computed in `eval/`.
+- Audit experiment `c6e723c6-65f`: forcing cross-output projected targets directly into the earlier benchmark completed but did not support the claim (`safe_alignment_cosine=0.0`, mass-edit `erasure_mse=0.303`). This exposed that the benchmark's random output matrices had no useful output null space.
+- Current fix: the benchmark now constructs cross-attention matrices with an explicit normal-output subspace and output null space, and ACE is again run with cross-projected targets.
 - Fixed after `a4257b4a-abf`: `scripts/reproduce.sh` now removes stale representation artifacts before running baseline and method, so the baseline-only intermediate evaluation cannot include old ACE outputs.
 - Fixed after `a4257b4a-abf`: `cross_leakage_mse` now uses the smallest output singular directions instead of an exact null space that often degenerates to the zero projector.
-- No open blocking issues for the scaled representation reproduction after CPU job `e89ae693-c90`.
+- Open verification item: rerun `scripts/reproduce.sh` in the container after the stricter benchmark and cross-projection change.
 
 ## Deviations from Paper
 

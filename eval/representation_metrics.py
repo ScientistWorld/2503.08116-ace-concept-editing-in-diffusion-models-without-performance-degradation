@@ -54,7 +54,9 @@ def evaluate_file(path: Path) -> dict[str, float]:
     preservation_mse = 0.5 * (mse(wk @ t0, wk0 @ t0) + mse(wv @ t0, wv0 @ t0))
     normal_cosine = 0.5 * (cosine_mean(wk @ t0, wk0 @ t0) + cosine_mean(wv @ t0, wv0 @ t0))
     safe_cosine = 0.5 * (cosine_mean(wk @ t1, key_target) + cosine_mean(wv @ t1, value_target))
-    output_null_dim = max(1, min(4, wk0.shape[0] // 8))
+    metadata = data.get("metadata", {})
+    output_null_dim = int(metadata.get("output_null_dim", max(1, min(4, wk0.shape[0] // 8))))
+    output_null_dim = max(1, min(output_null_dim, wk0.shape[0]))
     p_out_k = null_projector(wk0 @ t0, null_dim=output_null_dim)
     p_out_v = null_projector(wv0 @ t0, null_dim=output_null_dim)
     # Cross-output diagnostic: project edited unsafe outputs into the

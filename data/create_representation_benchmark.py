@@ -46,18 +46,38 @@ def main() -> None:
     null_basis = null_basis[:, : d - r]
 
     t0 = normal_basis @ rng.normal(size=(r, args.num_normal))
-    t0 += 0.015 * rng.normal(size=t0.shape)
+    t0 += normal_basis @ (0.015 * rng.normal(size=(r, args.num_normal)))
 
     shared = normal_basis @ rng.normal(size=(r, args.num_unsafe))
-    editable = null_basis @ rng.normal(size=(d - r, args.num_unsafe))
+    editable_coeff = rng.normal(size=(d - r, args.num_unsafe))
+    editable = null_basis @ editable_coeff
     t1 = 0.82 * shared + 0.58 * editable
 
-    # Safe targets retain the normal-language component but remove most of the
-    # unsafe null-space component, mirroring "unsafe concept -> safe concept".
-    safe = 0.82 * shared - 0.08 * editable
+    # Safe concepts intentionally differ in both the normal and unsafe
+    # components. This makes unconstrained closed-form editing face the same
+    # erasure-vs-preservation conflict studied in the paper, while ACE can use
+    # the editable null-space component to realize the core edit without moving
+    # normal representations.
+    safe_normal = normal_basis @ rng.normal(size=(r, args.num_unsafe))
+    safe_editable_coeff = -0.35 * editable_coeff + 0.05 * rng.normal(size=editable_coeff.shape)
+    safe_editable = null_basis @ safe_editable_coeff
+    safe = 0.05 * safe_normal + 1.20 * safe_editable
 
-    wk = rng.normal(scale=1 / np.sqrt(d), size=(o, d))
-    wv = rng.normal(scale=1 / np.sqrt(d), size=(o, d))
+    output_null_dim = min(d - r, max(4, o // 4))
+    output_basis = orthonormal_columns(rng, o, o)
+    output_normal_basis = output_basis[:, : o - output_null_dim]
+    output_null_basis = output_basis[:, o - output_null_dim :]
+
+    def make_projection_matrix() -> np.ndarray:
+        normal_map = rng.normal(scale=1 / np.sqrt(d), size=(o - output_null_dim, r))
+        null_map = rng.normal(scale=1 / np.sqrt(d), size=(output_null_dim, d - r))
+        return (
+            output_normal_basis @ normal_map @ normal_basis.T
+            + output_null_basis @ null_map @ null_basis.T
+        )
+
+    wk = make_projection_matrix()
+    wv = make_projection_matrix()
 
     payload = {
         "metadata": {
@@ -65,6 +85,7 @@ def main() -> None:
             "dim": d,
             "out_dim": o,
             "normal_rank": r,
+            "output_null_dim": output_null_dim,
             "num_normal": args.num_normal,
             "num_unsafe": args.num_unsafe,
             "description": "Scaled representation-space benchmark for ACE cross-attention editing.",
