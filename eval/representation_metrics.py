@@ -59,12 +59,18 @@ def evaluate_file(path: Path) -> dict[str, float]:
     output_null_dim = max(1, min(output_null_dim, wk0.shape[0]))
     p_out_k = null_projector(wk0 @ t0, null_dim=output_null_dim)
     p_out_v = null_projector(wv0 @ t0, null_dim=output_null_dim)
-    # Cross-output diagnostic: project edited unsafe outputs into the
-    # opposite branch's normal-output null space and compare with safe targets
-    # under the same projection.
+    # Cross-output target: the paper's ACE objective uses the opposite
+    # attention branch's normal-output null space. Derive it here from the
+    # artifact so evaluation stays independent from method code.
     key_cross_target = p_out_v @ key_target
     value_cross_target = p_out_k @ value_target
-    cross_leakage_mse = 0.5 * (mse(p_out_v @ (wk @ t1), key_cross_target) + mse(p_out_k @ (wv @ t1), value_cross_target))
+    key_cross_output = p_out_v @ (wk @ t1)
+    value_cross_output = p_out_k @ (wv @ t1)
+    cross_erasure_mse = 0.5 * (mse(key_cross_output, key_cross_target) + mse(value_cross_output, value_cross_target))
+    cross_alignment_cosine = 0.5 * (
+        cosine_mean(key_cross_output, key_cross_target)
+        + cosine_mean(value_cross_output, value_cross_target)
+    )
     edit_norm = 0.5 * (
         np.linalg.norm(wk - wk0, ord="fro") / (np.linalg.norm(wk0, ord="fro") + 1e-12)
         + np.linalg.norm(wv - wv0, ord="fro") / (np.linalg.norm(wv0, ord="fro") + 1e-12)
@@ -73,7 +79,9 @@ def evaluate_file(path: Path) -> dict[str, float]:
     return {
         "erasure_mse": float(erasure_mse),
         "safe_alignment_cosine": float(safe_cosine),
-        "cross_leakage_mse": float(cross_leakage_mse),
+        "cross_erasure_mse": float(cross_erasure_mse),
+        "cross_alignment_cosine": float(cross_alignment_cosine),
+        "cross_leakage_mse": float(cross_erasure_mse),
         "preservation_mse": float(preservation_mse),
         "normal_preservation_cosine": float(normal_cosine),
         "relative_edit_norm": float(edit_norm),
@@ -95,6 +103,10 @@ def main() -> None:
         "scaled_mass_edit_stress": {
             "uce": Path("results/mass_uce_representation.json"),
             "ace": Path("results/mass_ace_representation.json"),
+        },
+        "scaled_medium_edit": {
+            "uce": Path("results/medium_uce_representation.json"),
+            "ace": Path("results/medium_ace_representation.json"),
         },
     }
     scored_experiments = {}

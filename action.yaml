@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim
-notes: "CPU verification for stricter ACE benchmark using cross-projected targets; regenerates baseline/method artifacts, scores.json, and validate.py --compare."
+notes: "CPU verification for explicit cross-target metrics and the new scaled_medium_edit benchmark; runs reproduce.sh and validate.py --compare."

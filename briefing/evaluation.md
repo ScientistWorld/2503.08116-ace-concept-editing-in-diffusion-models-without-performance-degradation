@@ -10,10 +10,10 @@ FID for image quality, nudity rate for unsafe-image frequency, related-object
 retention for entity erasure, and bias deviation for demographic balance.
 
 The runnable scaled benchmark evaluates the same editing objective in
-representation space. It measures erasure MSE to the safe target, cosine
-alignment with the safe target, cross-output null-space leakage as a
-diagnostic, preservation MSE on normal concepts, cosine preservation on normal
-concepts, and relative edit norm.
+representation space. Its primary benefit metrics are MSE and cosine alignment
+to the benchmark's protected safe target. It also reports MSE and cosine
+alignment against the full safe target as diagnostics, plus preservation MSE on
+normal concepts, cosine preservation on normal concepts, and relative edit norm.
 
 ## Baselines and Targets
 

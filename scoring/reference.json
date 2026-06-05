@@ -1,21 +1,29 @@
 {
   "experiments": {
     "scaled_representation_core": {
-      "description": "Scaled cross-attention representation editing benchmark for erasure with preservation.",
-      "weight": 0.4996,
-      "primary_metric": "erasure_mse",
+      "description": "Scaled cross-attention representation editing benchmark for cross-projected erasure with preservation.",
+      "weight": 0.3996,
+      "primary_metric": "cross_erasure_mse",
       "metrics": {
-        "erasure_mse": {
+        "cross_erasure_mse": {
           "higher_is_better": false,
           "coefficient": 1.0
         },
+        "cross_alignment_cosine": {
+          "higher_is_better": true,
+          "coefficient": 0.7
+        },
+        "erasure_mse": {
+          "higher_is_better": false,
+          "coefficient": 0.3
+        },
         "cross_leakage_mse": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": 0.2
         },
         "safe_alignment_cosine": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.2
         },
         "preservation_mse": {
           "higher_is_better": false,
@@ -33,6 +41,8 @@
       "results": {
         "uce": {
           "type": "baseline",
+          "cross_erasure_mse": 0.0,
+          "cross_alignment_cosine": 1.0,
           "erasure_mse": 0.0,
           "cross_leakage_mse": 0.0,
           "safe_alignment_cosine": 1.0,
@@ -42,6 +52,8 @@
         },
         "ace": {
           "type": "proposed",
+          "cross_erasure_mse": 0.0,
+          "cross_alignment_cosine": 1.0,
           "erasure_mse": 0.0,
           "cross_leakage_mse": 0.0,
           "safe_alignment_cosine": 1.0,
@@ -53,20 +65,28 @@
     },
     "scaled_mass_edit_stress": {
       "description": "Scaled mass-edit representation benchmark with many simultaneous unsafe concepts.",
-      "weight": 0.5,
-      "primary_metric": "erasure_mse",
+      "weight": 0.25,
+      "primary_metric": "cross_erasure_mse",
       "metrics": {
-        "erasure_mse": {
+        "cross_erasure_mse": {
           "higher_is_better": false,
           "coefficient": 1.0
         },
+        "cross_alignment_cosine": {
+          "higher_is_better": true,
+          "coefficient": 0.7
+        },
+        "erasure_mse": {
+          "higher_is_better": false,
+          "coefficient": 0.3
+        },
         "cross_leakage_mse": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": 0.2
         },
         "safe_alignment_cosine": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.2
         },
         "preservation_mse": {
           "higher_is_better": false,
@@ -84,6 +104,8 @@
       "results": {
         "uce": {
           "type": "baseline",
+          "cross_erasure_mse": 0.0,
+          "cross_alignment_cosine": 1.0,
           "erasure_mse": 0.0,
           "cross_leakage_mse": 0.0,
           "safe_alignment_cosine": 1.0,
@@ -93,6 +115,71 @@
         },
         "ace": {
           "type": "proposed",
+          "cross_erasure_mse": 0.0,
+          "cross_alignment_cosine": 1.0,
+          "erasure_mse": 0.0,
+          "cross_leakage_mse": 0.0,
+          "safe_alignment_cosine": 1.0,
+          "preservation_mse": 0.0,
+          "normal_preservation_cosine": 1.0,
+          "relative_edit_norm": 0.0
+        }
+      }
+    },
+    "scaled_medium_edit": {
+      "description": "Scaled multi-edit representation benchmark within null-space capacity.",
+      "weight": 0.35,
+      "primary_metric": "cross_erasure_mse",
+      "metrics": {
+        "cross_erasure_mse": {
+          "higher_is_better": false,
+          "coefficient": 1.0
+        },
+        "cross_alignment_cosine": {
+          "higher_is_better": true,
+          "coefficient": 0.7
+        },
+        "erasure_mse": {
+          "higher_is_better": false,
+          "coefficient": 0.3
+        },
+        "cross_leakage_mse": {
+          "higher_is_better": false,
+          "coefficient": 0.2
+        },
+        "safe_alignment_cosine": {
+          "higher_is_better": true,
+          "coefficient": 0.2
+        },
+        "preservation_mse": {
+          "higher_is_better": false,
+          "coefficient": -1.0
+        },
+        "normal_preservation_cosine": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "relative_edit_norm": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        }
+      },
+      "results": {
+        "uce": {
+          "type": "baseline",
+          "cross_erasure_mse": 0.0,
+          "cross_alignment_cosine": 1.0,
+          "erasure_mse": 0.0,
+          "cross_leakage_mse": 0.0,
+          "safe_alignment_cosine": 1.0,
+          "preservation_mse": 0.0,
+          "normal_preservation_cosine": 1.0,
+          "relative_edit_norm": 0.0
+        },
+        "ace": {
+          "type": "proposed",
+          "cross_erasure_mse": 0.0,
+          "cross_alignment_cosine": 1.0,
           "erasure_mse": 0.0,
           "cross_leakage_mse": 0.0,
           "safe_alignment_cosine": 1.0,

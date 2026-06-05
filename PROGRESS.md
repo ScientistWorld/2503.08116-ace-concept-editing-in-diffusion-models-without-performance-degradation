@@ -19,6 +19,8 @@
 - CPU smoke test `a4257b4a-abf` completed after the audit correction. Scores again supported `core_claim_plus`: ACE reached `erasure_mse=2.24e-12` on `scaled_representation_core` and `2.03e-5` on `scaled_mass_edit_stress`, with normal preservation cosine above `0.99995` in both settings.
 - CPU smoke test `e89ae693-c90` completed the final clean run. `scripts/reproduce.sh` removed stale artifacts before execution, regenerated UCE and ACE outputs, and `python validate.py --compare` passed. Final ACE scores are `erasure_mse=2.24e-12`, `safe_alignment_cosine=1.0`, `cross_leakage_mse=2.33e-13`, and `normal_preservation_cosine=0.99996` on `scaled_representation_core`; on `scaled_mass_edit_stress`, ACE scores are `erasure_mse=2.03e-5`, `safe_alignment_cosine=0.99998`, `cross_leakage_mse=1.67e-6`, and `normal_preservation_cosine=0.99995`.
 - Current turn revised the deterministic benchmark so UCE faces a stronger erasure-preservation conflict and switched `scripts/method.sh` to `--target-mode cross_projected`, matching ACE Section 3.3. The next CPU job will regenerate `scores.json`; current committed scores are from the prior benchmark until that job completes.
+- CPU smoke test `6edc9e3c-70b` completed the stricter cross-projection run. The result supports the minimum preservation claim on `scaled_representation_core` (`ace` preservation MSE `9.93e-19`, normal preservation cosine `1.0`, cross-target MSE `3.59e-12` under the previous `cross_leakage_mse` name), but it exposed two issues before restoring `core_claim_plus`: the evaluator's primary erasure metrics still compared against the full safe target rather than the cross-projected target, and `scaled_mass_edit_stress` deliberately edits more concepts than the 20-dimensional editable subspace can satisfy.
+- Current turn fixes the evaluator by adding explicit `cross_erasure_mse` and `cross_alignment_cosine` metrics, keeps full-target erasure as a diagnostic, and adds `scaled_medium_edit` as an additional capacity-matched multi-edit setting. A new CPU job will regenerate `scores.json` with those metrics.
 
 ## Remaining
 
@@ -34,9 +36,9 @@
 - Current fix: the benchmark now constructs cross-attention matrices with an explicit normal-output subspace and output null space, and ACE is again run with cross-projected targets.
 - Fixed after `a4257b4a-abf`: `scripts/reproduce.sh` now removes stale representation artifacts before running baseline and method, so the baseline-only intermediate evaluation cannot include old ACE outputs.
 - Fixed after `a4257b4a-abf`: `cross_leakage_mse` now uses the smallest output singular directions instead of an exact null space that often degenerates to the zero projector.
-- Open verification item: rerun `scripts/reproduce.sh` in the container after the stricter benchmark and cross-projection change.
+- Open verification item: rerun `scripts/reproduce.sh` in the container after adding explicit cross-target metrics and the `scaled_medium_edit` benchmark.
 
 ## Deviations from Paper
 
 - Paper setup: Stable Diffusion v1.4/v2.1 image generation with CI, I2P, COCO, professions, and Imagenette-style entity prompts. Current reproduction: scaled cross-attention representation benchmark using deterministic synthetic text-representation matrices. Reason: establish a non-trivial, runnable core-claim benchmark before downloading and running full diffusion models.
-- Paper scale: 1000 concepts and projection dimensions 500/700. Current reproduction: 18 unsafe concepts for the core setting and 64 unsafe concepts for the mass-edit stress setting, dimension 64, null dimension 20. Reason: CPU validation for the exact closed-form editing computation before full diffusion-scale experiments.
+- Paper scale: 1000 concepts and projection dimensions 500/700. Current reproduction: 18 unsafe concepts for the core setting, 20 unsafe concepts for a capacity-matched multi-edit setting, and 64 unsafe concepts for the mass-edit stress setting, dimension 64, null dimension 20. Reason: CPU validation for the exact closed-form editing computation before full diffusion-scale experiments.

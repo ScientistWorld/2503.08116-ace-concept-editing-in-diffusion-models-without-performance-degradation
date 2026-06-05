@@ -44,4 +44,20 @@ python method/ace_core.py \
   --ridge 1e-5 \
   --target-mode cross_projected
 
+python data/create_representation_benchmark.py \
+  --output data/representation_benchmark_medium.json \
+  --seed 2468 \
+  --dim 64 \
+  --out-dim 48 \
+  --normal-rank 44 \
+  --num-normal 112 \
+  --num-unsafe 20
+
+python method/ace_core.py \
+  --input data/representation_benchmark_medium.json \
+  --output results/medium_ace_representation.json \
+  --null-dim 20 \
+  --ridge 1e-5 \
+  --target-mode cross_projected
+
 bash scripts/evaluate.sh

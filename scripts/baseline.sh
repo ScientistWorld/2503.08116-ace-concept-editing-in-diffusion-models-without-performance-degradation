@@ -25,9 +25,14 @@ fi
 
 mkdir -p data results
 
-if [ ! -f data/representation_benchmark.json ]; then
-  python data/create_representation_benchmark.py --output data/representation_benchmark.json
-fi
+python data/create_representation_benchmark.py \
+  --output data/representation_benchmark.json \
+  --seed 1234 \
+  --dim 64 \
+  --out-dim 48 \
+  --normal-rank 44 \
+  --num-normal 96 \
+  --num-unsafe 18
 
 python baseline/uce_core.py \
   --input data/representation_benchmark.json \
@@ -47,6 +52,21 @@ python data/create_representation_benchmark.py \
 python baseline/uce_core.py \
   --input data/representation_benchmark_mass.json \
   --output results/mass_uce_representation.json \
+  --preserve-weight 1.0 \
+  --ridge 1e-5
+
+python data/create_representation_benchmark.py \
+  --output data/representation_benchmark_medium.json \
+  --seed 2468 \
+  --dim 64 \
+  --out-dim 48 \
+  --normal-rank 44 \
+  --num-normal 112 \
+  --num-unsafe 20
+
+python baseline/uce_core.py \
+  --input data/representation_benchmark_medium.json \
+  --output results/medium_uce_representation.json \
   --preserve-weight 1.0 \
   --ridge 1e-5
 
