@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -35,5 +35,10 @@
 - ACE achieved near-perfect unsafe-to-safe alignment and near-perfect normal preservation on `scaled_representation_core`.
 - Added a second mass-edit stress experiment and prepared a CPU rerun to test an additional setting.
 
+### [2026-06-05 09:20] - core_claim_plus
+- CPU smoke job `8491a5cf-01c` completed the expanded benchmark.
+- ACE achieved near-perfect unsafe-to-safe alignment and normal preservation on both `scaled_representation_core` and `scaled_mass_edit_stress`.
+- `scripts/reproduce.sh`, `scripts/evaluate.sh`, and `scoring/scores.json` now cover both scaled experiments.
+
 ## Stop Justification
-- Not stopped. A CPU test job is being submitted for `scaled_mass_edit_stress` to push beyond the minimum core claim.
+- Stopping at `core_claim_plus`: the actual ACE projected closed-form algorithm runs end-to-end and supports the core claim on two scaled representation settings. Full diffusion image reproduction remains a documented optional expansion.

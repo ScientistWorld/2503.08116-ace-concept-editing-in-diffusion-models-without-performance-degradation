@@ -15,11 +15,11 @@
 - CPU smoke test `bb65e294-264` generated the representation benchmark and UCE baseline artifact, then failed before ACE because `scripts/evaluate.sh` required both baseline and method outputs during the baseline-only step.
 - CPU smoke test `5a87460d-aca` completed end-to-end and wrote `scoring/scores.json`, but the ACE result did not support the core claim: `safe_alignment_cosine=0.391` and `erasure_mse=0.448`, while UCE aligned nearly perfectly. This is treated as a failed reproduction attempt, not a milestone.
 - CPU smoke test `b42a28f1-ec9` completed end-to-end after correcting the ACE solve. ACE reached `erasure_mse=2.24e-12`, `safe_alignment_cosine=1.0`, `preservation_mse=4.52e-5`, and `normal_preservation_cosine=0.99996` on `scaled_representation_core`.
+- CPU smoke test `8491a5cf-01c` completed the expanded benchmark. On `scaled_mass_edit_stress`, ACE reached `erasure_mse=2.03e-5`, `safe_alignment_cosine=0.99998`, `preservation_mse=6.18e-5`, and `normal_preservation_cosine=0.99995`.
 
 ## Remaining
 
-- Rerun `scripts/reproduce.sh` with the added `scaled_mass_edit_stress` experiment.
-- If budget allows, expand from representation metrics to image generation using Stable Diffusion v1.4/v2.1.
+- Optional future expansion: run full Stable Diffusion image generation with CI/I2P/COCO/profession prompts and CLIP/FID/LPIPS-style metrics.
 
 ## Issues
 
@@ -27,6 +27,7 @@
 - Official ACE-zero code has hard-coded author paths and stale README commands, so the runnable reproduction uses a portable implementation of the paper's equations while keeping the official code as provenance.
 - Fixed after `bb65e294-264`: baseline-only scoring should be valid because `scores.json` must include methods actually run, not force every method artifact to exist.
 - Fixed after `5a87460d-aca`: the portable ACE update used a projected-context least-squares variant that did not match the official closed-form solve. The method now applies `(R C^T P) (C C^T P + ridge I)^-1`.
+- No open blocking issues for the scaled representation reproduction.
 
 ## Deviations from Paper
 

@@ -27,8 +27,6 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
-gpus: 0
-test: true
-milestone: core_claim
-notes: "Run expanded CPU reproduction with the added scaled_mass_edit_stress experiment."
+action: done
+milestone: core_claim_plus
+notes: "Reproduced ACE projected closed-form editing on core and mass-edit scaled representation benchmarks; environment packaged."
