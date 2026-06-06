@@ -1,9 +1,6 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+# The system reads this file after the turn ends.
+action: submit
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Improvements: added branch_erasure_gap anti-shortcut metric, completed metric descriptions, kept legacy cross_leakage_mse at zero coefficient for scores.json compatibility, disabled hardware-dependent duration coefficients. Validation: python validate.py passes."
+notes: "Run evaluate_train.sh and evaluate_test.sh against existing final representation artifacts; populate split scores."
