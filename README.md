@@ -479,6 +479,35 @@ code.
 
 </details>
 
+### Iteration 4: gpt-5.5 (designer_stage_1)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 5m | **GPU**: 0.0h
+- **Jobs**: 13 total (12 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-06 22:57] - core_claim_plus
+- Continuation audit found the implementation remains a real ACE reproduction:
+  it edits diffusion cross-attention key/value matrices with closed-form
+  input null-space and cross-output projection updates, not a surrogate.
+- Re-ran `python validate.py --compare` and
+  `python validate.py --post-reproducer`; both passed.
+- Restored the reset milestone to `core_claim_plus`. Higher milestones would
+  require substantially broader paper benchmark coverage, such as CI/I2P/COCO,
+  profession bias, or Imagenette entity-retention experiments.
+
+### [2026-06-06 22:54] - core_claim_plus
+- Validated the runnable ACE reproduction with `python validate.py --compare`
+  and `python validate.py --post-reproducer`.
+- The image-level Stable Diffusion v1.5 experiment supports the core erasure
+  versus preservation claim, and the medium plus mass-edit representation
+  settings provide additional coverage beyond the minimum.
+- Evaluation remains method-independent: `eval/` reads generated artifacts and
+  does not import from `method/`.
+
+</details>
+
 
 ---
 
