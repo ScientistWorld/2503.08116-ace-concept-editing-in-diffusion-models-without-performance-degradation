@@ -35,6 +35,7 @@ if [ -e results/image_level/manifest.json ]; then
   python eval/image_clip_metrics.py \
     --manifest results/image_level/manifest.json \
     --clip data/downloads/clip-vit-base-patch32 \
+    --config data/image_concept_prompts.json \
     --output scoring/image_scores.json \
     --device cuda
   python eval/merge_scores.py scoring/scores.json scoring/image_scores.json --output scoring/scores.json

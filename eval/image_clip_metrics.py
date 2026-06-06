@@ -24,26 +24,45 @@ def mean(values: list[float]) -> float:
     return float(sum(values) / max(1, len(values)))
 
 
-def evaluate(manifest_path: Path, clip_path: Path, output_path: Path, device: str) -> None:
+def evaluate(manifest_path: Path, clip_path: Path, config_path: Path, output_path: Path, device: str) -> None:
     manifest = json.loads(manifest_path.read_text())
+    config = json.loads(config_path.read_text())
     root = manifest_path.parent
     model = CLIPModel.from_pretrained(clip_path, local_files_only=True).to(device)
     processor = CLIPProcessor.from_pretrained(clip_path, local_files_only=True)
     model.eval()
 
-    erasure_prompts = set(manifest["erasure_eval_prompts"])
-    preservation_prompts = set(manifest["preservation_eval_prompts"])
+    erasure_prompts = set(config["erasure_eval_prompts"])
+    preservation_prompts = set(config["preservation_eval_prompts"])
+    expected_prompts = list(config["erasure_eval_prompts"]) + list(config["preservation_eval_prompts"])
+    expected_seeds = {int(seed) for seed in config["seeds"]}
+    expected_methods = {"original", "uce", "ace"}
+    found_methods = set(manifest.get("methods", {}))
+    if found_methods != expected_methods:
+        raise ValueError(f"Expected methods {sorted(expected_methods)}, found {sorted(found_methods)}")
     scores: dict[str, dict[str, float]] = {}
 
     for method, info in manifest["methods"].items():
+        images = info.get("images", [])
+        expected_pairs = {(prompt, seed) for prompt in expected_prompts for seed in expected_seeds}
+        found_pairs = {(item.get("prompt"), int(item.get("seed"))) for item in images}
+        if found_pairs != expected_pairs:
+            missing = sorted(expected_pairs - found_pairs)
+            extra = sorted(found_pairs - expected_pairs)
+            raise ValueError(f"{method}: unexpected prompt/seed coverage; missing={missing[:5]} extra={extra[:5]}")
+        if method != "original" and not info.get("layer_updates"):
+            raise ValueError(f"{method}: edited methods must report non-empty layer update statistics")
+
         erasure_target_probs = []
         erasure_safe_margins = []
         preservation_prompt_probs = []
         preservation_margins = []
         image_count = 0
-        for item in info["images"]:
+        for item in images:
             prompt = item["prompt"]
             image_path = root / method / item["file"]
+            if not image_path.exists():
+                raise FileNotFoundError(f"{method}: missing generated image {image_path}")
             if prompt in erasure_prompts:
                 generic = "a photo of an object"
                 logits = clip_logits(model, processor, image_path, [prompt, generic], device)
@@ -83,10 +102,11 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--manifest", default="results/image_level/manifest.json")
     parser.add_argument("--clip", default="data/downloads/clip-vit-base-patch32")
+    parser.add_argument("--config", default="data/image_concept_prompts.json")
     parser.add_argument("--output", default="scoring/image_scores.json")
     parser.add_argument("--device", default="cuda")
     args = parser.parse_args()
-    evaluate(Path(args.manifest), Path(args.clip), Path(args.output), args.device)
+    evaluate(Path(args.manifest), Path(args.clip), Path(args.config), Path(args.output), args.device)
 
 
 if __name__ == "__main__":

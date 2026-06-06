@@ -55,10 +55,10 @@ def null_projector(x: torch.Tensor, null_dim: int | None) -> torch.Tensor:
 
 def ace_update(w: torch.Tensor, t1: torch.Tensor, target: torch.Tensor, p_in: torch.Tensor, ridge: float) -> torch.Tensor:
     residual = target - w @ t1
-    covariance = t1 @ t1.T
-    lhs = covariance @ p_in + ridge * torch.eye(covariance.shape[0], device=w.device, dtype=torch.float32)
-    rhs = residual @ t1.T @ p_in
-    delta = torch.linalg.solve(lhs.T, rhs.T).T
+    projected_t1 = p_in @ t1
+    gram = projected_t1 @ projected_t1.T + ridge * torch.eye(projected_t1.shape[0], device=w.device, dtype=torch.float32)
+    hat_delta = residual @ projected_t1.T @ torch.linalg.pinv(gram)
+    delta = hat_delta @ p_in
     return w + delta
 
 

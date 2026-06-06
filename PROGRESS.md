@@ -11,6 +11,9 @@ layers with UCE and ACE, generates fixed erasure/preservation prompt images,
 scores them with local CLIP, merges image scores into `scoring/scores.json`,
 and validates with `python validate.py --compare`.
 
+Current committed `scoring/scores.json` remains representation-only until the
+submitted image-level job writes and merges `scoring/image_scores.json`.
+
 The workspace contains a runnable scaled reproduction of ACE's core algorithm:
 null-space constrained closed-form editing of diffusion-style cross-attention
 key/value projection matrices. The final environment validates successfully
@@ -52,7 +55,7 @@ claim.
 
 ## Results Achieved
 
-Final `scoring/scores.json` contains three scored experiments:
+Current `scoring/scores.json` contains three scored representation experiments:
 
 - `scaled_representation_core`: ACE reaches `cross_erasure_mse=3.59e-12`,
   `cross_alignment_cosine=1.0`, `preservation_mse=9.93e-19`, and

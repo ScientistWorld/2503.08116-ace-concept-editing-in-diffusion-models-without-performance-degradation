@@ -43,17 +43,17 @@ def ace_update(
 ) -> np.ndarray:
     """Apply the ACE closed-form projected update.
 
-    This mirrors the official implementation:
-        Delta = (R C^T P) (C C^T P + ridge I)^-1
-    where C are edited-concept representations, R is the residual to the safe
-    target, and P is the normal-concept null-space projector.
+    ACE optimizes an unconstrained perturbation hat(Delta) against projected
+    edited concepts P T1, then applies the actual model update as
+    hat(Delta) P. The final postmultiplication is what guarantees
+    Delta T0 = hat(Delta) P T0 = 0 for normal concepts in Eq. 6.
     """
 
     residual = target - w @ t1
-    covariance = t1 @ t1.T
-    lhs = covariance @ input_projector + ridge * np.eye(covariance.shape[0])
-    rhs = residual @ t1.T @ input_projector
-    delta = np.linalg.solve(lhs.T, rhs.T).T
+    projected_t1 = input_projector @ t1
+    gram = projected_t1 @ projected_t1.T + ridge * np.eye(projected_t1.shape[0])
+    hat_delta = residual @ projected_t1.T @ np.linalg.pinv(gram)
+    delta = hat_delta @ input_projector
     return w + delta
 
 
@@ -111,7 +111,7 @@ def main() -> None:
     parser.add_argument(
         "--target-mode",
         choices=["full", "cross_projected"],
-        default="full",
+        default="cross_projected",
         help="Use full safe targets or optional cross-output projected targets.",
     )
     args = parser.parse_args()
