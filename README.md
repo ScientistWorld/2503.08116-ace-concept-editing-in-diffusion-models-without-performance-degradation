@@ -24,28 +24,27 @@ better CLIP, LPIPS, FID, retention, and editing-time results.
 
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-How can a text-to-image diffusion model be edited so that specified unsafe,
-copyright-related, biased, or otherwise unwanted concepts are suppressed while
-the model still generates normal prompts with high semantic fidelity and image
-quality?
+How can a text-to-image generator be modified so that specified unwanted
+concepts are suppressed while unrelated prompts still produce semantically
+aligned, high-quality images?
 
 ## Why It Matters
 
-Text-to-image models can produce harmful or legally risky content. A useful
-editing benchmark must test both sides of the goal: unwanted concepts should be
-removed, and unrelated generation behavior should not collapse.
+Text-to-image systems can produce unsafe, biased, or legally risky content. A
+useful editing benchmark must therefore measure both the intended reduction of
+target concepts and the collateral impact on normal generation behavior.
 
 ## Success Criteria
 
-A successful system reduces the target concept signal, preserves unrelated
-concept representations or outputs, keeps prompt alignment high, and does so
-without expensive retraining or large model changes.
+A successful submission should:
+
+- reduce the measured signal for targeted unwanted concepts;
+- preserve prompt alignment on unrelated prompts;
+- avoid large unnecessary changes to the underlying model behavior;
+- work under the fixed data, prompt, seed, and scoring conditions defined in
+  this benchmark.
 
 ---
 
@@ -86,43 +85,45 @@ closed-form null-space editing is much faster than prior baselines.
 
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
-The benchmark measures concept suppression and preservation together. The
-image-level core experiment scores generated images with a frozen CLIP model:
-targeted prompts should become less aligned with the unwanted target concept,
-while unrelated prompts should remain aligned with their requested content. It
-also reports the mean relative parameter update as a constraint metric.
+The benchmark measures concept suppression and preservation together.
 
-The representation diagnostics evaluate the same trade-off in a controlled
-matrix setting. Their primary benefit metrics are MSE and cosine alignment to a
-protected safe target. They also report MSE and cosine alignment against the
-full safe target as diagnostics, a branch-balance check, preservation MSE on
-normal concepts, cosine preservation on normal concepts, and relative edit
-norm.
+The image-level experiment scores generated images with a frozen CLIP model.
+Target prompts should become less aligned with the unwanted target concept,
+while unrelated prompts should remain aligned with their requested content. The
+evaluation also reports the average relative size of the model update as a
+constraint metric.
+
+The representation-level experiments provide controlled diagnostics for the
+same trade-off. They measure how close targeted outputs move to safe targets,
+how much unrelated normal outputs drift from their original behavior, whether
+both scored branches are handled consistently, and how large the submitted
+update is.
 
 ## Baselines and Targets
 
-The main target is to improve the erasure-preservation trade-off: targeted
-concepts should move toward safe targets while unrelated normal concepts remain
-close to their original representations. A valid improvement must not achieve
-better erasure by causing large collateral changes or by editing only one scored
-branch of the representation.
+The main target is the erasure-preservation trade-off. A valid improvement must
+not get better erasure by causing large collateral drift, by damaging unrelated
+prompts, or by changing the fixed benchmark inputs.
 
 ## Evaluation Protocol
 
-Run `scripts/reproduce.sh` to regenerate the baseline artifacts, method
-artifacts, image outputs, and merged `scoring/scores.json`.
+Run:
 
-For representation experiments, future methods must write the edited matrix
-fields `Wk` and `Wv` for each experiment artifact so `scripts/evaluate.sh` can
-score them against the fixed benchmark data without importing method code. For
-the image-level experiment, future methods must write a manifest and generated
-images in the format produced under `results/image_level/`; `scripts/evaluate_image.sh`
-then computes CLIP-based scores from those artifacts without importing method
-code.
+```bash
+bash scripts/evaluate.sh
+```
+
+The evaluator reads artifacts already written under `results/` and writes
+`scoring/scores.json`. It scores saved artifacts rather than importing or
+executing a submission's implementation.
+
+For the image-level experiment, submissions must provide generated images and a
+manifest under `results/image_level/` using the fixed prompt and seed layout.
+For representation-level experiments, submissions must provide JSON artifacts
+with the edited arrays named by the evaluator. Fixed benchmark inputs are
+loaded from `data/`, not from the submitted method code.
 
 ---
 
@@ -583,6 +584,54 @@ code.
 - Restored the reset milestone to `core_claim_plus`. Higher milestones would
   require substantially broader paper benchmark coverage, such as CI/I2P/COCO,
   profession bias, or Imagenette entity-retention experiments.
+
+### [2026-06-06 22:54] - core_claim_plus
+- Validated the runnable ACE reproduction with `python validate.py --compare`
+  and `python validate.py --post-reproducer`.
+- The image-level Stable Diffusion v1.5 experiment supports the core erasure
+  versus preservation claim, and the medium plus mass-edit representation
+  settings provide additional coverage beyond the minimum.
+- Evaluation remains method-independent: `eval/` reads generated artifacts and
+  does not import from `method/`.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 7m | **GPU**: 0.0h
+- **Jobs**: 15 total (14 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-06 22:57] - core_claim_plus
+- Continuation audit found the implementation remains a real ACE reproduction:
+  it edits diffusion cross-attention key/value matrices with closed-form
+  input null-space and cross-output projection updates, not a surrogate.
+- Re-ran `python validate.py --compare` and
+  `python validate.py --post-reproducer`; both passed.
+- Restored the reset milestone to `core_claim_plus`. Higher milestones would
+  require substantially broader paper benchmark coverage, such as CI/I2P/COCO,
+  profession bias, or Imagenette entity-retention experiments.
+
+### [2026-06-06 23:24] - core_claim_plus
+- Patched aggregate evaluators to report declared worst-case representation
+  metrics and image probability standard deviations from saved artifacts.
+- Submitting a CPU test-container validation job because the login-node Python
+  environment lacks NumPy.
+
+### [2026-06-06 23:31] - core_claim_plus
+- Final verification pass found the claimed milestone still broadly justified.
+- Cleaned from-scratch-facing documentation and replaced a stale verification
+  report; submitting a CPU validation job to regenerate aggregate scores with
+  the patched evaluator fields.
+
+### [2026-06-06 23:34] - core_claim_plus
+- CPU validation job `ffde91da-158` completed successfully.
+- Regenerated aggregate scoring outputs include the declared worst-case
+  representation metrics and image probability standard deviations.
+- Final `python validate.py --compare` and
+  `python validate.py --post-reproducer` checks pass.
 
 ### [2026-06-06 22:54] - core_claim_plus
 - Validated the runnable ACE reproduction with `python validate.py --compare`
