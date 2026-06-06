@@ -2,7 +2,16 @@
 
 ## Final Status
 
-Current milestone: `core_claim`.
+Current milestone: `core_claim_plus`.
+
+Update 2026-06-06 23:02 UTC: continuation audit restored and advanced the
+milestone after reset. The implementation is a faithful ACE reproduction rather
+than a surrogate: it edits cross-attention key/value matrices with closed-form
+null-space and cross-projection updates. Evaluation code reads saved artifacts
+and generated images without importing from `method/`. The existing results
+support the core image-level claim and include additional scaled medium and
+mass-edit representation settings, so the workspace now qualifies for
+`core_claim_plus`.
 
 Update 2026-06-06 22:36 UTC: GPU job `7a329089-413` completed successfully
 with one GPU. It regenerated the corrected representation artifacts, edited
