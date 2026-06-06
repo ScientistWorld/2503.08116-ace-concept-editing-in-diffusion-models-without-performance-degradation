@@ -1,5 +1,11 @@
 # Experiment Overview
 
+## sd15_object_erasure_image_core
+Tests whether concept editing changes actual Stable Diffusion v1.5 image
+outputs for targeted object prompts while preserving semantic alignment on
+unrelated prompts. This is the minimum image-level experiment used to move
+beyond representation-only evidence.
+
 ## scaled_representation_core
 Tests the core trade-off in concept editing: targeted concepts should be moved
 toward protected safe behavior while unrelated normal concepts remain close to

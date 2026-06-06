@@ -80,11 +80,13 @@ which makes the erasure-preservation trade-off measurable.
 
 ## Remaining Work
 
-To reach `core_claim`, the next step is a full Stable Diffusion
-image-generation reproduction using the paper's CI, I2P, COCO, profession, and
-entity-retention prompt sets with CLIP, LPIPS, FID, nudity, and bias metrics.
-The current scaled benchmark is useful for the core matrix-editing computation
-but does not reproduce the paper's full image-level tables.
+To reach `core_claim`, the current next step is the submitted Stable Diffusion
+v1.5 image-level experiment `sd15_object_erasure_image_core`. It edits real
+cross-attention layers with ACE, generates fixed erased-concept and
+preservation prompts for original/UCE/ACE, and scores the outputs with CLIP. If
+that job demonstrates target suppression without preservation collapse, the
+workspace can be promoted to `core_claim`. Full CI, I2P, COCO, profession, and
+entity-retention prompt sets remain future expansion work.
 
 ## Deviations from Paper
 

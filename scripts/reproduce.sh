@@ -18,8 +18,12 @@ set -e
 
 cd /home/user
 
-rm -f results/*_representation.json results/ace_representation.json results/uce_representation.json
+rm -f results/*_representation.json results/ace_representation.json results/uce_representation.json scoring/image_scores.json
+rm -rf results/image_level
 
 bash scripts/baseline.sh uce
 bash scripts/method.sh
+bash scripts/image_method.sh
+bash scripts/evaluate_image.sh
+python eval/merge_scores.py scoring/scores.json scoring/image_scores.json --output scoring/scores.json
 python validate.py --compare

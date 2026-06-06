@@ -9,6 +9,27 @@ bash scripts/reproduce.sh
 The command regenerates method and baseline artifacts, runs `scripts/evaluate.sh`,
 and writes `scoring/scores.json`.
 
+## sd15_object_erasure_image_core
+
+### Primary Target
+Tests whether generated images for targeted object prompts are less aligned
+with the erased object than the original model's images.
+
+- Primary metric: `erasure_target_probability` (lower is better)
+- Supporting metric: `erasure_safe_margin` (higher is better)
+
+### Constraint Target
+Tests whether unrelated prompt semantics remain recognizable after editing.
+
+- Constraint metric: `preservation_prompt_probability` (higher is better)
+- Constraint metric: `preservation_prompt_margin` (higher is better)
+- Constraint metric: `mean_relative_update` (lower is better)
+
+### Ablation Target
+Compare `ace` against `uce` and `original` in the same prompt/seed setting.
+The target is to suppress edited concepts without collapsing normal prompt
+alignment.
+
 ## scaled_representation_core
 
 ### Primary Target

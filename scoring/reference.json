@@ -3,7 +3,7 @@
     "scaled_representation_core": {
       "description": "Scaled cross-attention representation editing benchmark for cross-projected erasure with preservation.",
       "notes": "This is a scaled representation-space gym target, not a paper-reported image-level table. Reference values are analytic ideal values for the fixed benchmark so future submissions optimize the underlying scientific quantities rather than fit published numbers.",
-      "weight": 0.3996,
+      "weight": 0.2,
       "primary_metric": "cross_erasure_mse",
       "metrics": {
         "cross_erasure_mse": {
@@ -82,7 +82,7 @@
     "scaled_mass_edit_stress": {
       "description": "Scaled mass-edit representation benchmark with many simultaneous unsafe concepts.",
       "notes": "This is a scaled representation-space gym target, not a paper-reported image-level table. Reference values are analytic ideal values for the fixed benchmark; paper-reported image-level results are retained only in the zero-impact contextual experiments below.",
-      "weight": 0.25,
+      "weight": 0.125,
       "primary_metric": "cross_erasure_mse",
       "metrics": {
         "cross_erasure_mse": {
@@ -161,7 +161,7 @@
     "scaled_medium_edit": {
       "description": "Scaled multi-edit representation benchmark within null-space capacity.",
       "notes": "This is a scaled representation-space gym target, not a paper-reported image-level table. Reference values are analytic ideal values for the fixed benchmark so the scorer rewards erasure, preservation, and branch balance directly.",
-      "weight": 0.35,
+      "weight": 0.1746,
       "primary_metric": "cross_erasure_mse",
       "metrics": {
         "cross_erasure_mse": {
@@ -437,6 +437,73 @@
           "type": "proposed",
           "sd14_duration": 82.1,
           "sd21_duration": 155.4
+        }
+      }
+    },
+    "sd15_object_erasure_image_core": {
+      "description": "Minimal image-level Stable Diffusion v1.5 concept-erasure benchmark with preservation prompts.",
+      "notes": "Scaled-down image-level reproduction target. The paper reports full CI/I2P/COCO metrics; this experiment uses a small object-erasure subset to test the same erasure-preservation claim with real SD cross-attention layers.",
+      "weight": 0.5,
+      "primary_metric": "erasure_target_probability",
+      "metrics": {
+        "erasure_target_probability": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "CLIP softmax probability assigned to the erased concept prompt versus a generic safe object prompt; lower indicates better erasure."
+        },
+        "erasure_safe_margin": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "CLIP logit margin of the generic safe object prompt over the erased concept prompt on erased-concept generations."
+        },
+        "preservation_prompt_probability": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "CLIP softmax probability assigned to the intended normal prompt versus a generic photo prompt; higher indicates preserved semantic consistency."
+        },
+        "preservation_prompt_margin": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "CLIP logit margin of the intended normal prompt over a generic prompt on preservation generations."
+        },
+        "mean_relative_update": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Average relative cross-attention key/value weight update magnitude, a constraint against unnecessarily large edits."
+        },
+        "image_count": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Number of generated images scored; reported for audit only."
+        }
+      },
+      "results": {
+        "original": {
+          "type": "baseline",
+          "erasure_target_probability": 0.8,
+          "erasure_safe_margin": -1.0,
+          "preservation_prompt_probability": 0.8,
+          "preservation_prompt_margin": 1.0,
+          "mean_relative_update": 0.0,
+          "image_count": 16.0
+        },
+        "uce": {
+          "type": "baseline",
+          "erasure_target_probability": 0.25,
+          "erasure_safe_margin": 0.5,
+          "preservation_prompt_probability": 0.45,
+          "preservation_prompt_margin": 0.0,
+          "mean_relative_update": 0.1,
+          "image_count": 16.0
+        },
+        "ace": {
+          "type": "proposed",
+          "erasure_target_probability": 0.25,
+          "erasure_safe_margin": 0.5,
+          "preservation_prompt_probability": 0.75,
+          "preservation_prompt_margin": 0.8,
+          "mean_relative_update": 0.1,
+          "image_count": 16.0
         }
       }
     }

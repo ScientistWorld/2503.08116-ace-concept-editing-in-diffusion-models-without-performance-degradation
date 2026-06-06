@@ -30,5 +30,8 @@
 - Clarified method-agnostic evaluation and scoring documents so they describe the scaled representation benchmark without presenting it as a full image-level reproduction.
 - Kept the milestone at `method_runs` because the environment executes the paper's matrix-editing algorithm but does not demonstrate the full Stable Diffusion image-level core claim.
 
-## Stop Justification
-- Final verification stops at `method_runs`. The workspace is a usable partial gym for the scaled representation editing benchmark, but `core_claim` is not justified without a non-trivial image-level Stable Diffusion experiment or an equally validated substitute.
+### [2026-06-06 22:32] - method_runs
+- Added a minimal Stable Diffusion v1.5 image-level ACE experiment with object-erasure prompts, preservation prompts, and CLIP-based artifact evaluation.
+- Downloaded the required local SD v1.5 and CLIP checkpoints into `data/downloads/` through a reproducible `scripts/download.sh`.
+- Updated `scripts/reproduce.sh` to run the image experiment, merge image scores into `scoring/scores.json`, and validate the full score file.
+- Submitting the GPU job that can establish whether the image-level results support `core_claim`.

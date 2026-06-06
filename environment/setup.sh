@@ -16,4 +16,17 @@
 
 set -e
 
-uv pip install --system numpy
+uv pip install --system \
+  torch==2.3.1 \
+  torchvision==0.18.1 \
+  --index-url https://download.pytorch.org/whl/cu121
+
+uv pip install --system \
+  numpy \
+  diffusers==0.30.3 \
+  transformers==4.44.2 \
+  accelerate==0.33.0 \
+  safetensors==0.4.5 \
+  pillow==10.4.0 \
+  tqdm==4.66.5 \
+  scipy==1.13.1
