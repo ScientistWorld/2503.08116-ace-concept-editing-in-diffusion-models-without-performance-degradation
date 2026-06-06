@@ -153,10 +153,15 @@ which makes the erasure-preservation trade-off measurable.
 
 ## Remaining Work
 
-The current reproduction is complete at `core_claim`. Higher milestones would
-require expanding to the paper's full CI, I2P, COCO, profession, and
+The current reproduction is complete at `core_claim_plus`. Higher milestones
+would require expanding to the paper's full CI, I2P, COCO, profession, and
 entity-retention prompt sets, or running SD v1.4/v2.1 at the paper's larger
 1000-concept scale.
+
+## Final Validation
+
+- `python validate.py --compare` passed on 2026-06-06 22:54 UTC.
+- `python validate.py --post-reproducer` passed on 2026-06-06 22:54 UTC.
 
 ## Deviations from Paper
 
