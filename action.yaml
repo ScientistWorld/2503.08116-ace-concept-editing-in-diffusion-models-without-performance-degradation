@@ -1,6 +1,6 @@
 # The system reads this file after the turn ends.
-action: done
+action: submit
 gpus: 0
-test: false
-milestone: core_claim
-notes: "Packaging audit passed: active reproduction uses tracked/generated representation benchmarks, download.sh is an intentional no-op, no shared paths are referenced, and validation passes."
+test: true
+milestone: method_runs
+notes: "CPU container test: regenerate ACE/UCE representation artifacts with fixed-dimension ACE projectors, evaluate against fixed tracked benchmark data, write main/train/test scores, and run validation."
