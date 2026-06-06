@@ -81,6 +81,15 @@ baseline and exact prompt/seed coverage. `scoring/TARGETS.md` now documents the
 worst-case, branch-gap, and probability-standard-deviation metrics already
 present in the score files.
 
+Update 2026-06-06 23:48 UTC: final verification generalized the aggregate
+representation evaluator so future methods are discovered from
+`results/*_representation.json`, `results/medium_*_representation.json`, and
+`results/mass_*_representation.json` rather than fixed included method names.
+CPU validation job `08dd6087-32d` completed with exit code 0 and passed
+`python validate.py --compare` plus `python validate.py --post-reproducer`
+inside the compute container. The workspace is ready for gym use at
+`core_claim_plus`.
+
 Update 2026-06-06 22:24 UTC: continuation audit found that current
 `scoring/scores.json` is stale relative to the corrected ACE implementation.
 The code now applies the paper's projected update as `hat_delta @ P`, and the
@@ -201,6 +210,9 @@ entity-retention prompt sets, or running SD v1.4/v2.1 at the paper's larger
 - Final local checks `python validate.py --compare` and
   `python validate.py --post-reproducer` passed again on
   2026-06-06 23:34 UTC.
+- CPU validation job `08dd6087-32d` completed with exit code 0 on
+  2026-06-06 23:47 UTC. It exercised the generalized evaluator and final
+  validator suite in the compute container.
 
 ## Deviations from Paper
 

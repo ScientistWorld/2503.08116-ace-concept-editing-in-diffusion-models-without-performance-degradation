@@ -4,6 +4,14 @@
 
 ## Progress Log
 
+### [2026-06-06 23:48] - core_claim_plus
+- CPU validation job `08dd6087-32d` completed with exit code 0.
+- The job exercised the generalized representation evaluator, image scorer,
+  train/test slice evaluators, `python validate.py --compare`, and
+  `python validate.py --post-reproducer` inside the compute container.
+- Final verification keeps the milestone at `core_claim_plus`; remaining gaps
+  are benchmark scale and full paper coverage, not reproduction correctness.
+
 ### [2026-06-06 23:43] - core_claim_plus
 - Final verification found a gym-usability issue in the aggregate
   representation evaluator: it was still wired to fixed included method names.
