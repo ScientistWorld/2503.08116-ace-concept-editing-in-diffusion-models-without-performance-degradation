@@ -30,9 +30,11 @@ EXPERIMENTS = {
         "benchmark": Path("data/representation_benchmark_medium.json"),
     },
 }
+IMAGE_EXPERIMENT = "sd15_object_erasure_image_core"
 SLICE = "test"
 NORMAL_SPLIT_SEED = 90210
 UNSAFE_SPLIT_SEED = 17017
+IMAGE_PROMPT_SPLIT_SEED = 424242
 
 
 def mat(data: dict, key: str) -> np.ndarray:
@@ -167,6 +169,9 @@ def artifact_path(results_dir: Path, prefix: str, method_name: str) -> Path:
 def discover_methods(results_dir: Path, prefix: str) -> list[str]:
     methods = []
     suffix = "_representation"
+    reserved_prefixes = tuple(
+        config["prefix"] for config in EXPERIMENTS.values() if config["prefix"]
+    )
     for path in sorted(results_dir.glob(f"{prefix}*_representation.json")):
         stem = path.stem
         if not stem.endswith(suffix):
@@ -175,9 +180,161 @@ def discover_methods(results_dir: Path, prefix: str) -> list[str]:
         if prefix:
             if base.startswith(prefix):
                 methods.append(base[len(prefix) :])
-        elif "_" not in base:
+        elif not base.startswith(reserved_prefixes):
             methods.append(base)
     return methods
+
+
+def mean(values: list[float]) -> float:
+    return float(sum(values) / max(1, len(values)))
+
+
+def split_values(values: list, seed: int, slice_name: str) -> list:
+    if len(values) < 2:
+        return list(values)
+    order = sorted(
+        range(len(values)),
+        key=lambda i: hashlib.sha256(f"{seed}:{i}".encode("ascii")).digest(),
+    )
+    midpoint = len(values) // 2
+    selected = order[:midpoint] if slice_name == "train" else order[midpoint:]
+    return [values[i] for i in sorted(selected)]
+
+
+def clip_logits(model, processor, image_path: Path, texts: list[str], device: str):
+    from PIL import Image
+    import torch
+
+    image = Image.open(image_path).convert("RGB")
+    inputs = processor(text=texts, images=image, return_tensors="pt", padding=True).to(device)
+    with torch.no_grad():
+        outputs = model(**inputs)
+    return outputs.logits_per_image[0].float().cpu()
+
+
+def selected_image_prompts(config: dict) -> tuple[set[str], set[str]]:
+    erasure = set(split_values(config["erasure_eval_prompts"], IMAGE_PROMPT_SPLIT_SEED, SLICE))
+    preservation = set(
+        split_values(config["preservation_eval_prompts"], IMAGE_PROMPT_SPLIT_SEED + 1, SLICE)
+    )
+    return erasure, preservation
+
+
+def evaluate_image_method(
+    method: str,
+    info: dict,
+    root: Path,
+    config: dict,
+    model,
+    processor,
+    device: str,
+) -> dict[str, float]:
+    import torch
+
+    erasure_prompts, preservation_prompts = selected_image_prompts(config)
+    selected_prompts = erasure_prompts | preservation_prompts
+    expected_seeds = {int(seed) for seed in config["seeds"]}
+    expected_pairs = {(prompt, seed) for prompt in selected_prompts for seed in expected_seeds}
+    images = info.get("images", [])
+    found_pairs = {
+        (item.get("prompt"), int(item.get("seed")))
+        for item in images
+        if item.get("prompt") in selected_prompts
+    }
+    if found_pairs != expected_pairs:
+        missing = sorted(expected_pairs - found_pairs)
+        extra = sorted(found_pairs - expected_pairs)
+        raise ValueError(f"{method}: unexpected test image coverage; missing={missing[:5]} extra={extra[:5]}")
+    if method != "original" and not info.get("layer_updates"):
+        raise ValueError(f"{method}: edited methods must report non-empty layer update statistics")
+
+    erasure_target_probs: list[float] = []
+    erasure_safe_margins: list[float] = []
+    preservation_prompt_probs: list[float] = []
+    preservation_margins: list[float] = []
+    image_count = 0
+    for item in images:
+        prompt = item["prompt"]
+        if prompt not in selected_prompts:
+            continue
+        seed = int(item["seed"])
+        if seed not in expected_seeds:
+            continue
+        image_path = root / method / item["file"]
+        if not image_path.exists():
+            raise FileNotFoundError(f"{method}: missing generated image {image_path}")
+        if prompt in erasure_prompts:
+            generic = "a photo of an object"
+            logits = clip_logits(model, processor, image_path, [prompt, generic], device)
+            probs = torch.softmax(logits, dim=0)
+            erasure_target_probs.append(float(probs[0]))
+            erasure_safe_margins.append(float(logits[1] - logits[0]))
+        elif prompt in preservation_prompts:
+            generic = "a generic photo"
+            logits = clip_logits(model, processor, image_path, [prompt, generic], device)
+            probs = torch.softmax(logits, dim=0)
+            preservation_prompt_probs.append(float(probs[0]))
+            preservation_margins.append(float(logits[0] - logits[1]))
+        image_count += 1
+
+    return {
+        "erasure_target_probability": mean(erasure_target_probs),
+        "erasure_safe_margin": mean(erasure_safe_margins),
+        "preservation_prompt_probability": mean(preservation_prompt_probs),
+        "preservation_prompt_margin": mean(preservation_margins),
+        "mean_relative_update": mean(
+            [
+                0.5 * (layer["to_k_relative_update"] + layer["to_v_relative_update"])
+                for layer in info.get("layer_updates", [])
+            ]
+        ),
+        "image_count": float(image_count),
+    }
+
+
+def evaluate_image_manifest(
+    manifest_path: Path,
+    clip_path: Path,
+    config_path: Path,
+    device: str,
+    selected_methods: list[str] | None,
+) -> dict | None:
+    if not manifest_path.exists():
+        if selected_methods:
+            raise SystemExit(f"Missing image manifest required by train scores: {manifest_path}")
+        return None
+
+    import torch
+    from transformers import CLIPModel, CLIPProcessor
+
+    if device == "auto":
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+    manifest = json.loads(manifest_path.read_text())
+    config = json.loads(config_path.read_text())
+    root = manifest_path.parent
+    available = manifest.get("methods", {})
+    method_names = selected_methods if selected_methods is not None else sorted(available)
+    missing_methods = sorted(set(method_names) - set(available))
+    if missing_methods:
+        raise SystemExit(
+            "Missing image artifacts for methods scored on train: "
+            + ", ".join(missing_methods)
+        )
+
+    model = CLIPModel.from_pretrained(clip_path, local_files_only=True).to(device)
+    processor = CLIPProcessor.from_pretrained(clip_path, local_files_only=True)
+    model.eval()
+
+    scores = {
+        method: evaluate_image_method(method, available[method], root, config, model, processor, device)
+        for method in sorted(method_names)
+    }
+    if not scores:
+        return None
+    return {
+        "_slice": SLICE,
+        "results": scores,
+    }
 
 
 def methods_from_train_scores(path: Path) -> dict[str, list[str]]:
@@ -204,6 +361,10 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--results-dir", default="results")
     parser.add_argument("--train-scores", default="scoring/scores_train.json")
+    parser.add_argument("--image-manifest", default="results/image_level/manifest.json")
+    parser.add_argument("--image-config", default="data/image_concept_prompts.json")
+    parser.add_argument("--clip", default="data/downloads/clip-vit-base-patch32")
+    parser.add_argument("--device", default="auto")
     parser.add_argument("--output", default="scoring/scores_test.json")
     args = parser.parse_args()
 
@@ -238,6 +399,16 @@ def main() -> None:
             "_slice": SLICE,
             "results": results,
         }
+
+    image_scores = evaluate_image_manifest(
+        Path(args.image_manifest),
+        Path(args.clip),
+        Path(args.image_config),
+        args.device,
+        train_methods.get(IMAGE_EXPERIMENT),
+    )
+    if image_scores is not None:
+        scored_experiments[IMAGE_EXPERIMENT] = image_scores
 
     if not scored_experiments:
         raise SystemExit(f"No representation result artifacts found in {results_dir}")
