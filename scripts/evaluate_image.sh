@@ -10,4 +10,4 @@ python eval/image_clip_metrics.py \
   --clip data/downloads/clip-vit-base-patch32 \
   --config data/image_concept_prompts.json \
   --output scoring/image_scores.json \
-  --device cuda
+  --device auto

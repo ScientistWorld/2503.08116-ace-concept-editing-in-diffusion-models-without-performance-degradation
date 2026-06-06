@@ -2,7 +2,15 @@
 
 ## Final Status
 
-Current milestone: `method_runs`.
+Current milestone: `none` for this continuation until the corrected ACE update
+is rerun in the container.
+
+Update 2026-06-06 22:24 UTC: continuation audit found that current
+`scoring/scores.json` is stale relative to the corrected ACE implementation.
+The code now applies the paper's projected update as `hat_delta @ P`, and the
+image evaluator uses a fixed prompt config with automatic CPU/GPU device
+selection. A fresh job is being submitted to regenerate representation scores
+and run the SD v1.5 image-level experiment.
 
 Update 2026-06-06 22:20 UTC: prepared a GPU submission for the image-level
 core experiment. `scripts/run.sh` calls `scripts/reproduce.sh`, which now runs
@@ -79,7 +87,8 @@ which makes the erasure-preservation trade-off measurable.
   baseline and method artifacts. The evaluator now scores whichever expected
   artifacts exist.
 - An early ACE implementation used an incorrect projected least-squares variant.
-  It was fixed to the closed-form update `(R C^T P) (C C^T P + ridge I)^-1`.
+  It was fixed so ACE solves on projected edited concepts `P T1` and applies
+  the actual perturbation as `hat_delta @ P`, preserving normal concepts.
 - A random-output benchmark made cross-projected targets degenerate. The data
   generator now creates an explicit normal-output subspace and output null
   subspace.

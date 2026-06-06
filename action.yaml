@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: method_runs
-notes: "Run scripts/run.sh: representation checks plus SD v1.5 image-level ACE/UCE concept-erasure experiment, CLIP scoring, score merge, and validation."
+milestone: none
+notes: "Continuation audit found stale artifacts after the corrected ACE projected update. Run scripts/run.sh to regenerate representation scores, run the SD v1.5 image-level ACE/UCE experiment, score outputs, and validate."

@@ -104,9 +104,12 @@ def main() -> None:
     parser.add_argument("--clip", default="data/downloads/clip-vit-base-patch32")
     parser.add_argument("--config", default="data/image_concept_prompts.json")
     parser.add_argument("--output", default="scoring/image_scores.json")
-    parser.add_argument("--device", default="cuda")
+    parser.add_argument("--device", default="auto")
     args = parser.parse_args()
-    evaluate(Path(args.manifest), Path(args.clip), Path(args.config), Path(args.output), args.device)
+    device = "cuda" if args.device == "auto" and torch.cuda.is_available() else args.device
+    if device == "auto":
+        device = "cpu"
+    evaluate(Path(args.manifest), Path(args.clip), Path(args.config), Path(args.output), device)
 
 
 if __name__ == "__main__":
