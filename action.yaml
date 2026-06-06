@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Run tuned SD v1.5 image-level ACE/UCE reproduction with output-null-dim 240 and ridge 1e-4 to improve ACE erasure while retaining the demonstrated preservation constraint."
+notes: "Regenerate final SD v1.5 image-level artifacts with the best validated ACE settings: output-null-dim 96 and ridge 1e-3."

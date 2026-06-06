@@ -19,5 +19,10 @@
 - ACE reduced erased-object CLIP target probability from `0.993` to `0.437` while preserving unrelated prompt probability at `0.997`, compared with UCE preservation at `0.648`.
 - The scored artifact includes the required benefit and constraint metrics, and `python validate.py --compare` passed inside the container.
 
+### [2026-06-06 22:42] - core_claim
+- Tuning job `4ea3d4d3-424` completed and validated, but the larger output projection was worse than the best image run.
+- ACE target probability increased to `0.473` and preservation decreased slightly to `0.995`.
+- Restored `scripts/image_method.sh` to the best validated `output_null_dim=96`, `ridge=1e-3` settings and will regenerate final artifacts.
+
 ## Stop Justification
-- Not stopped. Continuing with a tuned image-level ACE projection to improve erasure strength while preserving the achieved constraint behavior.
+- Not stopped. Regenerating final artifacts with the best validated image-level ACE settings.

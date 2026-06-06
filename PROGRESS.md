@@ -16,6 +16,15 @@ preservation probability to `0.648`. A follow-up job is tuning the image
 projection dimension and ridge to improve ACE erasure strength while retaining
 the preservation constraint.
 
+Update 2026-06-06 22:42 UTC: tuning job `4ea3d4d3-424` completed successfully
+and passed validation, but the tuned parameters (`output_null_dim=240`,
+`ridge=1e-4`) were worse than the best validated image run: ACE target
+probability increased from `0.437` to `0.473`, and preservation prompt
+probability decreased slightly from `0.997` to `0.995`. The script has been
+reverted to the best validated `output_null_dim=96`, `ridge=1e-3` image
+configuration, and a final regeneration job is being submitted to restore the
+stronger artifacts.
+
 Update 2026-06-06 22:24 UTC: continuation audit found that current
 `scoring/scores.json` is stale relative to the corrected ACE implementation.
 The code now applies the paper's projected update as `hat_delta @ P`, and the
@@ -113,15 +122,18 @@ which makes the erasure-preservation trade-off measurable.
   are declared in `environment/setup.sh`, and the scored artifacts are produced
   by submitted container jobs.
 - The first image-level ACE pass preserved normal prompts strongly but erased
-  less aggressively than UCE. The next run increases the output null-space
-  projection dimension from `96` to `240` and lowers ridge from `1e-3` to
-  `1e-4`, keeping the paper's same closed-form ACE procedure.
+  less aggressively than UCE. A follow-up run increased the output null-space
+  projection dimension from `96` to `240` and lowered ridge from `1e-3` to
+  `1e-4`, keeping the paper's same closed-form ACE procedure, but this worsened
+  ACE erasure. The best validated image parameters are restored in
+  `scripts/image_method.sh`.
 
 ## Remaining Work
 
-The current next step is a tuned rerun of the Stable Diffusion v1.5 image-level
-experiment `sd15_object_erasure_image_core` to improve ACE erasure strength
-while preserving unrelated prompts. Full CI, I2P, COCO, profession, and
+The current next step is a final rerun of the Stable Diffusion v1.5 image-level
+experiment `sd15_object_erasure_image_core` with the best validated image
+parameters so `scoring/scores.json` and `results/image_level/` match the
+stronger core-claim artifact. Full CI, I2P, COCO, profession, and
 entity-retention prompt sets remain future expansion work.
 
 ## Deviations from Paper
