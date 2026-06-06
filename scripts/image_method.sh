@@ -11,6 +11,6 @@ python method/image_ace_sd.py \
   --output results/image_level \
   --steps 20 \
   --input-null-dim 500 \
-  --output-null-dim 96 \
-  --ridge 1e-3 \
+  --output-null-dim 240 \
+  --ridge 1e-4 \
   --device cuda
