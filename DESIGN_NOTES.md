@@ -6,7 +6,7 @@
 - Checked the split evaluators for method detachment. They score artifacts under `results/` and do not import or execute `method/`.
 - Checked for hardcoded method defaults. Methods are discovered from result artifacts; the test path restricts to train-scored methods when `scores_train.json` is present.
 - Grepped for cross-import leakage between `eval/train/` and `eval/test/`; no cross-imports were found.
-- Grepped for active paper-agreement metric names. Paper-table context remains in `reference.json`, but those experiments and coefficients are now zero-impact.
+- Grepped for active paper-agreement metric names. Paper-table context remains in `reference.json`, but all paper-table metric coefficients are now zero, so they do not affect scoring.
 - Confirmed `scoring/scores_train.json` and `scoring/scores_test.json` do not exist.
 - Ran `bash -n` on both split scripts. No experiments or evaluators were run.
 
@@ -17,7 +17,7 @@
 - Added `worst_preservation_mse` to the train and test representation scorers. This catches methods that preserve benign behavior on average while damaging a small subset.
 - Added image-level dispersion metrics, `erasure_target_probability_std` and `preservation_prompt_probability_std`, to penalize prompt- or seed-specific shortcuts.
 - Updated `scoring/reference.json` with the new metrics, descriptions, coefficients, and analytic ideal values for the representation reference results.
-- Set all paper-table contextual experiments and their metric coefficients to zero impact, then moved their small aggregate weight onto the active image-level scientific target.
+- Set all paper-table contextual metric coefficients to zero impact while keeping validator-required tiny positive experiment weights.
 
 ## Runtime concerns for the next iteration
 

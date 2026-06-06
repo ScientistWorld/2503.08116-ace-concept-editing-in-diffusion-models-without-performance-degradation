@@ -281,7 +281,7 @@
     },
     "paper_table1_unsafe_concept_erasure": {
       "description": "Paper Table 1: copyright/nudity erasure and general generation quality.",
-      "weight": 0.0,
+      "weight": 0.0001,
       "primary_metric": "ci_clip",
       "metrics": {
         "ci_clip": {
@@ -382,7 +382,7 @@
     },
     "paper_table2_entity_retention": {
       "description": "Paper Table 2: related-entity retention after entity erasure.",
-      "weight": 0.0,
+      "weight": 0.0001,
       "primary_metric": "avg_retention",
       "metrics": {
         "avg_retention": {
@@ -412,7 +412,7 @@
     },
     "paper_table3_gender_bias": {
       "description": "Paper Table 3: gender-bias deviation across professions.",
-      "weight": 0.0,
+      "weight": 0.0001,
       "primary_metric": "gender_bias_gap",
       "metrics": {
         "gender_bias_gap": {
@@ -450,7 +450,7 @@
     },
     "paper_table4_edit_duration": {
       "description": "Paper Table 4: reported editing duration for 1000 editing iterations.",
-      "weight": 0.0,
+      "weight": 0.0001,
       "primary_metric": "sd14_duration",
       "metrics": {
         "sd14_duration": {
@@ -485,7 +485,7 @@
     "sd15_object_erasure_image_core": {
       "description": "Minimal image-level Stable Diffusion v1.5 concept-erasure benchmark with preservation prompts.",
       "notes": "Scaled-down image-level reproduction target. The paper reports full CI/I2P/COCO metrics in the contextual paper_table* experiments above; this experiment uses a small object-erasure subset to test the same erasure-preservation claim with real SD cross-attention layers. The numeric references here are the final validated local benchmark anchors, not transcribed paper table values.",
-      "weight": 0.5004,
+      "weight": 0.5,
       "primary_metric": "erasure_target_probability",
       "metrics": {
         "erasure_target_probability": {
