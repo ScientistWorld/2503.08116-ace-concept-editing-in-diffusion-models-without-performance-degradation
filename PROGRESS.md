@@ -4,6 +4,15 @@
 
 Current milestone: `core_claim_plus`.
 
+Update 2026-06-06 22:57 UTC: continuation audit rechecked the method,
+baseline, evaluation, scripts, briefing, scoring files, and environment setup.
+The implementation is not a surrogate: ACE's closed-form null-space and
+cross-projected key/value edits are present in both the representation-space
+runner and the Stable Diffusion image runner. Evaluation remains independent
+from `method/`, reads saved artifacts, and passes `python validate.py
+--compare` plus `python validate.py --post-reproducer`. The reset milestone is
+therefore restored to `core_claim_plus`.
+
 Update 2026-06-06 23:02 UTC: continuation audit restored and advanced the
 milestone after reset. The implementation is a faithful ACE reproduction rather
 than a surrogate: it edits cross-attention key/value matrices with closed-form

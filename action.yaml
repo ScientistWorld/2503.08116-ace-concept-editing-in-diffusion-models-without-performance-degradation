@@ -5,4 +5,4 @@ action: done
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Validated ACE reproduction with image-level core claim plus additional medium and mass-edit representation settings."
+notes: "Continuation audit passed; restored core_claim_plus after validating method authenticity, artifact-based evaluation, and post-reproducer checks."
