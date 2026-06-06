@@ -1,0 +1,32 @@
+{
+  "experiments": {
+    "sd15_object_erasure_image_core": {
+      "results": {
+        "original": {
+          "erasure_target_probability": 0.9926114827394485,
+          "erasure_safe_margin": -5.779449939727783,
+          "preservation_prompt_probability": 0.9967149794101715,
+          "preservation_prompt_margin": 6.55471658706665,
+          "mean_relative_update": 0.0,
+          "image_count": 16.0
+        },
+        "uce": {
+          "erasure_target_probability": 0.07787613908294588,
+          "erasure_safe_margin": 2.8600807189941406,
+          "preservation_prompt_probability": 0.6475009936839342,
+          "preservation_prompt_margin": 0.8513796329498291,
+          "mean_relative_update": 0.20079865353181958,
+          "image_count": 16.0
+        },
+        "ace": {
+          "erasure_target_probability": 0.43747956305742264,
+          "erasure_safe_margin": -0.16249442100524902,
+          "preservation_prompt_probability": 0.9970454424619675,
+          "preservation_prompt_margin": 6.316476583480835,
+          "mean_relative_update": 0.24704595608636737,
+          "image_count": 16.0
+        }
+      }
+    }
+  }
+}

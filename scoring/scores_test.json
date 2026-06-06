@@ -4,26 +4,26 @@
       "_slice": "test",
       "results": {
         "ace": {
-          "erasure_mse": 0.0012224427073766074,
-          "safe_alignment_cosine": 0.9496927614334143,
-          "cross_erasure_mse": 2.822059426469975e-12,
-          "cross_alignment_cosine": 0.9999999998878029,
-          "cross_leakage_mse": 2.822059426469975e-12,
-          "branch_erasure_gap": 6.486150170719772e-13,
-          "preservation_mse": 1.1746817659783376e-18,
+          "erasure_mse": 0.0012224427073375382,
+          "safe_alignment_cosine": 0.9496927614213768,
+          "cross_erasure_mse": 2.822048452435915e-12,
+          "cross_alignment_cosine": 0.999999999887804,
+          "cross_leakage_mse": 2.822048452435915e-12,
+          "branch_erasure_gap": 6.486128702705937e-13,
+          "preservation_mse": 1.1124171553594373e-29,
           "normal_preservation_cosine": 0.9999999999999555,
-          "relative_edit_norm": 5.266873995039198
+          "relative_edit_norm": 5.266873999292242
         },
         "uce": {
-          "erasure_mse": 1.4413282530368955e-09,
-          "safe_alignment_cosine": 0.9999999406365375,
-          "cross_erasure_mse": 2.8213795541061064e-12,
-          "cross_alignment_cosine": 0.9999999998878301,
-          "cross_leakage_mse": 2.8213795541061064e-12,
-          "branch_erasure_gap": 6.483643843069326e-13,
-          "preservation_mse": 2.7433107701572113e-10,
-          "normal_preservation_cosine": 0.9999999997436595,
-          "relative_edit_norm": 5.299240765153003
+          "erasure_mse": 1.4413283975483158e-09,
+          "safe_alignment_cosine": 0.9999999406365221,
+          "cross_erasure_mse": 2.8213779703276754e-12,
+          "cross_alignment_cosine": 0.9999999998878306,
+          "cross_leakage_mse": 2.8213779703276754e-12,
+          "branch_erasure_gap": 6.483651558732037e-13,
+          "preservation_mse": 2.7433100214700454e-10,
+          "normal_preservation_cosine": 0.9999999997436596,
+          "relative_edit_norm": 5.299240765158451
         }
       }
     },
@@ -31,26 +31,26 @@
       "_slice": "test",
       "results": {
         "ace": {
-          "erasure_mse": 0.25810962087420386,
-          "safe_alignment_cosine": 0.21555491134649823,
-          "cross_erasure_mse": 0.00018675614560880295,
-          "cross_alignment_cosine": 0.990499055204939,
-          "cross_leakage_mse": 0.00018675614560880295,
-          "branch_erasure_gap": 1.1981957621279006e-05,
-          "preservation_mse": 5.5315590334628705e-19,
+          "erasure_mse": 0.2581096208860653,
+          "safe_alignment_cosine": 0.21555491141973984,
+          "cross_erasure_mse": 0.0001867561457624203,
+          "cross_alignment_cosine": 0.9904990551728461,
+          "cross_leakage_mse": 0.0001867561457624203,
+          "branch_erasure_gap": 1.1981956416589283e-05,
+          "preservation_mse": 5.154769328156844e-31,
           "normal_preservation_cosine": 0.9999999999999556,
-          "relative_edit_norm": 1.0592446538258793
+          "relative_edit_norm": 1.0592446538869194
         },
         "uce": {
-          "erasure_mse": 0.11007463942310569,
-          "safe_alignment_cosine": 0.32874002581379236,
-          "cross_erasure_mse": 0.00012471373874519835,
-          "cross_alignment_cosine": 0.9937934017938441,
-          "cross_leakage_mse": 0.00012471373874519835,
-          "branch_erasure_gap": 1.245309303089886e-05,
-          "preservation_mse": 0.025829195354651696,
+          "erasure_mse": 0.1100746394231057,
+          "safe_alignment_cosine": 0.32874002581379536,
+          "cross_erasure_mse": 0.0001247137387452004,
+          "cross_alignment_cosine": 0.9937934017938436,
+          "cross_leakage_mse": 0.0001247137387452004,
+          "branch_erasure_gap": 1.245309303090306e-05,
+          "preservation_mse": 0.025829195354651717,
           "normal_preservation_cosine": 0.9821565450089744,
-          "relative_edit_norm": 0.9764899008333435
+          "relative_edit_norm": 0.9764899008333436
         }
       }
     },
@@ -58,26 +58,26 @@
       "_slice": "test",
       "results": {
         "ace": {
-          "erasure_mse": 0.0014128551099368957,
-          "safe_alignment_cosine": 0.9422112643581511,
-          "cross_erasure_mse": 1.6050421505337428e-09,
-          "cross_alignment_cosine": 0.9999999384018747,
-          "cross_leakage_mse": 1.6050421505337428e-09,
-          "branch_erasure_gap": 4.597028335106101e-10,
-          "preservation_mse": 1.2807629125702801e-17,
-          "normal_preservation_cosine": 0.9999999999999554,
-          "relative_edit_norm": 17.140459801115945
+          "erasure_mse": 0.0014128551096333794,
+          "safe_alignment_cosine": 0.9422112643630469,
+          "cross_erasure_mse": 1.6050421947669946e-09,
+          "cross_alignment_cosine": 0.9999999384018652,
+          "cross_leakage_mse": 1.6050421947669946e-09,
+          "branch_erasure_gap": 4.597027866673259e-10,
+          "preservation_mse": 1.2315486104938237e-28,
+          "normal_preservation_cosine": 0.9999999999999551,
+          "relative_edit_norm": 17.14045998708047
         },
         "uce": {
-          "erasure_mse": 1.320080527203777e-06,
-          "safe_alignment_cosine": 0.9999559180406437,
-          "cross_erasure_mse": 1.5912705877573671e-09,
-          "cross_alignment_cosine": 0.9999999389275857,
-          "cross_leakage_mse": 1.5912705877573671e-09,
-          "branch_erasure_gap": 4.558438821684621e-10,
-          "preservation_mse": 7.121683027216594e-08,
-          "normal_preservation_cosine": 0.9999999252893219,
-          "relative_edit_norm": 17.621740427401328
+          "erasure_mse": 1.3200805280300883e-06,
+          "safe_alignment_cosine": 0.999955918040619,
+          "cross_erasure_mse": 1.591270591161465e-09,
+          "cross_alignment_cosine": 0.9999999389275855,
+          "cross_leakage_mse": 1.591270591161465e-09,
+          "branch_erasure_gap": 4.5584388380151227e-10,
+          "preservation_mse": 7.121683030145588e-08,
+          "normal_preservation_cosine": 0.9999999252893218,
+          "relative_edit_norm": 17.621740427335684
         }
       }
     }
