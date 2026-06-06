@@ -4,26 +4,26 @@
       "_slice": "train",
       "results": {
         "ace": {
-          "erasure_mse": 0.0012464870775253513,
-          "safe_alignment_cosine": 0.9624546330488137,
-          "cross_erasure_mse": 4.359175520408461e-12,
-          "cross_alignment_cosine": 0.9999999998405988,
-          "cross_leakage_mse": 4.359175520408461e-12,
-          "branch_erasure_gap": 1.1521064057252474e-12,
-          "preservation_mse": 1.5912144370946416e-29,
+          "erasure_mse": 0.00124648707780651,
+          "safe_alignment_cosine": 0.9624546330438071,
+          "cross_erasure_mse": 4.359175890351557e-12,
+          "cross_alignment_cosine": 0.9999999998405985,
+          "cross_leakage_mse": 4.359175890351557e-12,
+          "branch_erasure_gap": 1.1521199503089775e-12,
+          "preservation_mse": 1.1820885348043645e-29,
           "normal_preservation_cosine": 0.9999999999999556,
-          "relative_edit_norm": 5.266873999292242
+          "relative_edit_norm": 5.266873999286656
         },
         "uce": {
-          "erasure_mse": 1.8431972074577239e-09,
-          "safe_alignment_cosine": 0.9999999239161617,
-          "cross_erasure_mse": 4.358128873347679e-12,
-          "cross_alignment_cosine": 0.9999999998406406,
-          "cross_leakage_mse": 4.358128873347679e-12,
-          "branch_erasure_gap": 1.151794319115681e-12,
-          "preservation_mse": 2.0040927295688352e-10,
-          "normal_preservation_cosine": 0.9999999998078007,
-          "relative_edit_norm": 5.299240765158451
+          "erasure_mse": 1.8431968548654754e-09,
+          "safe_alignment_cosine": 0.9999999239161761,
+          "cross_erasure_mse": 4.358139310710564e-12,
+          "cross_alignment_cosine": 0.9999999998406401,
+          "cross_leakage_mse": 4.358139310710564e-12,
+          "branch_erasure_gap": 1.1517732070764258e-12,
+          "preservation_mse": 2.0040925637221082e-10,
+          "normal_preservation_cosine": 0.9999999998078006,
+          "relative_edit_norm": 5.299240765154229
         }
       }
     },
@@ -58,26 +58,26 @@
       "_slice": "train",
       "results": {
         "ace": {
-          "erasure_mse": 0.001493286119780346,
-          "safe_alignment_cosine": 0.9424301477802908,
-          "cross_erasure_mse": 6.97566969358812e-10,
-          "cross_alignment_cosine": 0.9999999797210317,
-          "cross_leakage_mse": 6.97566969358812e-10,
-          "branch_erasure_gap": 1.905767947025729e-10,
-          "preservation_mse": 1.4167934279776585e-28,
+          "erasure_mse": 0.0014932861199431766,
+          "safe_alignment_cosine": 0.9424301477751391,
+          "cross_erasure_mse": 6.975669613854359e-10,
+          "cross_alignment_cosine": 0.9999999797210348,
+          "cross_leakage_mse": 6.975669613854359e-10,
+          "branch_erasure_gap": 1.9057646646929936e-10,
+          "preservation_mse": 8.618700692386451e-29,
           "normal_preservation_cosine": 0.999999999999954,
-          "relative_edit_norm": 17.14045998708047
+          "relative_edit_norm": 17.14045998709056
         },
         "uce": {
-          "erasure_mse": 5.687401974834205e-07,
-          "safe_alignment_cosine": 0.9999823518571498,
-          "cross_erasure_mse": 6.915913765564531e-10,
-          "cross_alignment_cosine": 0.9999999798926409,
-          "cross_leakage_mse": 6.915913765564531e-10,
-          "branch_erasure_gap": 1.8894600655115829e-10,
-          "preservation_mse": 6.560834500715799e-08,
-          "normal_preservation_cosine": 0.9999999319945445,
-          "relative_edit_norm": 17.621740427335684
+          "erasure_mse": 5.687401962606042e-07,
+          "safe_alignment_cosine": 0.9999823518571846,
+          "cross_erasure_mse": 6.915913764615621e-10,
+          "cross_alignment_cosine": 0.9999999798926411,
+          "cross_leakage_mse": 6.915913764615621e-10,
+          "branch_erasure_gap": 1.889460056256383e-10,
+          "preservation_mse": 6.560834488081882e-08,
+          "normal_preservation_cosine": 0.9999999319945446,
+          "relative_edit_norm": 17.621740427606657
         }
       }
     }

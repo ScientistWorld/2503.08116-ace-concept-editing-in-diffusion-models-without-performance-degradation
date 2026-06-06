@@ -11,19 +11,19 @@
           "image_count": 16.0
         },
         "uce": {
-          "erasure_target_probability": 0.07787613908294588,
-          "erasure_safe_margin": 2.8600807189941406,
-          "preservation_prompt_probability": 0.6475009936839342,
-          "preservation_prompt_margin": 0.8513796329498291,
-          "mean_relative_update": 0.20079865353181958,
+          "erasure_target_probability": 0.07970997225493193,
+          "erasure_safe_margin": 2.8491251468658447,
+          "preservation_prompt_probability": 0.650587460026145,
+          "preservation_prompt_margin": 0.8663961887359619,
+          "mean_relative_update": 0.20079910568892956,
           "image_count": 16.0
         },
         "ace": {
-          "erasure_target_probability": 0.43747956305742264,
-          "erasure_safe_margin": -0.16249442100524902,
-          "preservation_prompt_probability": 0.9970454424619675,
-          "preservation_prompt_margin": 6.316476583480835,
-          "mean_relative_update": 0.24704595608636737,
+          "erasure_target_probability": 0.4726985110901296,
+          "erasure_safe_margin": -0.5809133052825928,
+          "preservation_prompt_probability": 0.9953416809439659,
+          "preservation_prompt_margin": 5.967282056808472,
+          "mean_relative_update": 0.23719656746834517,
           "image_count": 16.0
         }
       }
