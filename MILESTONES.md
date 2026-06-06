@@ -34,4 +34,4 @@
 - Confirmed `python validate.py`, `python validate.py --compare`, and `python validate.py --post-reproducer` all pass.
 
 ## Stop Justification
-- Stopping at `core_claim`: the paper's actual ACE matrix-editing algorithm runs end to end and the reusable environment demonstrates target concept suppression with a measured preservation constraint on real Stable Diffusion v1.5 images.
+- Completed at milestone `core_claim`.
