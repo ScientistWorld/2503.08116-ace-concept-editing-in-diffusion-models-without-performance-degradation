@@ -25,6 +25,13 @@ reverted to the best validated `output_null_dim=96`, `ridge=1e-3` image
 configuration, and a final regeneration job is being submitted to restore the
 stronger artifacts.
 
+Update 2026-06-06 22:47 UTC: final regeneration job `a27b5fa3-4e0`
+completed successfully and restored the best validated image-level settings.
+The final scores are ACE target probability `0.438`, ACE preservation
+probability `0.997`, UCE target probability `0.079`, and UCE preservation
+probability `0.641`. The container run passed `python validate.py --compare`,
+including import-separation and train/test checks.
+
 Update 2026-06-06 22:24 UTC: continuation audit found that current
 `scoring/scores.json` is stale relative to the corrected ACE implementation.
 The code now applies the paper's projected update as `hat_delta @ P`, and the
@@ -130,11 +137,10 @@ which makes the erasure-preservation trade-off measurable.
 
 ## Remaining Work
 
-The current next step is a final rerun of the Stable Diffusion v1.5 image-level
-experiment `sd15_object_erasure_image_core` with the best validated image
-parameters so `scoring/scores.json` and `results/image_level/` match the
-stronger core-claim artifact. Full CI, I2P, COCO, profession, and
-entity-retention prompt sets remain future expansion work.
+The current reproduction is complete at `core_claim`. Higher milestones would
+require expanding to the paper's full CI, I2P, COCO, profession, and
+entity-retention prompt sets, or running SD v1.4/v2.1 at the paper's larger
+1000-concept scale.
 
 ## Deviations from Paper
 
