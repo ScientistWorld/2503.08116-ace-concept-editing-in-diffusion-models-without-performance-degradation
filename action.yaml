@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 0
-test: true
+action: done
 milestone: core_claim
-notes: "CPU verification for explicit cross-target metrics and the new scaled_medium_edit benchmark; runs reproduce.sh and validate.py --compare."
+notes: "Finalized scaled ACE reproduction at core_claim with scored core, medium, and mass-edit representation benchmarks."

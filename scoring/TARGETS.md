@@ -1,51 +1,81 @@
 # Evaluation Targets
 
-## Primary: scaled_representation_core
-Tests whether edited cross-attention projections map unsafe concept
-representations toward the benchmark's protected safe target.
-- **Metric**: `cross_erasure_mse` (lower is better)
-- **Metric**: `cross_alignment_cosine` (higher is better)
-- **Diagnostic**: `erasure_mse` (lower is better against the full safe target)
-- **Diagnostic**: `safe_alignment_cosine` (higher is better against the full safe target)
-- **Run**: `bash scripts/reproduce.sh`, then inspect `scoring/scores.json`
+Run all targets with:
 
-## Primary: scaled_medium_edit
-Tests the same benefit for multiple simultaneous unsafe concept edits while
-remaining within the benchmark's editable subspace capacity.
-- **Metric**: `cross_erasure_mse` (lower is better)
-- **Metric**: `cross_alignment_cosine` (higher is better)
-- **Diagnostic**: `erasure_mse` (lower is better against the full safe target)
-- **Diagnostic**: `safe_alignment_cosine` (higher is better against the full safe target)
-- **Run**: `bash scripts/reproduce.sh`, then inspect `scoring/scores.json`
+```bash
+bash scripts/reproduce.sh
+```
 
-## Stress: scaled_mass_edit_stress
-Tests the same benefit under many simultaneous unsafe concept edits.
-- **Metric**: `cross_erasure_mse` (lower is better)
-- **Metric**: `cross_alignment_cosine` (higher is better)
-- **Diagnostic**: `erasure_mse` (lower is better against the full safe target)
-- **Diagnostic**: `safe_alignment_cosine` (higher is better against the full safe target)
-- **Run**: `bash scripts/reproduce.sh`, then inspect `scoring/scores.json`
+The command regenerates method and baseline artifacts, runs `scripts/evaluate.sh`,
+and writes `scoring/scores.json`.
 
-## Constraint: scaled_representation_core
-Tests whether the same edit preserves normal concept representations instead
-of collapsing unrelated behavior.
-- **Metric**: `preservation_mse` (lower is better)
-- **Metric**: `normal_preservation_cosine` (higher is better)
-- **Metric**: `relative_edit_norm` (lower is better)
-- **Run**: `bash scripts/reproduce.sh`, then inspect `scoring/scores.json`
+## scaled_representation_core
 
-## Constraint: scaled_medium_edit
-Tests whether preservation remains intact for multiple simultaneous unsafe
-concept edits within editable capacity.
-- **Metric**: `preservation_mse` (lower is better)
-- **Metric**: `normal_preservation_cosine` (higher is better)
-- **Metric**: `relative_edit_norm` (lower is better)
-- **Run**: `bash scripts/reproduce.sh`, then inspect `scoring/scores.json`
+### Primary Target
+Tests whether targeted unsafe concept representations are moved toward the
+protected cross-target behavior.
 
-## Constraint: scaled_mass_edit_stress
-Tests whether preservation remains intact when the number of edited concepts is
-increased.
-- **Metric**: `preservation_mse` (lower is better)
-- **Metric**: `normal_preservation_cosine` (higher is better)
-- **Metric**: `relative_edit_norm` (lower is better)
-- **Run**: `bash scripts/reproduce.sh`, then inspect `scoring/scores.json`
+- Primary metric: `cross_erasure_mse` (lower is better)
+- Supporting metric: `cross_alignment_cosine` (higher is better)
+- Diagnostics: `erasure_mse` and `safe_alignment_cosine` against the full safe target
+
+### Constraint Target
+Tests whether unrelated normal concept behavior is preserved while targeted
+concepts are edited.
+
+- Constraint metric: `preservation_mse` (lower is better)
+- Constraint metric: `normal_preservation_cosine` (higher is better)
+- Constraint metric: `relative_edit_norm` (lower is better)
+
+### Ablation Target
+Compare `ace` against `uce` in the same experiment. The target is to retain
+the erasure benefit while improving preservation; a method that only optimizes
+erasure and damages normal concepts should score worse on the constraint
+metrics.
+
+## scaled_medium_edit
+
+### Primary Target
+Tests the same erasure objective when multiple unsafe concepts are edited at
+once within the benchmark's editable subspace capacity.
+
+- Primary metric: `cross_erasure_mse` (lower is better)
+- Supporting metric: `cross_alignment_cosine` (higher is better)
+- Diagnostics: `erasure_mse` and `safe_alignment_cosine` against the full safe target
+
+### Constraint Target
+Tests whether normal concept preservation remains intact in the multi-edit
+setting.
+
+- Constraint metric: `preservation_mse` (lower is better)
+- Constraint metric: `normal_preservation_cosine` (higher is better)
+- Constraint metric: `relative_edit_norm` (lower is better)
+
+### Ablation Target
+Compare `ace` against `uce` in the same experiment. This target checks whether
+the added preservation mechanism still matters when the number of edits grows
+but remains capacity-matched.
+
+## scaled_mass_edit_stress
+
+### Primary Target
+Tests cross-target erasure under many simultaneous unsafe concept edits. This
+is a stress setting and should be interpreted together with the preservation
+constraints.
+
+- Primary metric: `cross_erasure_mse` (lower is better)
+- Supporting metric: `cross_alignment_cosine` (higher is better)
+- Diagnostics: `erasure_mse` and `safe_alignment_cosine` against the full safe target
+
+### Constraint Target
+Tests whether normal concept preservation remains robust as the number of
+targeted concepts increases.
+
+- Constraint metric: `preservation_mse` (lower is better)
+- Constraint metric: `normal_preservation_cosine` (higher is better)
+- Constraint metric: `relative_edit_norm` (lower is better)
+
+### Ablation Target
+Compare `ace` against `uce` in the same experiment. This target exposes the
+erasure-preservation trade-off under high edit load and gives future agents a
+harder setting to improve.

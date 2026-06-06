@@ -25,8 +25,13 @@ Do not use additional datasets, pretrained generators, or learned detectors for
 the scaled benchmark. This benchmark measures the editing computation itself,
 not the benefit of extra data or a larger model.
 
-## Compliance Checklist
-- [ ] Benchmark generated with the default `scripts/method.sh` parameters
-- [ ] `scripts/evaluate.sh` runs without importing from `method/`
-- [ ] Method artifacts contain the required matrix fields
-- [ ] No external data, pretrained models, or detectors used for the scaled benchmark
+## Required Fixed Conditions
+
+Future submissions should keep these conditions fixed when comparing against
+the current scores:
+
+- Generate benchmark data with the parameter sets above.
+- Run `scripts/evaluate.sh` without importing from `method/`.
+- Write method artifacts with the required matrix fields.
+- Do not add external data, pretrained models, learned detectors, or larger
+  representation dimensions for the scaled benchmark comparison.
