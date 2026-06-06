@@ -1,3 +1,5 @@
-action: done
+action: submit
+gpus: 0
+test: true
 milestone: core_claim_plus
-notes: "Final verification passed; run.sh now regenerates the reproduction before validation, and evaluator/docs are aligned."
+notes: "CPU validation of the generalized representation evaluator and final scoring checks."

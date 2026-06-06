@@ -4,6 +4,14 @@
 
 ## Progress Log
 
+### [2026-06-06 23:43] - core_claim_plus
+- Final verification found a gym-usability issue in the aggregate
+  representation evaluator: it was still wired to fixed included method names.
+- Generalized the evaluator to discover any correctly named representation
+  artifact and aligned target documentation with the active scored metrics.
+- Submitting a CPU validation job to exercise the patched evaluator in the
+  compute container, since the login-node Python environment lacks NumPy.
+
 ### [2026-06-06 23:38] - core_claim_plus
 - Follow-up audit found `scripts/run.sh` was validating existing artifacts
   instead of regenerating the reproduction. Patched it to call

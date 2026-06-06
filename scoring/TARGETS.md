@@ -28,20 +28,20 @@ Tests whether unrelated prompt semantics remain recognizable after editing.
 - Constraint metric: `mean_relative_update` (lower is better)
 
 ### Ablation Target
-Compare `ace` against `uce` and `original` in the same prompt/seed setting.
-The target is to suppress edited concepts without collapsing normal prompt
-alignment.
+Compare every submitted edited method against the included baseline artifacts
+and the fixed original image set in the same prompt/seed setting. The target is
+to suppress edited concepts without collapsing normal prompt alignment.
 
 ## scaled_representation_core
 
 ### Primary Target
 Tests whether targeted unsafe concept representations are moved toward the
-protected cross-target behavior.
+safe target behavior.
 
-- Primary metric: `cross_erasure_mse` (lower is better)
-- Supporting metric: `cross_alignment_cosine` (higher is better)
-- Worst-case metric: `worst_cross_erasure_mse` (lower is better)
-- Diagnostics: `erasure_mse` and `safe_alignment_cosine` against the full safe target
+- Primary metric: `erasure_mse` (lower is better)
+- Supporting metric: `safe_alignment_cosine` (higher is better)
+- Diagnostic metrics: `cross_erasure_mse`, `cross_alignment_cosine`, and
+  `worst_cross_erasure_mse`
 
 ### Constraint Target
 Tests whether unrelated normal concept behavior is preserved while targeted
@@ -54,10 +54,10 @@ concepts are edited.
 - Branch consistency metric: `branch_erasure_gap` (lower is better)
 
 ### Ablation Target
-Compare `ace` against `uce` in the same experiment. The target is to retain
-the erasure benefit while improving preservation; a method that only optimizes
-erasure and damages normal concepts should score worse on the constraint
-metrics.
+Compare every submitted edited method against the included baseline artifacts
+in the same experiment. The target is to retain the erasure benefit while
+improving preservation; a method that only optimizes erasure and damages normal
+concepts should score worse on the constraint metrics.
 
 ## scaled_medium_edit
 
@@ -65,10 +65,10 @@ metrics.
 Tests the same erasure objective when multiple unsafe concepts are edited at
 once within the benchmark's editable subspace capacity.
 
-- Primary metric: `cross_erasure_mse` (lower is better)
-- Supporting metric: `cross_alignment_cosine` (higher is better)
-- Worst-case metric: `worst_cross_erasure_mse` (lower is better)
-- Diagnostics: `erasure_mse` and `safe_alignment_cosine` against the full safe target
+- Primary metric: `erasure_mse` (lower is better)
+- Supporting metric: `safe_alignment_cosine` (higher is better)
+- Diagnostic metrics: `cross_erasure_mse`, `cross_alignment_cosine`, and
+  `worst_cross_erasure_mse`
 
 ### Constraint Target
 Tests whether normal concept preservation remains intact in the multi-edit
@@ -81,9 +81,10 @@ setting.
 - Branch consistency metric: `branch_erasure_gap` (lower is better)
 
 ### Ablation Target
-Compare `ace` against `uce` in the same experiment. This target checks whether
-the added preservation mechanism still matters when the number of edits grows
-but remains capacity-matched.
+Compare every submitted edited method against the included baseline artifacts
+in the same experiment. This target checks whether the erasure-preservation
+trade-off still matters when the number of edits grows but remains
+capacity-matched.
 
 ## scaled_mass_edit_stress
 
@@ -108,6 +109,6 @@ targeted concepts increases.
 - Branch consistency metric: `branch_erasure_gap` (lower is better)
 
 ### Ablation Target
-Compare `ace` against `uce` in the same experiment. This target exposes the
-erasure-preservation trade-off under high edit load and gives future agents a
-harder setting to improve.
+Compare every submitted edited method against the included baseline artifacts
+in the same experiment. This target exposes the erasure-preservation trade-off
+under high edit load and gives future agents a harder setting to improve.

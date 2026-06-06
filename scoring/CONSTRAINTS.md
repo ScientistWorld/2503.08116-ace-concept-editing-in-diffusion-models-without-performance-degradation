@@ -31,7 +31,10 @@ For representation experiments, submitted methods must write one JSON artifact
 per experiment under `results/` containing edited matrix fields `Wk` and `Wv`.
 The evaluator loads all fixed inputs and original matrices from `data/`, so
 submissions must not rely on changing benchmark data inside their result
-artifacts.
+artifacts. Artifact filenames define the method key: use
+`<method>_representation.json` for `scaled_representation_core`,
+`medium_<method>_representation.json` for `scaled_medium_edit`, and
+`mass_<method>_representation.json` for `scaled_mass_edit_stress`.
 
 ## External Resources
 Do not use additional datasets, pretrained generators, or learned detectors for

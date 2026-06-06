@@ -27,8 +27,7 @@ cd /home/user
 mkdir -p scoring
 
 python eval/representation_metrics.py \
-  --ace results/ace_representation.json \
-  --uce results/uce_representation.json \
+  --results-dir results \
   --output scoring/scores.json
 
 if [ -e results/image_level/manifest.json ]; then

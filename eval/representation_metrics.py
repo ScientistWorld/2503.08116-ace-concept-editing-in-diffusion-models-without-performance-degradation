@@ -10,6 +10,22 @@ from pathlib import Path
 import numpy as np
 
 
+EXPERIMENTS = {
+    "scaled_representation_core": {
+        "benchmark": Path("data/representation_benchmark.json"),
+        "prefix": "",
+    },
+    "scaled_mass_edit_stress": {
+        "benchmark": Path("data/representation_benchmark_mass.json"),
+        "prefix": "mass_",
+    },
+    "scaled_medium_edit": {
+        "benchmark": Path("data/representation_benchmark_medium.json"),
+        "prefix": "medium_",
+    },
+}
+
+
 def mat(data: dict, key: str) -> np.ndarray:
     return np.asarray(data[key], dtype=np.float64)
 
@@ -114,39 +130,51 @@ def evaluate_file(path: Path, benchmark_path: Path) -> dict[str, float]:
     }
 
 
+def method_name_from_path(path: Path, prefix: str) -> str | None:
+    stem = path.stem
+    suffix = "_representation"
+    if not stem.endswith(suffix):
+        return None
+    base = stem[: -len(suffix)]
+    if prefix:
+        if not base.startswith(prefix):
+            return None
+        return base[len(prefix) :]
+    reserved_prefixes = tuple(
+        config["prefix"] for config in EXPERIMENTS.values() if config["prefix"]
+    )
+    if base.startswith(reserved_prefixes):
+        return None
+    return base
+
+
+def discover_artifacts(results_dir: Path, prefix: str) -> dict[str, Path]:
+    artifacts: dict[str, Path] = {}
+    for path in sorted(results_dir.glob(f"{prefix}*_representation.json")):
+        method_name = method_name_from_path(path, prefix)
+        if method_name:
+            artifacts[method_name] = path
+    return artifacts
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--ace", default="results/ace_representation.json")
-    parser.add_argument("--uce", default="results/uce_representation.json")
+    parser.add_argument("--results-dir", default="results")
     parser.add_argument("--output", default="scoring/scores.json")
+    # Kept as hidden no-op flags so older invocations fail gracefully into the
+    # artifact-discovery interface instead of breaking.
+    parser.add_argument("--ace", default=None, help=argparse.SUPPRESS)
+    parser.add_argument("--uce", default=None, help=argparse.SUPPRESS)
     args = parser.parse_args()
 
-    experiments = {
-        "scaled_representation_core": {
-            "benchmark": Path("data/representation_benchmark.json"),
-            "results": {"uce": Path(args.uce), "ace": Path(args.ace)},
-        },
-        "scaled_mass_edit_stress": {
-            "benchmark": Path("data/representation_benchmark_mass.json"),
-            "results": {
-                "uce": Path("results/mass_uce_representation.json"),
-                "ace": Path("results/mass_ace_representation.json"),
-            },
-        },
-        "scaled_medium_edit": {
-            "benchmark": Path("data/representation_benchmark_medium.json"),
-            "results": {
-                "uce": Path("results/medium_uce_representation.json"),
-                "ace": Path("results/medium_ace_representation.json"),
-            },
-        },
-    }
+    results_dir = Path(args.results_dir)
     scored_experiments = {}
-    expected_paths = []
-    for experiment_name, experiment in experiments.items():
+    expected_patterns = []
+    for experiment_name, experiment in EXPERIMENTS.items():
         benchmark_path = experiment["benchmark"]
-        result_files = experiment["results"]
-        expected_paths.extend(result_files.values())
+        prefix = experiment["prefix"]
+        result_files = discover_artifacts(results_dir, prefix)
+        expected_patterns.append(str(results_dir / f"{prefix}*_representation.json"))
         if not benchmark_path.exists():
             raise SystemExit(f"Missing fixed benchmark data for {experiment_name}: {benchmark_path}")
         results = {
@@ -158,8 +186,8 @@ def main() -> None:
             scored_experiments[experiment_name] = {"results": results}
 
     if not scored_experiments:
-        available = ", ".join(str(path) for path in expected_paths)
-        raise SystemExit(f"No result artifacts found. Expected at least one of: {available}")
+        expected = ", ".join(expected_patterns)
+        raise SystemExit(f"No result artifacts found. Expected at least one file matching: {expected}")
 
     scores = {"experiments": scored_experiments}
     output = Path(args.output)
