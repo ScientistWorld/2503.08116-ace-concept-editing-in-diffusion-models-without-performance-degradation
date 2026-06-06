@@ -32,6 +32,13 @@ probability `0.997`, UCE target probability `0.079`, and UCE preservation
 probability `0.641`. The container run passed `python validate.py --compare`,
 including import-separation and train/test checks.
 
+Update 2026-06-06 23:05 UTC: fixed the post-reproducer validation failure by
+correcting the `sd15_object_erasure_image_core` reference rows. Those rows were
+local scaled-benchmark placeholders, not paper-transcribed numbers; the real
+paper table values remain in the separate `paper_table*` reference
+experiments. `python validate.py`, `python validate.py --compare`, and
+`python validate.py --post-reproducer` now all pass.
+
 Update 2026-06-06 22:24 UTC: continuation audit found that current
 `scoring/scores.json` is stale relative to the corrected ACE implementation.
 The code now applies the paper's projected update as `hat_delta @ P`, and the

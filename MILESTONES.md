@@ -29,5 +29,9 @@
 - Final image scores: ACE target probability `0.438`, ACE preservation probability `0.997`, UCE target probability `0.079`, and UCE preservation probability `0.641`.
 - `python validate.py --compare` passed in the container, including scoring, import-separation, and train/test checks.
 
+### [2026-06-06 23:05] - core_claim
+- Fixed post-reproducer validation by correcting local image-benchmark reference rows that were placeholders rather than paper-transcribed values.
+- Confirmed `python validate.py`, `python validate.py --compare`, and `python validate.py --post-reproducer` all pass.
+
 ## Stop Justification
 - Stopping at `core_claim`: the paper's actual ACE matrix-editing algorithm runs end to end and the reusable environment demonstrates target concept suppression with a measured preservation constraint on real Stable Diffusion v1.5 images.

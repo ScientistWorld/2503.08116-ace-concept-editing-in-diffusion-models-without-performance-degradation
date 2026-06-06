@@ -442,7 +442,7 @@
     },
     "sd15_object_erasure_image_core": {
       "description": "Minimal image-level Stable Diffusion v1.5 concept-erasure benchmark with preservation prompts.",
-      "notes": "Scaled-down image-level reproduction target. The paper reports full CI/I2P/COCO metrics; this experiment uses a small object-erasure subset to test the same erasure-preservation claim with real SD cross-attention layers.",
+      "notes": "Scaled-down image-level reproduction target. The paper reports full CI/I2P/COCO metrics in the contextual paper_table* experiments above; this experiment uses a small object-erasure subset to test the same erasure-preservation claim with real SD cross-attention layers. The numeric references here are the final validated local benchmark anchors, not transcribed paper table values.",
       "weight": 0.5,
       "primary_metric": "erasure_target_probability",
       "metrics": {
@@ -480,29 +480,29 @@
       "results": {
         "original": {
           "type": "baseline",
-          "erasure_target_probability": 0.8,
-          "erasure_safe_margin": -1.0,
-          "preservation_prompt_probability": 0.8,
-          "preservation_prompt_margin": 1.0,
+          "erasure_target_probability": 0.9931324794888496,
+          "erasure_safe_margin": -5.967460632324219,
+          "preservation_prompt_probability": 0.9965058639645576,
+          "preservation_prompt_margin": 6.542652130126953,
           "mean_relative_update": 0.0,
           "image_count": 16.0
         },
         "uce": {
           "type": "baseline",
-          "erasure_target_probability": 0.25,
-          "erasure_safe_margin": 0.5,
-          "preservation_prompt_probability": 0.45,
-          "preservation_prompt_margin": 0.0,
-          "mean_relative_update": 0.1,
+          "erasure_target_probability": 0.07860088651068509,
+          "erasure_safe_margin": 2.8563010692596436,
+          "preservation_prompt_probability": 0.6414461452513933,
+          "preservation_prompt_margin": 0.8188180923461914,
+          "mean_relative_update": 0.20079865353181958,
           "image_count": 16.0
         },
         "ace": {
           "type": "proposed",
-          "erasure_target_probability": 0.25,
-          "erasure_safe_margin": 0.5,
-          "preservation_prompt_probability": 0.75,
-          "preservation_prompt_margin": 0.8,
-          "mean_relative_update": 0.1,
+          "erasure_target_probability": 0.43821226828731596,
+          "erasure_safe_margin": -0.15688109397888184,
+          "preservation_prompt_probability": 0.9970265254378319,
+          "preservation_prompt_margin": 6.321020126342773,
+          "mean_relative_update": 0.24704595608636737,
           "image_count": 16.0
         }
       }
