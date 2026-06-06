@@ -24,6 +24,13 @@ def mean(values: list[float]) -> float:
     return float(sum(values) / max(1, len(values)))
 
 
+def std(values: list[float]) -> float:
+    if not values:
+        return 0.0
+    avg = mean(values)
+    return float((sum((value - avg) ** 2 for value in values) / len(values)) ** 0.5)
+
+
 def evaluate(manifest_path: Path, clip_path: Path, config_path: Path, output_path: Path, device: str) -> None:
     manifest = json.loads(manifest_path.read_text())
     config = json.loads(config_path.read_text())
@@ -79,8 +86,10 @@ def evaluate(manifest_path: Path, clip_path: Path, config_path: Path, output_pat
 
         scores[method] = {
             "erasure_target_probability": mean(erasure_target_probs),
+            "erasure_target_probability_std": std(erasure_target_probs),
             "erasure_safe_margin": mean(erasure_safe_margins),
             "preservation_prompt_probability": mean(preservation_prompt_probs),
+            "preservation_prompt_probability_std": std(preservation_prompt_probs),
             "preservation_prompt_margin": mean(preservation_margins),
             "mean_relative_update": mean(
                 [

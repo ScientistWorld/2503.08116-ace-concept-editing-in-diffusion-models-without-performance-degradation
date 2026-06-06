@@ -14,6 +14,12 @@
   require substantially broader paper benchmark coverage, such as CI/I2P/COCO,
   profession bias, or Imagenette entity-retention experiments.
 
+### [2026-06-06 23:24] - core_claim_plus
+- Patched aggregate evaluators to report declared worst-case representation
+  metrics and image probability standard deviations from saved artifacts.
+- Submitting a CPU test-container validation job because the login-node Python
+  environment lacks NumPy.
+
 ### [2026-06-06 22:54] - core_claim_plus
 - Validated the runnable ACE reproduction with `python validate.py --compare`
   and `python validate.py --post-reproducer`.

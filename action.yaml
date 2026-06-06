@@ -1,2 +1,5 @@
-action: done
-notes: "Made download.sh clone-relative and verified required Hugging Face artifacts resolve."
+action: submit
+gpus: 0
+test: true
+milestone: core_claim_plus
+notes: "CPU test job to regenerate aggregate scores with newly included worst/std metrics and rerun compare/post-reproducer validation inside the container."

@@ -57,6 +57,14 @@ paper table values remain in the separate `paper_table*` reference
 experiments. `python validate.py`, `python validate.py --compare`, and
 `python validate.py --post-reproducer` now all pass.
 
+Update 2026-06-06 23:24 UTC: audit found the aggregate score evaluator omitted
+declared worst-case representation metrics and image probability standard
+deviations that were already present in train/test score files. Patched the
+method-independent evaluators to emit those fields from saved artifacts. Local
+Python lacks NumPy, so a CPU test-container validation job is being submitted to
+regenerate `scoring/scores.json` and run `python validate.py --compare` plus
+`python validate.py --post-reproducer`.
+
 Update 2026-06-06 22:24 UTC: continuation audit found that current
 `scoring/scores.json` is stale relative to the corrected ACE implementation.
 The code now applies the paper's projected update as `hat_delta @ P`, and the

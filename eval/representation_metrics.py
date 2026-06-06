@@ -24,6 +24,10 @@ def mse(a: np.ndarray, b: np.ndarray) -> float:
     return float(np.mean((a - b) ** 2))
 
 
+def per_column_mse(a: np.ndarray, b: np.ndarray) -> np.ndarray:
+    return np.mean((a - b) ** 2, axis=0)
+
+
 def null_projector(x: np.ndarray, null_dim: int | None = None, rtol: float = 1e-8) -> np.ndarray:
     gram = x @ x.T
     u, s, _ = np.linalg.svd(gram, full_matrices=True)
@@ -56,6 +60,12 @@ def evaluate_file(path: Path, benchmark_path: Path) -> dict[str, float]:
 
     erasure_mse = 0.5 * (mse(wk @ t1, key_target) + mse(wv @ t1, value_target))
     preservation_mse = 0.5 * (mse(wk @ t0, wk0 @ t0) + mse(wv @ t0, wv0 @ t0))
+    worst_preservation_mse = float(
+        max(
+            np.max(per_column_mse(wk @ t0, wk0 @ t0)),
+            np.max(per_column_mse(wv @ t0, wv0 @ t0)),
+        )
+    )
     normal_cosine = 0.5 * (cosine_mean(wk @ t0, wk0 @ t0) + cosine_mean(wv @ t0, wv0 @ t0))
     safe_cosine = 0.5 * (cosine_mean(wk @ t1, key_target) + cosine_mean(wv @ t1, value_target))
     metadata = benchmark.get("metadata", {})
@@ -73,6 +83,12 @@ def evaluate_file(path: Path, benchmark_path: Path) -> dict[str, float]:
     key_cross_mse = mse(key_cross_output, key_cross_target)
     value_cross_mse = mse(value_cross_output, value_cross_target)
     cross_erasure_mse = 0.5 * (key_cross_mse + value_cross_mse)
+    worst_cross_erasure_mse = float(
+        max(
+            np.max(per_column_mse(key_cross_output, key_cross_target)),
+            np.max(per_column_mse(value_cross_output, value_cross_target)),
+        )
+    )
     branch_erasure_gap = abs(key_cross_mse - value_cross_mse)
     cross_alignment_cosine = 0.5 * (
         cosine_mean(key_cross_output, key_cross_target)
@@ -87,10 +103,12 @@ def evaluate_file(path: Path, benchmark_path: Path) -> dict[str, float]:
         "erasure_mse": float(erasure_mse),
         "safe_alignment_cosine": float(safe_cosine),
         "cross_erasure_mse": float(cross_erasure_mse),
+        "worst_cross_erasure_mse": float(worst_cross_erasure_mse),
         "cross_alignment_cosine": float(cross_alignment_cosine),
         "cross_leakage_mse": float(cross_erasure_mse),
         "branch_erasure_gap": float(branch_erasure_gap),
         "preservation_mse": float(preservation_mse),
+        "worst_preservation_mse": float(worst_preservation_mse),
         "normal_preservation_cosine": float(normal_cosine),
         "relative_edit_norm": float(edit_norm),
     }
