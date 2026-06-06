@@ -3,26 +3,32 @@
     "sd15_object_erasure_image_core": {
       "results": {
         "original": {
-          "erasure_target_probability": 0.9931324794888496,
-          "erasure_safe_margin": -5.967460632324219,
+          "erasure_target_probability": 0.9931324943900108,
+          "erasure_target_probability_std": 0.009880895971673171,
+          "erasure_safe_margin": -5.967462539672852,
           "preservation_prompt_probability": 0.9965058639645576,
-          "preservation_prompt_margin": 6.542652130126953,
+          "preservation_prompt_probability_std": 0.005427348646376901,
+          "preservation_prompt_margin": 6.542657852172852,
           "mean_relative_update": 0.0,
           "image_count": 16.0
         },
         "uce": {
-          "erasure_target_probability": 0.07860088651068509,
-          "erasure_safe_margin": 2.8563010692596436,
-          "preservation_prompt_probability": 0.6414461452513933,
-          "preservation_prompt_margin": 0.8188180923461914,
+          "erasure_target_probability": 0.07860111410263926,
+          "erasure_target_probability_std": 0.057430928795735886,
+          "erasure_safe_margin": 2.856302261352539,
+          "preservation_prompt_probability": 0.6414468046277761,
+          "preservation_prompt_probability_std": 0.22669588346347364,
+          "preservation_prompt_margin": 0.8188233375549316,
           "mean_relative_update": 0.20079865353181958,
           "image_count": 16.0
         },
         "ace": {
-          "erasure_target_probability": 0.43821226828731596,
-          "erasure_safe_margin": -0.15688109397888184,
+          "erasure_target_probability": 0.43821225443389267,
+          "erasure_target_probability_std": 0.4283237573399965,
+          "erasure_safe_margin": -0.15688228607177734,
           "preservation_prompt_probability": 0.9970265254378319,
-          "preservation_prompt_margin": 6.321020126342773,
+          "preservation_prompt_probability_std": 0.003388888274404594,
+          "preservation_prompt_margin": 6.321023464202881,
           "mean_relative_update": 0.24704595608636737,
           "image_count": 16.0
         }
