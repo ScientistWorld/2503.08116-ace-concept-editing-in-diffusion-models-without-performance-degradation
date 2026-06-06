@@ -18,5 +18,4 @@
 - Final scored experiments in `scoring/scores.json` are `scaled_representation_core`, `scaled_medium_edit`, and `scaled_mass_edit_stress`.
 
 ## Stop Justification
-
-The reproduction is finalized at `core_claim`. The workspace demonstrates the paper's central computation on a deterministic scaled representation benchmark: ACE reaches near-zero cross-target erasure error while preserving normal representations essentially exactly on the core setting. A capacity-matched medium setting and a larger mass-edit stress setting are included, but I am not claiming a higher milestone because the full Stable Diffusion image-generation evaluation from the paper was not run. The remaining path to higher milestones is to add the original image-level CI/I2P/COCO/profession evaluations with CLIP, LPIPS, FID, nudity, and bias metrics.
+- Completed at milestone `core_claim`.
