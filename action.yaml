@@ -1,6 +1,6 @@
 # The system reads this file after the turn ends.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Run evaluate_train.sh and evaluate_test.sh against existing final representation artifacts; populate split scores."
+notes: "Balanced column train/test split; 54 train metric values and 54 test metric values across 3 experiments x 2 methods x 9 metrics; method keys match exactly, train/test values differ for all data-dependent metrics, with small core/medium cross-erasure saturation caveat but informative mass-edit and preservation constraints."
