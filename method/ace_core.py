@@ -63,10 +63,12 @@ def edit_ace(data: dict, null_dim: int | None, ridge: float, target_mode: str) -
     t0 = load_matrix(data, "T0")
     t1 = load_matrix(data, "T1")
     safe = load_matrix(data, "S")
+    metadata = data.get("metadata", {})
+    output_null_dim = int(metadata.get("output_null_dim", max(1, min(4, wk.shape[0] // 8))))
 
     p_in = null_projector(t0, null_dim=null_dim)
-    p_out_k = null_projector(wk @ t0)
-    p_out_v = null_projector(wv @ t0)
+    p_out_k = null_projector(wk @ t0, null_dim=output_null_dim)
+    p_out_v = null_projector(wv @ t0, null_dim=output_null_dim)
 
     if target_mode == "full":
         key_target = wk @ safe
@@ -84,7 +86,7 @@ def edit_ace(data: dict, null_dim: int | None, ridge: float, target_mode: str) -
 
     return {
         "method": "ace",
-        "metadata": {**data.get("metadata", {}), "target_mode": target_mode},
+        "metadata": {**metadata, "target_mode": target_mode},
         "Wk_original": wk.tolist(),
         "Wv_original": wv.tolist(),
         "Wk": wk_new.tolist(),

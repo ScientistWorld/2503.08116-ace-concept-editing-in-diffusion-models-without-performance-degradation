@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -17,5 +17,12 @@
 - `python validate.py` and `python validate.py --compare` both pass.
 - Final scored experiments in `scoring/scores.json` are `scaled_representation_core`, `scaled_medium_edit`, and `scaled_mass_edit_stress`.
 
+### [2026-06-06 21:54] - method_runs
+- Patched `eval/representation_metrics.py` to emit `branch_erasure_gap`, matching the active metric set in `scoring/reference.json`.
+- Updated `scripts/run.sh` so submitted jobs regenerate the baseline and ACE artifacts through `scripts/reproduce.sh` before train/test slice evaluation.
+- Fixed evaluation so benchmark inputs are loaded from tracked `data/` files instead of trusting copies embedded in method artifacts.
+- Downgraded the claimed milestone from `core_claim` to `method_runs`: the current reproduction executes ACE's matrix-editing algorithm in a scaled representation setting, but it does not yet demonstrate the paper's image-level Stable Diffusion claim.
+- Local execution cannot complete on the login-node Python because NumPy is only installed in the container overlay, so the fix is being submitted as a CPU test job.
+
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Not stopping; continuing from `method_runs` toward `core_claim`.

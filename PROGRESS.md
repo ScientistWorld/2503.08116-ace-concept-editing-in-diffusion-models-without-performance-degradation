@@ -2,12 +2,29 @@
 
 ## Final Status
 
-Current milestone: `core_claim`.
+Current milestone: `method_runs`.
 
 The workspace contains a runnable scaled reproduction of ACE's core algorithm:
 null-space constrained closed-form editing of diffusion-style cross-attention
 key/value projection matrices. The final environment validates successfully
 with `python validate.py` and `python validate.py --compare`.
+
+Update 2026-06-06 21:54 UTC: the main evaluator was patched to include the
+`branch_erasure_gap` metric already present in the train/test evaluators and
+the reference metric definitions. The evaluator now loads fixed benchmark
+inputs from tracked `data/` files and reads only edited matrices from method
+artifacts, so future methods cannot improve scores by changing labels or
+inputs inside their result JSON. A CPU container test job is being submitted to
+regenerate `scoring/scores.json` with that metric because local Python does not
+have NumPy installed.
+
+The previously claimed `core_claim` milestone is too strong for this scaled
+representation-only environment. The current implementation supports
+`method_runs`: ACE's actual closed-form null-space and cross-projection matrix
+edit runs end to end. Reaching `core_claim` still requires a result that
+demonstrates the paper's central image-level editing claim or a clearly
+validated non-trivial substitute that supports the same erasure-preservation
+claim.
 
 ## What Works
 
@@ -15,15 +32,18 @@ with `python validate.py` and `python validate.py --compare`.
   constrained updates to cross-attention projections.
 - Official ACE-zero code is preserved under `method/ACE-zero` as provenance.
 - Portable runnable implementation:
-  - `method/ace_core.py` implements the projected ACE closed-form update with
-    cross-projected targets.
+- `method/ace_core.py` implements the projected ACE closed-form update with
+  cross-projected targets and fixed-dimension input/output null-space
+  projectors.
   - `baseline/uce_core.py` implements a UCE-style closed-form baseline.
   - `data/create_representation_benchmark.py` generates deterministic scaled
     representation benchmarks.
-  - `eval/representation_metrics.py` scores saved artifacts without importing
-    from `method/`.
+- `eval/representation_metrics.py` scores saved artifacts without importing
+  from `method/` and loads fixed benchmark inputs from `data/`.
 - `scripts/reproduce.sh` clears stale representation artifacts, runs the
   baseline and ACE method, evaluates them, and validates the score files.
+- `scripts/run.sh` now calls `scripts/reproduce.sh` first, then emits the
+  deterministic train/test score slices.
 
 ## Results Achieved
 

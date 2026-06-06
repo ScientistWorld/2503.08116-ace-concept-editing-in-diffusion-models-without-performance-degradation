@@ -17,9 +17,18 @@ import numpy as np
 
 
 EXPERIMENTS = {
-    "scaled_representation_core": "",
-    "scaled_mass_edit_stress": "mass_",
-    "scaled_medium_edit": "medium_",
+    "scaled_representation_core": {
+        "prefix": "",
+        "benchmark": Path("data/representation_benchmark.json"),
+    },
+    "scaled_mass_edit_stress": {
+        "prefix": "mass_",
+        "benchmark": Path("data/representation_benchmark_mass.json"),
+    },
+    "scaled_medium_edit": {
+        "prefix": "medium_",
+        "benchmark": Path("data/representation_benchmark_medium.json"),
+    },
 }
 SLICE = "test"
 NORMAL_SPLIT_SEED = 90210
@@ -68,9 +77,13 @@ def split_columns(array: np.ndarray, seed: int, slice_name: str) -> np.ndarray:
     return array[:, np.sort(selected)]
 
 
-def split_artifact(data: dict) -> dict:
-    sliced = dict(data)
-    unsafe_keys = ("T1", "S", "key_target", "value_target")
+def split_payload(artifact: dict, benchmark: dict) -> dict:
+    sliced = dict(benchmark)
+    sliced["Wk_original"] = benchmark["Wk"]
+    sliced["Wv_original"] = benchmark["Wv"]
+    sliced["Wk"] = artifact["Wk"]
+    sliced["Wv"] = artifact["Wv"]
+    unsafe_keys = ("T1", "S")
     normal_keys = ("T0",)
     for key in unsafe_keys:
         if key in sliced:
@@ -78,7 +91,7 @@ def split_artifact(data: dict) -> dict:
     for key in normal_keys:
         if key in sliced:
             sliced[key] = split_columns(mat(sliced, key), NORMAL_SPLIT_SEED, SLICE).tolist()
-    metadata = dict(sliced.get("metadata", {}))
+    metadata = dict(benchmark.get("metadata", {}))
     metadata["slice"] = SLICE
     metadata["split_style"] = "balanced_column_partition"
     sliced["metadata"] = metadata
@@ -137,8 +150,14 @@ def evaluate_payload(data: dict) -> dict[str, float]:
     }
 
 
-def evaluate_file(path: Path) -> dict[str, float]:
-    return evaluate_payload(split_artifact(json.loads(path.read_text())))
+def evaluate_file(path: Path, benchmark_path: Path) -> dict[str, float]:
+    artifact = json.loads(path.read_text())
+    benchmark = json.loads(benchmark_path.read_text())
+    if mat(artifact, "Wk").shape != mat(benchmark, "Wk").shape:
+        raise ValueError(f"{path}: edited Wk shape does not match fixed benchmark")
+    if mat(artifact, "Wv").shape != mat(benchmark, "Wv").shape:
+        raise ValueError(f"{path}: edited Wv shape does not match fixed benchmark")
+    return evaluate_payload(split_payload(artifact, benchmark))
 
 
 def artifact_path(results_dir: Path, prefix: str, method_name: str) -> Path:
@@ -191,7 +210,11 @@ def main() -> None:
     results_dir = Path(args.results_dir)
     train_methods = methods_from_train_scores(Path(args.train_scores))
     scored_experiments = {}
-    for experiment_name, prefix in EXPERIMENTS.items():
+    for experiment_name, config in EXPERIMENTS.items():
+        prefix = config["prefix"]
+        benchmark_path = config["benchmark"]
+        if not benchmark_path.exists():
+            raise SystemExit(f"Missing fixed benchmark data for {experiment_name}: {benchmark_path}")
         method_names = train_methods.get(experiment_name)
         if method_names is None:
             method_names = discover_methods(results_dir, prefix)
@@ -205,7 +228,7 @@ def main() -> None:
             if not path.exists():
                 missing.append(str(path))
                 continue
-            results[method_name] = evaluate_file(path)
+            results[method_name] = evaluate_file(path, benchmark_path)
         if missing:
             raise SystemExit(
                 "Missing test artifacts for methods scored on train: "
