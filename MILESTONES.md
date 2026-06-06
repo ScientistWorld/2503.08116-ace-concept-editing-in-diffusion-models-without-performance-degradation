@@ -26,6 +26,13 @@
   report; submitting a CPU validation job to regenerate aggregate scores with
   the patched evaluator fields.
 
+### [2026-06-06 23:34] - core_claim_plus
+- CPU validation job `ffde91da-158` completed successfully.
+- Regenerated aggregate scoring outputs include the declared worst-case
+  representation metrics and image probability standard deviations.
+- Final `python validate.py --compare` and
+  `python validate.py --post-reproducer` checks pass.
+
 ### [2026-06-06 22:54] - core_claim_plus
 - Validated the runnable ACE reproduction with `python validate.py --compare`
   and `python validate.py --post-reproducer`.

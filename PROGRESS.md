@@ -186,6 +186,12 @@ entity-retention prompt sets, or running SD v1.4/v2.1 at the paper's larger
 
 - `python validate.py --compare` passed on 2026-06-06 22:54 UTC.
 - `python validate.py --post-reproducer` passed on 2026-06-06 22:54 UTC.
+- CPU validation job `ffde91da-158` completed with exit code 0 on
+  2026-06-06, regenerating aggregate score outputs with the declared
+  worst-case representation metrics and image probability standard deviations.
+- Final local checks `python validate.py --compare` and
+  `python validate.py --post-reproducer` passed again on
+  2026-06-06 23:34 UTC.
 
 ## Deviations from Paper
 

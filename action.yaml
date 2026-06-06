@@ -1,5 +1,3 @@
-action: submit
-gpus: 0
-test: true
+action: done
 milestone: core_claim_plus
-notes: "CPU test job to regenerate aggregate scores with newly included worst/std metrics and rerun compare/post-reproducer validation inside the container."
+notes: "Final verification passed; CPU validation job regenerated complete scores and docs are method-agnostic."
