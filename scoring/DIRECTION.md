@@ -1,25 +1,24 @@
 # Research Direction
 
 ## Research Problem
-Improve concept editing for text-conditioned diffusion-style cross-attention
-systems so targeted concepts are suppressed without degrading unrelated normal
-concept behavior.
 
-## Core Contribution
-The work should remain in closed-form or low-cost parameter editing of
-cross-attention projections. Improvements should address the erasure versus
-preservation trade-off that appears when unsafe and normal representations
-overlap.
+Improve post-hoc concept editing for text-conditioned image generators so that
+targeted concepts are suppressed without degrading unrelated normal prompt
+behavior.
 
-## Approach Scope
-Scientists may change the projection construction, regularization, target
-formation, batching, or matrix solve used for editing key/value projections.
-They may also add ablations or extend the scaled benchmark to full image
-generation, as long as the core task remains concept editing through projection
-matrix updates.
+## Allowed Direction
+
+Submissions should stay within model-editing approaches that modify an existing
+generator after training. They may improve how target concepts are represented,
+how safe targets are chosen, how preservation is constrained, or how multiple
+concepts are handled together.
 
 ## Out of Bounds
-- Replacing concept editing with prompt filtering or inference-time refusal
-- Training a separate model to predict the benchmark outputs
-- Changing the benchmark data to make preservation trivial
-- Using image detectors or external classifiers to bypass the matrix-editing task
+
+- Replacing model editing with prompt filtering, refusal rules, or prompt
+  rewriting only.
+- Training a separate model to imitate benchmark outputs.
+- Changing benchmark prompts, seeds, fixed representation data, or scorer
+  checkpoints to make the task easier.
+- Using extra detectors, labels, or external datasets not available to all
+  submissions for the fixed benchmark comparison.

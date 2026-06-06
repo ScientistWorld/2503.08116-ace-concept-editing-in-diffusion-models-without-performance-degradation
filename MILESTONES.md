@@ -20,6 +20,12 @@
 - Submitting a CPU test-container validation job because the login-node Python
   environment lacks NumPy.
 
+### [2026-06-06 23:31] - core_claim_plus
+- Final verification pass found the claimed milestone still broadly justified.
+- Cleaned from-scratch-facing documentation and replaced a stale verification
+  report; submitting a CPU validation job to regenerate aggregate scores with
+  the patched evaluator fields.
+
 ### [2026-06-06 22:54] - core_claim_plus
 - Validated the runnable ACE reproduction with `python validate.py --compare`
   and `python validate.py --post-reproducer`.

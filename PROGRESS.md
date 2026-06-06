@@ -65,6 +65,13 @@ Python lacks NumPy, so a CPU test-container validation job is being submitted to
 regenerate `scoring/scores.json` and run `python validate.py --compare` plus
 `python validate.py --post-reproducer`.
 
+Update 2026-06-06 23:31 UTC: final verification found stale verification text
+and method-specific wording in from-scratch-facing documentation. Rewrote the
+problem, evaluation, experiment overview, and direction documents to keep them
+method-agnostic. The current committed scores still pass validation; a CPU test
+job is being submitted to regenerate aggregate scores with the newly patched
+metric fields inside the container.
+
 Update 2026-06-06 22:24 UTC: continuation audit found that current
 `scoring/scores.json` is stale relative to the corrected ACE implementation.
 The code now applies the paper's projected update as `hat_delta @ P`, and the

@@ -1,24 +1,23 @@
 # Experiment Overview
 
 ## sd15_object_erasure_image_core
-Tests whether concept editing changes actual Stable Diffusion v1.5 image
-outputs for targeted object prompts while preserving semantic alignment on
-unrelated prompts. This is the minimum image-level experiment used to move
-beyond representation-only evidence.
+
+Tests whether edits change generated images for targeted object prompts while
+preserving semantic alignment on unrelated prompts. This is the minimum
+image-level check for the benchmark's central erasure-preservation trade-off.
 
 ## scaled_representation_core
-Tests the core trade-off in concept editing: targeted concepts should be moved
-toward protected safe behavior while unrelated normal concepts remain close to
-their original representations. This is the minimum runnable setting in this
-workspace and should be treated as representation-level evidence only.
+
+Tests whether targeted concept outputs move toward safe behavior while normal
+concept outputs remain close to their original behavior in a controlled
+representation setting.
 
 ## scaled_medium_edit
-Tests the same trade-off with more targeted concepts edited at once, while the
-problem remains within the benchmark's configured editable capacity. This gives
-future agents a second non-stress setting beyond the minimum core benchmark.
+
+Tests the same trade-off when multiple targeted concepts are edited at once in
+a non-stress setting.
 
 ## scaled_mass_edit_stress
-Tests the same trade-off with more targeted concepts edited at once. This is a
-harder setting for preservation and gives future agents a second axis beyond
-the minimum core benchmark. It can expose capacity limits and should be read as
-a stress test rather than standalone evidence of full image-level behavior.
+
+Tests the same trade-off under a larger simultaneous edit load. This setting is
+intended to expose preservation failures that may not appear in easier cases.
