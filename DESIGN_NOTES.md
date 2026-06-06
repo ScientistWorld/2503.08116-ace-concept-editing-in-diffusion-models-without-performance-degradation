@@ -2,25 +2,26 @@
 
 ## Checks completed
 
-- Read `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` side by side. The train script calls `eval/train/evaluate.py` and writes `scoring/scores_train.json`; the test script calls `eval/test/evaluate.py`, reads the train score method list when present, and writes `scoring/scores_test.json`.
-- Checked both split evaluators for method detachment. They read method-produced JSON artifacts from `results/` and do not import or execute `method/`.
-- Checked for hardcoded method defaults. The split evaluators discover method artifacts from disk; the test evaluator can restrict to methods already scored on train.
-- Checked for train/test cross-import leakage. There are no imports between `eval/train/` and `eval/test/`.
-- Checked `scoring/reference.json` for required metric fields and paper-agreement metric names. Active train/test metrics now all include `higher_is_better`, `coefficient`, and `description`, and none are paper-agreement metrics.
-- Ran `bash -n` on both split scripts and a static metric-coverage check against active `reference.json` experiments.
+- Read `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` side by side. Train calls `eval/train/evaluate.py` and writes `scoring/scores_train.json`; test calls `eval/test/evaluate.py`, reads train method names when available, and writes `scoring/scores_test.json`.
+- Checked the split evaluators for method detachment. They score artifacts under `results/` and do not import or execute `method/`.
+- Checked for hardcoded method defaults. Methods are discovered from result artifacts; the test path restricts to train-scored methods when `scores_train.json` is present.
+- Grepped for cross-import leakage between `eval/train/` and `eval/test/`; no cross-imports were found.
+- Grepped for active paper-agreement metric names. Paper-table context remains in `reference.json`, but those experiments and coefficients are now zero-impact.
+- Confirmed `scoring/scores_train.json` and `scoring/scores_test.json` do not exist.
+- Ran `bash -n` on both split scripts. No experiments or evaluators were run.
 
 ## Changes made
 
-- Replaced the duplicate `cross_leakage_mse` train/test metric with `branch_erasure_gap`.
-- `branch_erasure_gap` measures the absolute difference between key-side and value-side cross-erasure MSE. This sharpens the split against a shortcut that optimizes the average by satisfying only one attention branch.
-- Kept `cross_leakage_mse` as a zero-coefficient legacy compatibility metric because the existing root `scoring/scores.json` still contains that key. It is emitted by both split evaluators but does not affect scoring.
-- Added descriptions to every metric entry in `scoring/reference.json`.
-- Kept the paper-table context experiments at tiny positive weights required by validation. Paper-reported wall-clock duration metrics have zero coefficient because hardware-dependent timing is not a reliable ResearchGym score.
-- Removed generated `eval/__pycache__/` artifacts.
+- Fixed a held-out leakage risk: the prior test slice used the complement of the train slice, so the visible train code plus public data made the test representation columns and image prompts inferable. `eval/test/evaluate.py` now uses test-only hash seeds and marks representation metadata with `hidden_hash_probe_partition`.
+- Added `worst_cross_erasure_mse` to the train and test representation scorers. This penalizes methods that optimize average erasure while leaving individual unsafe concepts poorly edited.
+- Added `worst_preservation_mse` to the train and test representation scorers. This catches methods that preserve benign behavior on average while damaging a small subset.
+- Added image-level dispersion metrics, `erasure_target_probability_std` and `preservation_prompt_probability_std`, to penalize prompt- or seed-specific shortcuts.
+- Updated `scoring/reference.json` with the new metrics, descriptions, coefficients, and analytic ideal values for the representation reference results.
+- Set all paper-table contextual experiments and their metric coefficients to zero impact, then moved their small aggregate weight onto the active image-level scientific target.
 
 ## Runtime concerns for the next iteration
 
-- No experiments were run in this design pass. The runner should confirm that `branch_erasure_gap` has non-saturated values on at least one nontrivial method and that it does not dominate the aggregate score.
-- The held-out split partitions representation columns from the same generated artifacts. This is appropriate for detecting train-column overfit, but it is not a full domain shift. If a future runner observes nearly identical train/test scores for intentionally overfit artifacts, add a second held-out perturbation or subgroup split.
-- `scripts/evaluate_test.sh` expects `scoring/scores_train.json` when available, but falls back to disk discovery if it is absent. The runner should verify both paths remain usable for final scoring workflows.
-- `cross_leakage_mse` remains a legacy zero-coefficient metric. The active leakage/balance check added in this pass is `branch_erasure_gap`.
+- No metric values were produced in this pass. The runner should verify that the new worst-case and standard-deviation metrics are finite and non-saturated for the existing artifacts.
+- The hidden test seeds make the held-out slice less inferable, but the representation data still comes from the same fixed benchmark distributions. If train/test gaps remain too small for intentionally overfit artifacts, add a second hidden perturbation or subgroup probe.
+- The image scorer still uses CLIP on generated images, so the runner should confirm the local CLIP path exists and that the added standard-deviation metrics do not become `NaN`.
+- `scripts/evaluate_test.sh` still depends on `scoring/scores_train.json` when available to align method sets. It falls back to disk discovery if absent; the runner should check both final-scoring workflows.

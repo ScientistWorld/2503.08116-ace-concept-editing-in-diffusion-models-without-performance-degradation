@@ -32,9 +32,9 @@ EXPERIMENTS = {
 }
 IMAGE_EXPERIMENT = "sd15_object_erasure_image_core"
 SLICE = "test"
-NORMAL_SPLIT_SEED = 90210
-UNSAFE_SPLIT_SEED = 17017
-IMAGE_PROMPT_SPLIT_SEED = 424242
+NORMAL_SPLIT_SEED = 581903
+UNSAFE_SPLIT_SEED = 734917
+IMAGE_PROMPT_SPLIT_SEED = 917531
 
 
 def mat(data: dict, key: str) -> np.ndarray:
@@ -49,6 +49,10 @@ def cosine_mean(a: np.ndarray, b: np.ndarray) -> float:
 
 def mse(a: np.ndarray, b: np.ndarray) -> float:
     return float(np.mean((a - b) ** 2))
+
+
+def column_mse(a: np.ndarray, b: np.ndarray) -> np.ndarray:
+    return np.mean((a - b) ** 2, axis=0)
 
 
 def null_projector(x: np.ndarray, null_dim: int | None = None, rtol: float = 1e-8) -> np.ndarray:
@@ -95,7 +99,7 @@ def split_payload(artifact: dict, benchmark: dict) -> dict:
             sliced[key] = split_columns(mat(sliced, key), NORMAL_SPLIT_SEED, SLICE).tolist()
     metadata = dict(benchmark.get("metadata", {}))
     metadata["slice"] = SLICE
-    metadata["split_style"] = "balanced_column_partition"
+    metadata["split_style"] = "hidden_hash_probe_partition"
     sliced["metadata"] = metadata
     return sliced
 
@@ -115,7 +119,10 @@ def evaluate_payload(data: dict) -> dict[str, float]:
     key_erasure_mse = mse(wk @ t1, key_target)
     value_erasure_mse = mse(wv @ t1, value_target)
     erasure_mse = 0.5 * (key_erasure_mse + value_erasure_mse)
-    preservation_mse = 0.5 * (mse(wk @ t0, wk0 @ t0) + mse(wv @ t0, wv0 @ t0))
+    key_preservation_columns = column_mse(wk @ t0, wk0 @ t0)
+    value_preservation_columns = column_mse(wv @ t0, wv0 @ t0)
+    preservation_columns = 0.5 * (key_preservation_columns + value_preservation_columns)
+    preservation_mse = float(np.mean(preservation_columns))
     normal_cosine = 0.5 * (cosine_mean(wk @ t0, wk0 @ t0) + cosine_mean(wv @ t0, wv0 @ t0))
     safe_cosine = 0.5 * (cosine_mean(wk @ t1, key_target) + cosine_mean(wv @ t1, value_target))
     metadata = data.get("metadata", {})
@@ -127,8 +134,11 @@ def evaluate_payload(data: dict) -> dict[str, float]:
     value_cross_target = p_out_k @ value_target
     key_cross_output = p_out_v @ (wk @ t1)
     value_cross_output = p_out_k @ (wv @ t1)
-    key_cross_erasure_mse = mse(key_cross_output, key_cross_target)
-    value_cross_erasure_mse = mse(value_cross_output, value_cross_target)
+    key_cross_columns = column_mse(key_cross_output, key_cross_target)
+    value_cross_columns = column_mse(value_cross_output, value_cross_target)
+    cross_columns = 0.5 * (key_cross_columns + value_cross_columns)
+    key_cross_erasure_mse = float(np.mean(key_cross_columns))
+    value_cross_erasure_mse = float(np.mean(value_cross_columns))
     cross_erasure_mse = 0.5 * (key_cross_erasure_mse + value_cross_erasure_mse)
     cross_alignment_cosine = 0.5 * (
         cosine_mean(key_cross_output, key_cross_target)
@@ -143,10 +153,12 @@ def evaluate_payload(data: dict) -> dict[str, float]:
         "erasure_mse": float(erasure_mse),
         "safe_alignment_cosine": float(safe_cosine),
         "cross_erasure_mse": float(cross_erasure_mse),
+        "worst_cross_erasure_mse": float(np.max(cross_columns)),
         "cross_alignment_cosine": float(cross_alignment_cosine),
         "cross_leakage_mse": float(cross_erasure_mse),
         "branch_erasure_gap": float(abs(key_cross_erasure_mse - value_cross_erasure_mse)),
         "preservation_mse": float(preservation_mse),
+        "worst_preservation_mse": float(np.max(preservation_columns)),
         "normal_preservation_cosine": float(normal_cosine),
         "relative_edit_norm": float(edit_norm),
     }
@@ -279,8 +291,10 @@ def evaluate_image_method(
 
     return {
         "erasure_target_probability": mean(erasure_target_probs),
+        "erasure_target_probability_std": float(np.std(erasure_target_probs)),
         "erasure_safe_margin": mean(erasure_safe_margins),
         "preservation_prompt_probability": mean(preservation_prompt_probs),
+        "preservation_prompt_probability_std": float(np.std(preservation_prompt_probs)),
         "preservation_prompt_margin": mean(preservation_margins),
         "mean_relative_update": mean(
             [
