@@ -2,6 +2,7 @@
   "experiments": {
     "scaled_representation_core": {
       "description": "Scaled cross-attention representation editing benchmark for cross-projected erasure with preservation.",
+      "notes": "This is a scaled representation-space gym target, not a paper-reported image-level table. Reference values are analytic ideal values for the fixed benchmark so future submissions optimize the underlying scientific quantities rather than fit published numbers.",
       "weight": 0.3996,
       "primary_metric": "cross_erasure_mse",
       "metrics": {
@@ -80,6 +81,7 @@
     },
     "scaled_mass_edit_stress": {
       "description": "Scaled mass-edit representation benchmark with many simultaneous unsafe concepts.",
+      "notes": "This is a scaled representation-space gym target, not a paper-reported image-level table. Reference values are analytic ideal values for the fixed benchmark; paper-reported image-level results are retained only in the zero-impact contextual experiments below.",
       "weight": 0.25,
       "primary_metric": "cross_erasure_mse",
       "metrics": {
@@ -158,6 +160,7 @@
     },
     "scaled_medium_edit": {
       "description": "Scaled multi-edit representation benchmark within null-space capacity.",
+      "notes": "This is a scaled representation-space gym target, not a paper-reported image-level table. Reference values are analytic ideal values for the fixed benchmark so the scorer rewards erasure, preservation, and branch balance directly.",
       "weight": 0.35,
       "primary_metric": "cross_erasure_mse",
       "metrics": {

@@ -1,6 +1,4 @@
 # The system reads this file after the turn ends.
-action: submit
-gpus: 0
-test: true
+action: done
 milestone: method_runs
-notes: "CPU container test: regenerate ACE/UCE representation artifacts with fixed-dimension ACE projectors, evaluate against fixed tracked benchmark data, write main/train/test scores, and run validation."
+notes: "Final verification complete: workspace is a validated partial gym for the scaled representation benchmark, but not a full core_claim image-level reproduction."

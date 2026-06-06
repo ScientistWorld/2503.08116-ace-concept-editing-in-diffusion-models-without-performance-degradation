@@ -24,5 +24,11 @@
 - Downgraded the claimed milestone from `core_claim` to `method_runs`: the current reproduction executes ACE's matrix-editing algorithm in a scaled representation setting, but it does not yet demonstrate the paper's image-level Stable Diffusion claim.
 - Local execution cannot complete on the login-node Python because NumPy is only installed in the container overlay, so the fix is being submitted as a CPU test job.
 
+### [2026-06-06 22:01] - method_runs
+- Final verification confirmed that `validate.py --compare` passes for `scores.json`, `scores_train.json`, and `scores_test.json`.
+- Updated `scoring/scores.json` to include the active `branch_erasure_gap` constraint metric.
+- Clarified method-agnostic evaluation and scoring documents so they describe the scaled representation benchmark without presenting it as a full image-level reproduction.
+- Kept the milestone at `method_runs` because the environment executes the paper's matrix-editing algorithm but does not demonstrate the full Stable Diffusion image-level core claim.
+
 ## Stop Justification
-- Not stopping; continuing from `method_runs` toward `core_claim`.
+- Final verification stops at `method_runs`. The workspace is a usable partial gym for the scaled representation editing benchmark, but `core_claim` is not justified without a non-trivial image-level Stable Diffusion experiment or an equally validated substitute.

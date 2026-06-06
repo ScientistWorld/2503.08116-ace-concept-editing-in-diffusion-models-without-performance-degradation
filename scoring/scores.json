@@ -10,7 +10,8 @@
           "cross_leakage_mse": 3.5897575226627338e-12,
           "preservation_mse": 2.373701944669663e-10,
           "normal_preservation_cosine": 0.9999999997757301,
-          "relative_edit_norm": 5.299240765153003
+          "relative_edit_norm": 5.299240765153003,
+          "branch_erasure_gap": 9.000711678162438e-13
         },
         "ace": {
           "erasure_mse": 0.0012344648926767134,
@@ -20,7 +21,8 @@
           "cross_leakage_mse": 3.5906065980796972e-12,
           "preservation_mse": 9.934070625811937e-19,
           "normal_preservation_cosine": 0.9999999999999554,
-          "relative_edit_norm": 5.266873995039198
+          "relative_edit_norm": 5.266873995039198,
+          "branch_erasure_gap": 9.003583843094734e-13
         }
       }
     },
@@ -34,7 +36,8 @@
           "cross_leakage_mse": 0.00012328049540553425,
           "preservation_mse": 0.025743277500311433,
           "normal_preservation_cosine": 0.9819082423187582,
-          "relative_edit_norm": 0.9764899008333435
+          "relative_edit_norm": 0.9764899008333435,
+          "branch_erasure_gap": 2.283956215701987e-05
         },
         "ace": {
           "erasure_mse": 0.25430945869443855,
@@ -44,7 +47,8 @@
           "cross_leakage_mse": 0.0001812025414318534,
           "preservation_mse": 5.512369353161066e-19,
           "normal_preservation_cosine": 0.9999999999999558,
-          "relative_edit_norm": 1.0592446538258793
+          "relative_edit_norm": 1.0592446538258793,
+          "branch_erasure_gap": 2.185154107208192e-05
         }
       }
     },
@@ -58,7 +62,8 @@
           "cross_leakage_mse": 1.1414309820469857e-09,
           "preservation_mse": 6.841258763042804e-08,
           "normal_preservation_cosine": 0.9999999286419332,
-          "relative_edit_norm": 17.621740427401328
+          "relative_edit_norm": 17.621740427401328,
+          "branch_erasure_gap": 3.2239494307829334e-10
         },
         "ace": {
           "erasure_mse": 0.0014530706149302928,
@@ -68,7 +73,8 @@
           "cross_leakage_mse": 1.1513045537189525e-09,
           "preservation_mse": 1.2369634829469105e-17,
           "normal_preservation_cosine": 0.9999999999999547,
-          "relative_edit_norm": 17.140459801115945
+          "relative_edit_norm": 17.140459801115945,
+          "branch_erasure_gap": 3.2513978851543897e-10
         }
       }
     }

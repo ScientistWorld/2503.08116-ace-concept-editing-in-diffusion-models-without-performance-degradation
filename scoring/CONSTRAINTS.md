@@ -16,9 +16,10 @@ Changing dimensions, seed, number of concepts, or normal rank creates a
 different task and is not comparable.
 
 ## Artifact Interface
-Submitted methods must write the same matrix artifact fields consumed by
-`eval/representation_metrics.py`: original and edited key/value projection
-matrices plus `T0`, `T1`, and `S`. The evaluator must remain method-agnostic.
+Submitted methods must write one JSON artifact per experiment under `results/`
+containing edited matrix fields `Wk` and `Wv`. The evaluator loads all fixed
+inputs and original matrices from `data/`, so submissions must not rely on
+changing benchmark data inside their result artifacts.
 
 ## External Resources
 Do not use additional datasets, pretrained generators, or learned detectors for
@@ -32,6 +33,6 @@ the current scores:
 
 - Generate benchmark data with the parameter sets above.
 - Run `scripts/evaluate.sh` without importing from `method/`.
-- Write method artifacts with the required matrix fields.
+- Write method artifacts with the required edited matrix fields.
 - Do not add external data, pretrained models, learned detectors, or larger
   representation dimensions for the scaled benchmark comparison.

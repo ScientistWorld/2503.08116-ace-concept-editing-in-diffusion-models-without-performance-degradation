@@ -9,14 +9,12 @@ null-space constrained closed-form editing of diffusion-style cross-attention
 key/value projection matrices. The final environment validates successfully
 with `python validate.py` and `python validate.py --compare`.
 
-Update 2026-06-06 21:54 UTC: the main evaluator was patched to include the
-`branch_erasure_gap` metric already present in the train/test evaluators and
-the reference metric definitions. The evaluator now loads fixed benchmark
-inputs from tracked `data/` files and reads only edited matrices from method
-artifacts, so future methods cannot improve scores by changing labels or
-inputs inside their result JSON. A CPU container test job is being submitted to
-regenerate `scoring/scores.json` with that metric because local Python does not
-have NumPy installed.
+Update 2026-06-06 22:01 UTC: final verification patched the stale main score
+file to include the `branch_erasure_gap` metric already present in the
+train/test evaluators and the reference metric definitions. The evaluator loads
+fixed benchmark inputs from tracked `data/` files and reads only edited
+matrices from method artifacts, so future methods cannot improve scores by
+changing labels or inputs inside their result JSON.
 
 The previously claimed `core_claim` milestone is too strong for this scaled
 representation-only environment. The current implementation supports
@@ -32,9 +30,9 @@ claim.
   constrained updates to cross-attention projections.
 - Official ACE-zero code is preserved under `method/ACE-zero` as provenance.
 - Portable runnable implementation:
-- `method/ace_core.py` implements the projected ACE closed-form update with
-  cross-projected targets and fixed-dimension input/output null-space
-  projectors.
+  - `method/ace_core.py` implements the projected ACE closed-form update with
+    cross-projected targets and fixed-dimension input/output null-space
+    projectors.
   - `baseline/uce_core.py` implements a UCE-style closed-form baseline.
   - `data/create_representation_benchmark.py` generates deterministic scaled
     representation benchmarks.
@@ -51,8 +49,8 @@ Final `scoring/scores.json` contains three scored experiments:
 
 - `scaled_representation_core`: ACE reaches `cross_erasure_mse=3.59e-12`,
   `cross_alignment_cosine=1.0`, `preservation_mse=9.93e-19`, and
-  `normal_preservation_cosine=1.0`. This supports the core claim in the scaled
-  representation setting.
+  `normal_preservation_cosine=1.0`. This supports the matrix-editing behavior
+  in the scaled representation setting.
 - `scaled_medium_edit`: ACE reaches `cross_erasure_mse=1.15e-9`,
   `cross_alignment_cosine=1.0`, `preservation_mse=1.24e-17`, and
   `normal_preservation_cosine=1.0` on a capacity-matched multi-edit setting.
@@ -82,7 +80,7 @@ which makes the erasure-preservation trade-off measurable.
 
 ## Remaining Work
 
-To move beyond `core_claim`, the next step is a full Stable Diffusion
+To reach `core_claim`, the next step is a full Stable Diffusion
 image-generation reproduction using the paper's CI, I2P, COCO, profession, and
 entity-retention prompt sets with CLIP, LPIPS, FID, nudity, and bias metrics.
 The current scaled benchmark is useful for the core matrix-editing computation
