@@ -4,6 +4,16 @@
 
 ## Progress Log
 
+### [2026-06-06 23:38] - core_claim_plus
+- Follow-up audit found `scripts/run.sh` was validating existing artifacts
+  instead of regenerating the reproduction. Patched it to call
+  `scripts/reproduce.sh` before train/test slice evaluation and validation.
+- Relaxed image evaluation so future submissions can use their own edited
+  method names while still requiring the fixed original baseline and prompt
+  coverage.
+- Expanded `scoring/TARGETS.md` to document the worst-case, branch-consistency,
+  and probability-variance metrics already emitted in scores.
+
 ### [2026-06-06 22:57] - core_claim_plus
 - Continuation audit found the implementation remains a real ACE reproduction:
   it edits diffusion cross-attention key/value matrices with closed-form

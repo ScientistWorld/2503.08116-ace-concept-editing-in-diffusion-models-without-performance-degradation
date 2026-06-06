@@ -43,10 +43,11 @@ def evaluate(manifest_path: Path, clip_path: Path, config_path: Path, output_pat
     preservation_prompts = set(config["preservation_eval_prompts"])
     expected_prompts = list(config["erasure_eval_prompts"]) + list(config["preservation_eval_prompts"])
     expected_seeds = {int(seed) for seed in config["seeds"]}
-    expected_methods = {"original", "uce", "ace"}
     found_methods = set(manifest.get("methods", {}))
-    if found_methods != expected_methods:
-        raise ValueError(f"Expected methods {sorted(expected_methods)}, found {sorted(found_methods)}")
+    if "original" not in found_methods:
+        raise ValueError("Manifest must include an unedited 'original' method")
+    if len(found_methods) < 2:
+        raise ValueError("Manifest must include at least one edited method besides 'original'")
     scores: dict[str, dict[str, float]] = {}
 
     for method, info in manifest["methods"].items():

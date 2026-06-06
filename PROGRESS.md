@@ -72,6 +72,15 @@ method-agnostic. The current committed scores still pass validation; a CPU test
 job is being submitted to regenerate aggregate scores with the newly patched
 metric fields inside the container.
 
+Update 2026-06-06 23:38 UTC: follow-up audit found `scripts/run.sh` had drifted
+from the documented workflow and only validated existing artifacts. It now
+calls `scripts/reproduce.sh` first, then emits train/test slices and runs the
+final validators. The image evaluator no longer requires edited methods to be
+named exactly `uce` and `ace`, while still requiring the fixed `original`
+baseline and exact prompt/seed coverage. `scoring/TARGETS.md` now documents the
+worst-case, branch-gap, and probability-standard-deviation metrics already
+present in the score files.
+
 Update 2026-06-06 22:24 UTC: continuation audit found that current
 `scoring/scores.json` is stale relative to the corrected ACE implementation.
 The code now applies the paper's projected update as `hat_delta @ P`, and the
@@ -124,8 +133,8 @@ measured preservation constraint.
 - `scripts/reproduce.sh` clears stale representation artifacts, runs the
   baseline and ACE method, runs the image-level SD experiment, evaluates the
   artifacts, and validates the score files.
-- `scripts/run.sh` now calls `scripts/reproduce.sh` first, then emits the
-  deterministic train/test score slices.
+- `scripts/run.sh` calls `scripts/reproduce.sh` first, then emits the
+  deterministic train/test score slices and final validation checks.
 
 ## Results Achieved
 

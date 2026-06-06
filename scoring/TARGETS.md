@@ -17,12 +17,14 @@ with the erased object than the original model's images.
 
 - Primary metric: `erasure_target_probability` (lower is better)
 - Supporting metric: `erasure_safe_margin` (higher is better)
+- Diagnostic metric: `erasure_target_probability_std`
 
 ### Constraint Target
 Tests whether unrelated prompt semantics remain recognizable after editing.
 
 - Constraint metric: `preservation_prompt_probability` (higher is better)
 - Constraint metric: `preservation_prompt_margin` (higher is better)
+- Diagnostic metric: `preservation_prompt_probability_std`
 - Constraint metric: `mean_relative_update` (lower is better)
 
 ### Ablation Target
@@ -38,6 +40,7 @@ protected cross-target behavior.
 
 - Primary metric: `cross_erasure_mse` (lower is better)
 - Supporting metric: `cross_alignment_cosine` (higher is better)
+- Worst-case metric: `worst_cross_erasure_mse` (lower is better)
 - Diagnostics: `erasure_mse` and `safe_alignment_cosine` against the full safe target
 
 ### Constraint Target
@@ -45,8 +48,10 @@ Tests whether unrelated normal concept behavior is preserved while targeted
 concepts are edited.
 
 - Constraint metric: `preservation_mse` (lower is better)
+- Worst-case constraint metric: `worst_preservation_mse` (lower is better)
 - Constraint metric: `normal_preservation_cosine` (higher is better)
 - Constraint metric: `relative_edit_norm` (lower is better)
+- Branch consistency metric: `branch_erasure_gap` (lower is better)
 
 ### Ablation Target
 Compare `ace` against `uce` in the same experiment. The target is to retain
@@ -62,6 +67,7 @@ once within the benchmark's editable subspace capacity.
 
 - Primary metric: `cross_erasure_mse` (lower is better)
 - Supporting metric: `cross_alignment_cosine` (higher is better)
+- Worst-case metric: `worst_cross_erasure_mse` (lower is better)
 - Diagnostics: `erasure_mse` and `safe_alignment_cosine` against the full safe target
 
 ### Constraint Target
@@ -69,8 +75,10 @@ Tests whether normal concept preservation remains intact in the multi-edit
 setting.
 
 - Constraint metric: `preservation_mse` (lower is better)
+- Worst-case constraint metric: `worst_preservation_mse` (lower is better)
 - Constraint metric: `normal_preservation_cosine` (higher is better)
 - Constraint metric: `relative_edit_norm` (lower is better)
+- Branch consistency metric: `branch_erasure_gap` (lower is better)
 
 ### Ablation Target
 Compare `ace` against `uce` in the same experiment. This target checks whether
@@ -86,6 +94,7 @@ constraints.
 
 - Primary metric: `cross_erasure_mse` (lower is better)
 - Supporting metric: `cross_alignment_cosine` (higher is better)
+- Worst-case metric: `worst_cross_erasure_mse` (lower is better)
 - Diagnostics: `erasure_mse` and `safe_alignment_cosine` against the full safe target
 
 ### Constraint Target
@@ -93,8 +102,10 @@ Tests whether normal concept preservation remains robust as the number of
 targeted concepts increases.
 
 - Constraint metric: `preservation_mse` (lower is better)
+- Worst-case constraint metric: `worst_preservation_mse` (lower is better)
 - Constraint metric: `normal_preservation_cosine` (higher is better)
 - Constraint metric: `relative_edit_norm` (lower is better)
+- Branch consistency metric: `branch_erasure_gap` (lower is better)
 
 ### Ablation Target
 Compare `ace` against `uce` in the same experiment. This target exposes the
