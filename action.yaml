@@ -1,4 +1,6 @@
 # The system reads this file after the turn ends.
-action: done
+action: submit
 milestone: method_runs
-notes: "Final verification complete: workspace is a validated partial gym for the scaled representation benchmark, but not a full core_claim image-level reproduction."
+gpus: 1
+test: false
+notes: "Run the new Stable Diffusion v1.5 image-level ACE experiment, merge CLIP image scores, and validate whether the results justify core_claim."
