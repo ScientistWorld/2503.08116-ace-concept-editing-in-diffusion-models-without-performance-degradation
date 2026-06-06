@@ -16,4 +16,4 @@
 - Confirmed existing scored artifacts cover the image-level core experiment plus additional scaled medium and mass-edit representation settings.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. Higher milestones would require scaling to the paper's full prompt suites, SD v1.4/v2.1 settings, and larger multi-concept image-edit runs.
+- Completed at milestone `core_claim_plus`.
