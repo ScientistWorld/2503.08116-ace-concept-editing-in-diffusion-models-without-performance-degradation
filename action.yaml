@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Improvements: replaced duplicate leakage metric with branch_erasure_gap, completed metric descriptions, concentrated active weight on split-evaluated metrics, disabled hardware-dependent duration scoring. Notes: see DESIGN_NOTES.md."
+notes: "Improvements: added branch_erasure_gap anti-shortcut metric, completed metric descriptions, kept legacy cross_leakage_mse at zero coefficient for scores.json compatibility, disabled hardware-dependent duration coefficients. Validation: python validate.py passes."

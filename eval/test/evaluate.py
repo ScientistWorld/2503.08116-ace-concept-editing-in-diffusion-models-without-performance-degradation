@@ -129,6 +129,7 @@ def evaluate_payload(data: dict) -> dict[str, float]:
         "safe_alignment_cosine": float(safe_cosine),
         "cross_erasure_mse": float(cross_erasure_mse),
         "cross_alignment_cosine": float(cross_alignment_cosine),
+        "cross_leakage_mse": float(cross_erasure_mse),
         "branch_erasure_gap": float(abs(key_cross_erasure_mse - value_cross_erasure_mse)),
         "preservation_mse": float(preservation_mse),
         "normal_preservation_cosine": float(normal_cosine),
