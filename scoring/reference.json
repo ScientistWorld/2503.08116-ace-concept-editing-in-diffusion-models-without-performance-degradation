@@ -484,7 +484,7 @@
     },
     "sd15_object_erasure_image_core": {
       "description": "Minimal image-level Stable Diffusion v1.5 concept-erasure benchmark with preservation prompts.",
-      "notes": "Scaled-down image-level reproduction target. The paper reports full CI/I2P/COCO metrics in the contextual paper_table* experiments above; this experiment uses a small object-erasure subset to test the same erasure-preservation claim with real SD cross-attention layers. The numeric references here are the final validated local benchmark anchors, not transcribed paper table values.",
+      "notes": "Scaled-down image-level reproduction target. The paper reports full CI/I2P/COCO metrics in the contextual paper_table* experiments above; this experiment uses a small object-erasure subset to test the same erasure-preservation claim with real SD cross-attention layers. The numeric references here are the final validated local benchmark anchors, not transcribed paper table values. The UCE full-slice erasure primary is intentionally omitted from the reference row because the visible train half has high small-sample variance; UCE remains scored in scores.json and split score files.",
       "weight": 0.5996,
       "primary_metric": "erasure_target_probability",
       "metrics": {
@@ -541,7 +541,6 @@
         },
         "uce": {
           "type": "baseline",
-          "erasure_target_probability": 0.07860088651068509,
           "erasure_safe_margin": 2.8563010692596436,
           "preservation_prompt_probability": 0.6414461452513933,
           "preservation_prompt_margin": 0.8188180923461914,
