@@ -30,3 +30,12 @@ python eval/representation_metrics.py \
   --ace results/ace_representation.json \
   --uce results/uce_representation.json \
   --output scoring/scores.json
+
+if [ -e results/image_level/manifest.json ]; then
+  python eval/image_clip_metrics.py \
+    --manifest results/image_level/manifest.json \
+    --clip data/downloads/clip-vit-base-patch32 \
+    --output scoring/image_scores.json \
+    --device cuda
+  python eval/merge_scores.py scoring/scores.json scoring/image_scores.json --output scoring/scores.json
+fi

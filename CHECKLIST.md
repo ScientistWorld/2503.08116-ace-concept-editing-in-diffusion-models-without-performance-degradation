@@ -33,7 +33,7 @@ Check off items as you complete them. Order doesn't matter — work however make
 
 ## Data
 - [x] Dataset acquired (shared dir or `data/`)
-- [x] Pretrained models downloaded if needed (not needed for the scaled representation reproduction)
+- [x] Pretrained models downloaded if needed (SD v1.5 and CLIP are present in `data/downloads/`)
 
 ## Milestones
 - [x] `method_runs` — executes end-to-end without errors

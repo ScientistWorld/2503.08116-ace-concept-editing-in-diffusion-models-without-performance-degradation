@@ -4,6 +4,13 @@
 
 Current milestone: `method_runs`.
 
+Update 2026-06-06 22:20 UTC: prepared a GPU submission for the image-level
+core experiment. `scripts/run.sh` calls `scripts/reproduce.sh`, which now runs
+the representation checks, edits real Stable Diffusion v1.5 cross-attention
+layers with UCE and ACE, generates fixed erasure/preservation prompt images,
+scores them with local CLIP, merges image scores into `scoring/scores.json`,
+and validates with `python validate.py --compare`.
+
 The workspace contains a runnable scaled reproduction of ACE's core algorithm:
 null-space constrained closed-form editing of diffusion-style cross-attention
 key/value projection matrices. The final environment validates successfully
