@@ -1,5 +1,6 @@
-# Train/test scoring completed.
-action: done
-gpus: 0
+# Regenerate the actual ACE/UCE reproduction and refresh train/test scores.
+action: submit
+gpus: 1
 test: false
-notes: "Hidden-hash train/test artifact scoring; 90 raw metric values per split, 61 active values per split; method sets match exactly; train/test values differ, with saturated easy-slice cross-projection terms set to zero impact and weight shifted to mass-edit/image metrics."
+milestone: core_claim_plus
+notes: "Run full ACE reproduction via scripts/reproduce.sh, then refresh evaluate_train/test and validate; target core_claim_plus if regenerated results remain consistent."
