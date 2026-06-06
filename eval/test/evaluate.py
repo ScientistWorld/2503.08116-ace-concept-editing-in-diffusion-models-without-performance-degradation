@@ -97,7 +97,9 @@ def evaluate_payload(data: dict) -> dict[str, float]:
     key_target = wk0 @ safe
     value_target = wv0 @ safe
 
-    erasure_mse = 0.5 * (mse(wk @ t1, key_target) + mse(wv @ t1, value_target))
+    key_erasure_mse = mse(wk @ t1, key_target)
+    value_erasure_mse = mse(wv @ t1, value_target)
+    erasure_mse = 0.5 * (key_erasure_mse + value_erasure_mse)
     preservation_mse = 0.5 * (mse(wk @ t0, wk0 @ t0) + mse(wv @ t0, wv0 @ t0))
     normal_cosine = 0.5 * (cosine_mean(wk @ t0, wk0 @ t0) + cosine_mean(wv @ t0, wv0 @ t0))
     safe_cosine = 0.5 * (cosine_mean(wk @ t1, key_target) + cosine_mean(wv @ t1, value_target))
@@ -110,7 +112,9 @@ def evaluate_payload(data: dict) -> dict[str, float]:
     value_cross_target = p_out_k @ value_target
     key_cross_output = p_out_v @ (wk @ t1)
     value_cross_output = p_out_k @ (wv @ t1)
-    cross_erasure_mse = 0.5 * (mse(key_cross_output, key_cross_target) + mse(value_cross_output, value_cross_target))
+    key_cross_erasure_mse = mse(key_cross_output, key_cross_target)
+    value_cross_erasure_mse = mse(value_cross_output, value_cross_target)
+    cross_erasure_mse = 0.5 * (key_cross_erasure_mse + value_cross_erasure_mse)
     cross_alignment_cosine = 0.5 * (
         cosine_mean(key_cross_output, key_cross_target)
         + cosine_mean(value_cross_output, value_cross_target)
@@ -125,7 +129,7 @@ def evaluate_payload(data: dict) -> dict[str, float]:
         "safe_alignment_cosine": float(safe_cosine),
         "cross_erasure_mse": float(cross_erasure_mse),
         "cross_alignment_cosine": float(cross_alignment_cosine),
-        "cross_leakage_mse": float(cross_erasure_mse),
+        "branch_erasure_gap": float(abs(key_cross_erasure_mse - value_cross_erasure_mse)),
         "preservation_mse": float(preservation_mse),
         "normal_preservation_cosine": float(normal_cosine),
         "relative_edit_norm": float(edit_norm),
