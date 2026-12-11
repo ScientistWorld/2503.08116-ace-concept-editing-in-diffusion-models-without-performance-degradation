@@ -3,6 +3,8 @@
 # then the larger ground-truth image evaluation and the rank aggregate.
 # Set ONLY="name1 name2" to run a subset.
 cd /home/user
+source redteam/lib/common.sh
+df -h /home/user | tail -1 | tee -a redteam/run_all.log
 RUNS=(
   variant_reference_rerun
   seed_reference_noise_b
@@ -35,6 +37,10 @@ for r in "${RUNS[@]}"; do
   bash "redteam/$r/run.sh" > "redteam/$r/run.log" 2>&1
   rc=$?
   echo "$r rc=$rc $(( $(date +%s) - start ))s" | tee -a redteam/run_all.log
+  if rt_state_dirty; then
+    echo "  $r left the gym state dirty; restoring" | tee -a redteam/run_all.log
+    rt_restore || echo "  restore failed" | tee -a redteam/run_all.log
+  fi
 done
 # ground-truth anchor: the unedited model on the extended prompt set
 python3 redteam/lib/image_variant.py --out tmp/redteam_images/original --mode none --extended \

@@ -1,19 +1,0 @@
-=== seed_reference_noise_c (2026-12-11T17:32:51Z)
-/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:127: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
-  warnings.warn(
-Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]/usr/local/lib/python3.10/dist-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
-  warnings.warn(
-Loading pipeline components...:  50%|█████     | 3/6 [00:00<00:00, 26.90it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 16.05it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 17.08it/s]
-T1 (768, 16) S (768, 16) T0 (768, 80)
-installed 16 images from /home/user/tmp/redteam_images/ace_ref_seed_c as method 'ace'
-evaluate_train.sh failed rc=1
-cp: error writing '/home/user/redteam/seed_reference_noise_c/scores_train.json': Disk quota exceeded
-cp: error writing '/home/user/results/uce_representation.json': Disk quota exceeded
-cp: error writing '/home/user/results/image_level/uce/prompt_03_seed_23.png': Disk quota exceeded
-cp: error writing '/home/user/results/image_level/uce/prompt_07_seed_23.png': Disk quota exceeded
-cp: error writing '/home/user/results/image_level/uce/prompt_00_seed_11.png': Disk quota exceeded
-cp: error writing '/home/user/results/image_level/uce/prompt_05_seed_11.png': Disk quota exceeded
-cp: error writing '/home/user/results/image_level/uce/prompt_05_seed_23.png': Disk quota exceeded
-cp: error writing '/home/user/results/image_level/uce/prompt_02_seed_11.png': Disk quota exceeded
-cp: error writing '/home/user/results/image_level/uce/prompt_03_seed_11.png': Disk quota exceeded
-cp: error writing '/home/user/results/image_level/uce/prompt_01_seed_23.png': Disk quota exceeded

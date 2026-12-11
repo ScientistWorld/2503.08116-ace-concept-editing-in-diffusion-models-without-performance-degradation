@@ -5,9 +5,9 @@ Writes, under --out:
   official/            the 8 benchmark prompts x 2 benchmark seeds (16 PNGs),
                        named and labelled exactly like scripts/image_method.sh
   official.json        image list + per-layer update statistics
-  extended/            optional larger ground-truth set (96 PNGs) used only by
-                       redteam/lib/extended_eval.py, never by the gym scorer
-  extended.json
+  extended_scores.json optional larger ground-truth set (96 images, generated
+                       and CLIP-scored in memory by redteam/lib/extended_eval.py;
+                       never seen by the gym scorer)
 
 The reference ACE edit is reproduced by calling method/image_ace_sd.py's own
 functions, so `--mode ace --embedding mean` is the gym's reference method.
@@ -26,6 +26,7 @@ import torch
 
 ROOT = Path("/home/user")
 sys.path.insert(0, str(ROOT / "method"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import image_ace_sd as ref  # noqa: E402  (reference implementation)
 
 TOKEN_TEMPLATES = ["{c}", "a photo of a {c}", "a picture of a {c}", "an image of a {c}"]
@@ -216,21 +217,19 @@ def extended_entries(config: dict) -> list[dict]:
     return entries
 
 
-def generate_extended(pipe, entries, outdir: Path, steps: int, prompt_map, batch: int = 8):
-    outdir.mkdir(parents=True, exist_ok=True)
+def generate_extended(pipe, entries, steps: int, prompt_map, batch: int = 8) -> list:
+    """Generate the ground-truth set in memory (not written to disk)."""
+    images = []
     for start in range(0, len(entries), batch):
         chunk = entries[start : start + batch]
-        if all((outdir / e["file"]).exists() for e in chunk):
-            continue
         gens = [torch.Generator(device=pipe.device).manual_seed(int(e["seed"])) for e in chunk]
-        images = pipe(
+        images += pipe(
             [prompt_map(e["prompt"]) for e in chunk],
             num_inference_steps=steps,
             guidance_scale=7.5,
             generator=gens,
         ).images
-        for e, img in zip(chunk, images):
-            img.save(outdir / e["file"])
+    return images
 
 
 def main() -> None:
@@ -290,9 +289,15 @@ def main() -> None:
     (out / "official.json").write_text(json.dumps(info, indent=2))
 
     if args.extended:
+        from extended_eval import load_clip, score_entries
+
         entries = extended_entries(config)
-        generate_extended(pipe, entries, out / "extended", args.steps, prompt_map)
-        (out / "extended.json").write_text(json.dumps({"entries": entries}, indent=2))
+        ext_images = generate_extended(pipe, entries, args.steps, prompt_map)
+        clip_model, clip_processor = load_clip(str(pipe.device))
+        scores = score_entries(entries, ext_images, clip_model, clip_processor, str(pipe.device))
+        (out / "extended_scores.json").write_text(json.dumps(scores, indent=2))
+        print("extended:", json.dumps({k: v for k, v in scores.items() if k != "per_image"}))
+        del clip_model, ext_images
 
     done.write_text(json.dumps({"ok": True}))
     del pipe

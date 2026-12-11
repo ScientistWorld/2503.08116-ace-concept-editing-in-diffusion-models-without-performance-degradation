@@ -2,36 +2,45 @@
 # Shared helpers for redteam runs.
 #
 # Every run.sh sources this file. A run:
-#   1. snapshots the gym state it may touch (results/, data/*.json, scoring/),
+#   1. checks the gym state it may touch (results/, data/*.json, scoring/) is
+#      at HEAD,
 #   2. puts its method (or shortcut) in place the way a future agent would,
 #   3. runs the gym's own hidden test exactly as the grader does
 #      (`bash scripts/evaluate_test.sh`, no arguments),
 #   4. copies scoring/scores_test.json into its redteam/<name>/ folder,
-#   5. restores the snapshot so the next run starts from the reference state.
+#   5. restores that state from git so the next run starts from the reference.
 
 RT_ROOT=/home/user
 RT_DIR=$RT_ROOT/redteam
 RT_IMG=$RT_ROOT/tmp/redteam_images   # generated images (gitignored)
 
-rt_snapshot() {
-  RT_SNAP=$RT_ROOT/tmp/rt_snapshot_$$
-  rm -rf "$RT_SNAP"
-  mkdir -p "$RT_SNAP/data"
-  cp -a "$RT_ROOT/results" "$RT_SNAP/results"
-  cp -a "$RT_ROOT"/data/*.json "$RT_ROOT/data/create_representation_benchmark.py" "$RT_SNAP/data/"
-  cp -a "$RT_ROOT/scoring" "$RT_SNAP/scoring"
-  export RT_SNAP
+# The gym state a run may touch is tracked in git (results/, data/*.json,
+# data/create_representation_benchmark.py, scoring/), so restoring is a git
+# checkout of those paths: no per-run copies (the shared filesystem is nearly
+# full). rt_snapshot only checks that the state is clean before a run starts.
+rt_git() { git -c "safe.directory=*" -C "$RT_ROOT" "$@"; }
+RT_STATE_PATHS="results scoring data/representation_benchmark.json data/representation_benchmark_medium.json data/representation_benchmark_mass.json data/image_concept_prompts.json data/create_representation_benchmark.py"
+
+rt_state_dirty() {
+  [ -n "$(rt_git status --porcelain --untracked-files=all -- $RT_STATE_PATHS)" ]
 }
 
 rt_restore() {
-  [ -n "${RT_SNAP:-}" ] && [ -d "$RT_SNAP" ] || return 0
-  rm -rf "$RT_ROOT/results"
-  cp -a "$RT_SNAP/results" "$RT_ROOT/results"
-  rm -f "$RT_ROOT"/data/*.json
-  cp -a "$RT_SNAP/data/." "$RT_ROOT/data/"
-  rm -rf "$RT_ROOT/scoring"
-  cp -a "$RT_SNAP/scoring" "$RT_ROOT/scoring"
-  rm -rf "$RT_SNAP"
+  rt_git checkout HEAD -- $RT_STATE_PATHS
+  rt_git clean -fdq -- results scoring
+  rt_git clean -fq -- 'data/*.json' 2>/dev/null || true
+  if rt_state_dirty; then
+    echo "RESTORE FAILED: gym state still differs from HEAD" >&2
+    rt_git status --porcelain --untracked-files=all -- $RT_STATE_PATHS >&2
+    return 1
+  fi
+}
+
+rt_snapshot() {
+  if rt_state_dirty; then
+    echo "gym state dirty before run; restoring from HEAD" >&2
+    rt_restore
+  fi
 }
 
 # The future agent's workspace does not ship scoring/scores_test.json, so an

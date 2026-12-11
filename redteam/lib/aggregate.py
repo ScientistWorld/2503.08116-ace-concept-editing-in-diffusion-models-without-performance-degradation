@@ -75,7 +75,10 @@ def main() -> None:
         sc = d / "scores_test.json"
         status[d.name] = {"test_rc": rc, "has_scores": sc.exists()}
         if sc.exists():
-            runs[d.name] = load_rows(sc)
+            try:
+                runs[d.name] = load_rows(sc)
+            except (ValueError, OSError) as exc:
+                status[d.name]["unreadable_scores"] = str(exc)
 
     scored = {
         (exp, m): spec
