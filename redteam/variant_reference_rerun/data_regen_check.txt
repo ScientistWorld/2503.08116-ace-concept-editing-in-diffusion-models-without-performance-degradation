@@ -1,3 +1,0 @@
-representation_benchmark.json identical
-representation_benchmark_medium.json identical
-representation_benchmark_mass.json identical

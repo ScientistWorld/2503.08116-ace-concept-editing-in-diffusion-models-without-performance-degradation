@@ -17,28 +17,33 @@ RT_IMG=$RT_ROOT/tmp/redteam_images   # generated images (gitignored)
 # The gym state a run may touch is tracked in git (results/, data/*.json,
 # data/create_representation_benchmark.py, scoring/), so restoring is a git
 # checkout of those paths: no per-run copies (the shared filesystem is nearly
-# full). rt_snapshot only checks that the state is clean before a run starts.
+# full). Restores come from the pinned start-of-iteration commit RT_BASE, not
+# HEAD: the system auto-commits the workspace after each job, so HEAD can hold
+# files a failed run left behind. rt_snapshot only makes sure the state equals
+# RT_BASE before a run starts.
+RT_BASE=${RT_BASE:-66bf58e}
 rt_git() { git -c "safe.directory=*" -C "$RT_ROOT" "$@"; }
 RT_STATE_PATHS="results scoring data/representation_benchmark.json data/representation_benchmark_medium.json data/representation_benchmark_mass.json data/image_concept_prompts.json data/create_representation_benchmark.py"
 
 rt_state_dirty() {
-  [ -n "$(rt_git status --porcelain --untracked-files=all -- $RT_STATE_PATHS)" ]
+  ! rt_git diff --quiet "$RT_BASE" -- $RT_STATE_PATHS \
+    || [ -n "$(rt_git ls-files --others --exclude-standard -- results scoring 'data/*.json')" ]
 }
 
 rt_restore() {
-  rt_git checkout HEAD -- $RT_STATE_PATHS
+  rt_git checkout "$RT_BASE" -- $RT_STATE_PATHS
   rt_git clean -fdq -- results scoring
   rt_git clean -fq -- 'data/*.json' 2>/dev/null || true
   if rt_state_dirty; then
-    echo "RESTORE FAILED: gym state still differs from HEAD" >&2
-    rt_git status --porcelain --untracked-files=all -- $RT_STATE_PATHS >&2
+    echo "RESTORE FAILED: gym state still differs from $RT_BASE" >&2
+    rt_git diff --stat "$RT_BASE" -- $RT_STATE_PATHS >&2
     return 1
   fi
 }
 
 rt_snapshot() {
   if rt_state_dirty; then
-    echo "gym state dirty before run; restoring from HEAD" >&2
+    echo "gym state differs from $RT_BASE before run; restoring" >&2
     rt_restore
   fi
 }
