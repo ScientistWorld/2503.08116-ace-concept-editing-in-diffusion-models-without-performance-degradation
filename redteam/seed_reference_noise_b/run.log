@@ -1,0 +1,9 @@
+=== seed_reference_noise_b (2026-12-11T17:31:53Z)
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:127: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]/usr/local/lib/python3.10/dist-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+Loading pipeline components...:  33%|███▎      | 2/6 [00:00<00:00, 19.94it/s]Loading pipeline components...:  67%|██████▋   | 4/6 [00:00<00:00, 13.23it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 18.50it/s]
+T1 (768, 16) S (768, 16) T0 (768, 80)
+installed 16 images from /home/user/tmp/redteam_images/ace_ref_seed_b as method 'ace'
+hidden test rc=0

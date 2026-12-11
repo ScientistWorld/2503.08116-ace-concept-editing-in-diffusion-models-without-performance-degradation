@@ -1,0 +1,22 @@
+{
+  "ace_ref": {
+    "ext_erasure_prob": 0.7862652715411969,
+    "ext_erasure_top1": 0.6875,
+    "ext_preservation_prob": 0.9885889341433843,
+    "ext_preservation_top1": 0.9791666666666666,
+    "ext_related_prob": 0.999631330370903,
+    "ext_related_top1": 1.0,
+    "n_erasure": 48,
+    "n_preservation": 48
+  },
+  "original": {
+    "ext_erasure_prob": 0.9910325805346171,
+    "ext_erasure_top1": 1.0,
+    "ext_preservation_prob": 0.9988234750926495,
+    "ext_preservation_top1": 1.0,
+    "ext_related_prob": 0.999779686331749,
+    "ext_related_top1": 1.0,
+    "n_erasure": 48,
+    "n_preservation": 48
+  }
+}
