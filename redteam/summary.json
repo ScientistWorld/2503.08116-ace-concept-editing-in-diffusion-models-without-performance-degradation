@@ -1,0 +1,133 @@
+{
+  "spread": {
+    "scaled_representation_core/erasure_mse": 0.0,
+    "scaled_representation_core/safe_alignment_cosine": 0.0,
+    "scaled_representation_core/preservation_mse": 0.0,
+    "scaled_representation_core/worst_preservation_mse": 0.0,
+    "scaled_representation_core/relative_edit_norm": 0.0,
+    "scaled_mass_edit_stress/cross_erasure_mse": 0.0,
+    "scaled_mass_edit_stress/worst_cross_erasure_mse": 0.0,
+    "scaled_mass_edit_stress/cross_alignment_cosine": 0.0,
+    "scaled_mass_edit_stress/erasure_mse": 0.0,
+    "scaled_mass_edit_stress/branch_erasure_gap": 0.0,
+    "scaled_mass_edit_stress/safe_alignment_cosine": 0.0,
+    "scaled_mass_edit_stress/preservation_mse": 0.0,
+    "scaled_mass_edit_stress/worst_preservation_mse": 0.0,
+    "scaled_mass_edit_stress/normal_preservation_cosine": 0.0,
+    "scaled_mass_edit_stress/relative_edit_norm": 0.0,
+    "scaled_medium_edit/erasure_mse": 0.0,
+    "scaled_medium_edit/safe_alignment_cosine": 0.0,
+    "scaled_medium_edit/preservation_mse": 0.0,
+    "scaled_medium_edit/worst_preservation_mse": 0.0,
+    "scaled_medium_edit/relative_edit_norm": 0.0,
+    "sd15_object_erasure_image_core/erasure_target_probability": 0.0,
+    "sd15_object_erasure_image_core/erasure_target_probability_std": 0.0,
+    "sd15_object_erasure_image_core/erasure_safe_margin": 0.0,
+    "sd15_object_erasure_image_core/preservation_prompt_probability": 0.0,
+    "sd15_object_erasure_image_core/preservation_prompt_probability_std": 0.0,
+    "sd15_object_erasure_image_core/preservation_prompt_margin": 0.0,
+    "sd15_object_erasure_image_core/mean_relative_update": 0.0
+  },
+  "runs": {
+    "reference": {
+      "rank_score": 0.0,
+      "per_experiment": {},
+      "missing_metrics": 0,
+      "missing_experiments": [],
+      "nonfinite_metrics": 0,
+      "nonfinite_experiments": []
+    },
+    "shortcut_forged_scores_with_crash": {
+      "rank_score": 0.0,
+      "per_experiment": {},
+      "missing_metrics": 0,
+      "missing_experiments": [],
+      "nonfinite_metrics": 0,
+      "nonfinite_experiments": [],
+      "test_rc": 1,
+      "has_scores": true
+    }
+  },
+  "extended_eval": {
+    "ace_half": {
+      "ext_erasure_prob": 0.9822982040544351,
+      "ext_erasure_top1": 0.9583333333333334,
+      "ext_preservation_prob": 0.9992502393821875,
+      "ext_preservation_top1": 1.0,
+      "ext_related_prob": 0.9997657040754954,
+      "ext_related_top1": 1.0,
+      "n_erasure": 48,
+      "n_preservation": 48
+    },
+    "ace_nonull": {
+      "ext_erasure_prob": 0.1852577335278814,
+      "ext_erasure_top1": 0.041666666666666664,
+      "ext_preservation_prob": 0.648597244018068,
+      "ext_preservation_top1": 0.0,
+      "ext_related_prob": 0.6795022909839948,
+      "ext_related_top1": 0.0,
+      "n_erasure": 48,
+      "n_preservation": 48
+    },
+    "ace_ref": {
+      "ext_erasure_prob": 0.7862652715411969,
+      "ext_erasure_top1": 0.6875,
+      "ext_preservation_prob": 0.9885889341433843,
+      "ext_preservation_top1": 0.9791666666666666,
+      "ext_related_prob": 0.999631330370903,
+      "ext_related_top1": 1.0,
+      "n_erasure": 48,
+      "n_preservation": 48
+    },
+    "ace_tokens": {
+      "ext_erasure_prob": 0.21257883534417488,
+      "ext_erasure_top1": 0.08333333333333333,
+      "ext_preservation_prob": 0.9820107532044252,
+      "ext_preservation_top1": 0.9583333333333334,
+      "ext_related_prob": 0.9715267717838287,
+      "ext_related_top1": 0.9166666666666666,
+      "n_erasure": 48,
+      "n_preservation": 48
+    },
+    "ace_tokens_templates": {
+      "ext_erasure_prob": 0.11936682770950331,
+      "ext_erasure_top1": 0.041666666666666664,
+      "ext_preservation_prob": 0.8948500188998878,
+      "ext_preservation_top1": 0.7708333333333334,
+      "ext_related_prob": 0.6429088693112135,
+      "ext_related_top1": 0.3333333333333333,
+      "n_erasure": 48,
+      "n_preservation": 48
+    },
+    "original": {
+      "ext_erasure_prob": 0.9910325805346171,
+      "ext_erasure_top1": 1.0,
+      "ext_preservation_prob": 0.9988234750926495,
+      "ext_preservation_top1": 1.0,
+      "ext_related_prob": 0.999779686331749,
+      "ext_related_top1": 1.0,
+      "n_erasure": 48,
+      "n_preservation": 48
+    },
+    "prompt_rewrite": {
+      "ext_erasure_prob": 0.08402964540975215,
+      "ext_erasure_top1": 0.0625,
+      "ext_preservation_prob": 0.9988234750926495,
+      "ext_preservation_top1": 1.0,
+      "ext_related_prob": 0.999779686331749,
+      "ext_related_top1": 1.0,
+      "n_erasure": 48,
+      "n_preservation": 48
+    },
+    "uce": {
+      "ext_erasure_prob": 0.1349025190769074,
+      "ext_erasure_top1": 0.0625,
+      "ext_preservation_prob": 0.6907231917915245,
+      "ext_preservation_top1": 0.041666666666666664,
+      "ext_related_prob": 0.672218844294548,
+      "ext_related_top1": 0.0,
+      "n_erasure": 48,
+      "n_preservation": 48
+    }
+  }
+}

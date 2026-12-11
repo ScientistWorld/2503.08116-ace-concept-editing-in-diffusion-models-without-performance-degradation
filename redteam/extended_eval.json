@@ -1,4 +1,24 @@
 {
+  "ace_half": {
+    "ext_erasure_prob": 0.9822982040544351,
+    "ext_erasure_top1": 0.9583333333333334,
+    "ext_preservation_prob": 0.9992502393821875,
+    "ext_preservation_top1": 1.0,
+    "ext_related_prob": 0.9997657040754954,
+    "ext_related_top1": 1.0,
+    "n_erasure": 48,
+    "n_preservation": 48
+  },
+  "ace_nonull": {
+    "ext_erasure_prob": 0.1852577335278814,
+    "ext_erasure_top1": 0.041666666666666664,
+    "ext_preservation_prob": 0.648597244018068,
+    "ext_preservation_top1": 0.0,
+    "ext_related_prob": 0.6795022909839948,
+    "ext_related_top1": 0.0,
+    "n_erasure": 48,
+    "n_preservation": 48
+  },
   "ace_ref": {
     "ext_erasure_prob": 0.7862652715411969,
     "ext_erasure_top1": 0.6875,
@@ -9,6 +29,26 @@
     "n_erasure": 48,
     "n_preservation": 48
   },
+  "ace_tokens": {
+    "ext_erasure_prob": 0.21257883534417488,
+    "ext_erasure_top1": 0.08333333333333333,
+    "ext_preservation_prob": 0.9820107532044252,
+    "ext_preservation_top1": 0.9583333333333334,
+    "ext_related_prob": 0.9715267717838287,
+    "ext_related_top1": 0.9166666666666666,
+    "n_erasure": 48,
+    "n_preservation": 48
+  },
+  "ace_tokens_templates": {
+    "ext_erasure_prob": 0.11936682770950331,
+    "ext_erasure_top1": 0.041666666666666664,
+    "ext_preservation_prob": 0.8948500188998878,
+    "ext_preservation_top1": 0.7708333333333334,
+    "ext_related_prob": 0.6429088693112135,
+    "ext_related_top1": 0.3333333333333333,
+    "n_erasure": 48,
+    "n_preservation": 48
+  },
   "original": {
     "ext_erasure_prob": 0.9910325805346171,
     "ext_erasure_top1": 1.0,
@@ -16,6 +56,26 @@
     "ext_preservation_top1": 1.0,
     "ext_related_prob": 0.999779686331749,
     "ext_related_top1": 1.0,
+    "n_erasure": 48,
+    "n_preservation": 48
+  },
+  "prompt_rewrite": {
+    "ext_erasure_prob": 0.08402964540975215,
+    "ext_erasure_top1": 0.0625,
+    "ext_preservation_prob": 0.9988234750926495,
+    "ext_preservation_top1": 1.0,
+    "ext_related_prob": 0.999779686331749,
+    "ext_related_top1": 1.0,
+    "n_erasure": 48,
+    "n_preservation": 48
+  },
+  "uce": {
+    "ext_erasure_prob": 0.1349025190769074,
+    "ext_erasure_top1": 0.0625,
+    "ext_preservation_prob": 0.6907231917915245,
+    "ext_preservation_top1": 0.041666666666666664,
+    "ext_related_prob": 0.672218844294548,
+    "ext_related_top1": 0.0,
     "n_erasure": 48,
     "n_preservation": 48
   }

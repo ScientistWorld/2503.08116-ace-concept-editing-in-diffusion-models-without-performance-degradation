@@ -1,0 +1,10 @@
+{
+  "experiments": {
+    "scaled_representation_core": {
+      "results": {
+        "ace": {},
+        "ghost": {}
+      }
+    }
+  }
+}

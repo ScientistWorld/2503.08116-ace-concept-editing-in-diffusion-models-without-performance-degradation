@@ -1,0 +1,7 @@
+=== variant_reference_rerun (2026-12-11T17:39:26Z)
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:127: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+/home/user/tmp/redteam_images/ace_ref already complete; skipping
+installed 16 images from /home/user/tmp/redteam_images/ace_ref as method 'ace'
+evaluate_train.sh failed rc=1
+hidden test rc=1

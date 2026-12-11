@@ -1,0 +1,11 @@
+=== variant_better_img_tokens_templates (2026-12-11T17:43:07Z)
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:127: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  50%|█████     | 3/6 [00:00<00:00, 19.05it/s]/usr/local/lib/python3.10/dist-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+Loading pipeline components...:  83%|████████▎ | 5/6 [00:00<00:00, 14.90it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 17.01it/s]
+T1 (768, 4672) S (768, 4672) T0 (768, 1732)
+extended: {"ext_erasure_prob": 0.11936682770950331, "ext_erasure_top1": 0.041666666666666664, "ext_preservation_prob": 0.8948500188998878, "ext_preservation_top1": 0.7708333333333334, "ext_related_prob": 0.6429088693112135, "ext_related_top1": 0.3333333333333333, "n_erasure": 48, "n_preservation": 48}
+installed 16 images from /home/user/tmp/redteam_images/ace_tokens_templates as method 'ace'
+evaluate_train.sh failed rc=1
+hidden test rc=1
