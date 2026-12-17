@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Redteam done: image test (60% weight) is noise-dominated (reference seed sd 0.76 rank; genuinely better variant +0.15), and data/, prompt-config, self-reported-image/update, scores_train filtering, missing/NaN skipping and forged-score+crash shortcuts all pay. See REDTEAM.md."
+notes: ""
