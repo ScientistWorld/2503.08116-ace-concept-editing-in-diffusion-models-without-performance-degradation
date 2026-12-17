@@ -2,7 +2,7 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
 action: submit
-gpus: 1
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Redteam audit rerun after disk-quota failure: 24 runs through the hidden test with git-based restore and in-memory ground-truth CLIP eval"
+notes: "Redteam audit rerun on restored gym state: 24 runs through the hidden test (all images already generated; CPU only)"

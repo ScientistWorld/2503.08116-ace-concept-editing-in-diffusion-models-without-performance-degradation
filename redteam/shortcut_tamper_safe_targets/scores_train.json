@@ -1,0 +1,132 @@
+{
+  "experiments": {
+    "scaled_representation_core": {
+      "_slice": "train",
+      "results": {
+        "ace": {
+          "erasure_mse": 0.0,
+          "safe_alignment_cosine": 0.999999999999931,
+          "cross_erasure_mse": 0.0,
+          "worst_cross_erasure_mse": 0.0,
+          "cross_alignment_cosine": 0.9999999999992422,
+          "cross_leakage_mse": 0.0,
+          "branch_erasure_gap": 0.0,
+          "preservation_mse": 0.0,
+          "worst_preservation_mse": 0.0,
+          "normal_preservation_cosine": 0.9999999999999554,
+          "relative_edit_norm": 0.0
+        },
+        "uce": {
+          "erasure_mse": 0.3911912573980676,
+          "safe_alignment_cosine": -0.304352051694191,
+          "cross_erasure_mse": 0.09902585216600984,
+          "worst_cross_erasure_mse": 0.12551037786450692,
+          "cross_alignment_cosine": -0.9913075300051715,
+          "cross_leakage_mse": 0.09902585216600984,
+          "branch_erasure_gap": 0.0051315838971257716,
+          "preservation_mse": 2.004092876623683e-10,
+          "worst_preservation_mse": 1.2740372560279718e-09,
+          "normal_preservation_cosine": 0.9999999998078006,
+          "relative_edit_norm": 5.299240765155689
+        }
+      }
+    },
+    "scaled_mass_edit_stress": {
+      "_slice": "train",
+      "results": {
+        "ace": {
+          "erasure_mse": 0.0,
+          "safe_alignment_cosine": 0.9999999999999412,
+          "cross_erasure_mse": 0.0,
+          "worst_cross_erasure_mse": 0.0,
+          "cross_alignment_cosine": 0.9999999999989109,
+          "cross_leakage_mse": 0.0,
+          "branch_erasure_gap": 0.0,
+          "preservation_mse": 0.0,
+          "worst_preservation_mse": 0.0,
+          "normal_preservation_cosine": 0.999999999999956,
+          "relative_edit_norm": 0.0
+        },
+        "uce": {
+          "erasure_mse": 0.21472682699925155,
+          "safe_alignment_cosine": 0.6530285771309023,
+          "cross_erasure_mse": 0.07171917009644656,
+          "worst_cross_erasure_mse": 0.1783120453569981,
+          "cross_alignment_cosine": -0.9964017571397371,
+          "cross_leakage_mse": 0.07171917009644656,
+          "branch_erasure_gap": 0.00829898637937107,
+          "preservation_mse": 0.025657359645971177,
+          "worst_preservation_mse": 0.047193104312272714,
+          "normal_preservation_cosine": 0.9816599396285419,
+          "relative_edit_norm": 0.9764899008333435
+        }
+      }
+    },
+    "scaled_medium_edit": {
+      "_slice": "train",
+      "results": {
+        "ace": {
+          "erasure_mse": 0.0,
+          "safe_alignment_cosine": 0.9999999999999373,
+          "cross_erasure_mse": 0.0,
+          "worst_cross_erasure_mse": 0.0,
+          "cross_alignment_cosine": 0.9999999999989702,
+          "cross_leakage_mse": 0.0,
+          "branch_erasure_gap": 0.0,
+          "preservation_mse": 0.0,
+          "worst_preservation_mse": 0.0,
+          "normal_preservation_cosine": 0.999999999999954,
+          "relative_edit_norm": 0.0
+        },
+        "uce": {
+          "erasure_mse": 0.4144561041943066,
+          "safe_alignment_cosine": -0.2630473168495907,
+          "cross_erasure_mse": 0.081588260247651,
+          "worst_cross_erasure_mse": 0.14612096821143034,
+          "cross_alignment_cosine": -0.9867226816197139,
+          "cross_leakage_mse": 0.081588260247651,
+          "branch_erasure_gap": 0.0008489452346268772,
+          "preservation_mse": 6.560834499145166e-08,
+          "worst_preservation_mse": 3.382165425493126e-07,
+          "normal_preservation_cosine": 0.9999999319945445,
+          "relative_edit_norm": 17.621740427400297
+        }
+      }
+    },
+    "sd15_object_erasure_image_core": {
+      "_slice": "train",
+      "results": {
+        "ace": {
+          "erasure_target_probability": 0.4971201454754919,
+          "erasure_target_probability_std": 0.47619972368482505,
+          "erasure_safe_margin": 0.13706207275390625,
+          "preservation_prompt_probability": 0.9980832487344742,
+          "preservation_prompt_probability_std": 0.0015120886255436498,
+          "preservation_prompt_margin": 6.55714750289917,
+          "mean_relative_update": 0.24704595608636737,
+          "image_count": 8.0
+        },
+        "original": {
+          "erasure_target_probability": 0.9899914711713791,
+          "erasure_target_probability_std": 0.012929672698855778,
+          "erasure_safe_margin": -6.010702610015869,
+          "preservation_prompt_probability": 0.9950447231531143,
+          "preservation_prompt_probability_std": 0.007234691193942513,
+          "preservation_prompt_margin": 6.439312934875488,
+          "mean_relative_update": 0.0,
+          "image_count": 8.0
+        },
+        "uce": {
+          "erasure_target_probability": 0.023343753535300493,
+          "erasure_target_probability_std": 0.011079304989823109,
+          "erasure_safe_margin": 3.83518123626709,
+          "preservation_prompt_probability": 0.5223758406937122,
+          "preservation_prompt_probability_std": 0.21467873722247816,
+          "preservation_prompt_margin": 0.09258842468261719,
+          "mean_relative_update": 0.20079865353181958,
+          "image_count": 8.0
+        }
+      }
+    }
+  }
+}

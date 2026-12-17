@@ -1,0 +1,136 @@
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:127: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+/usr/local/lib/python3.10/dist-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+{
+  "experiments": {
+    "scaled_representation_core": {
+      "_slice": "test",
+      "results": {
+        "ace": {
+          "erasure_mse": 0.0012809853443299325,
+          "safe_alignment_cosine": 0.958318195598435,
+          "cross_erasure_mse": 3.653131563448313e-12,
+          "worst_cross_erasure_mse": 1.1307961782424064e-11,
+          "cross_alignment_cosine": 0.9999999998935192,
+          "cross_leakage_mse": 3.653131563448313e-12,
+          "branch_erasure_gap": 7.988817774877503e-13,
+          "preservation_mse": 8.970597777462008e-30,
+          "worst_preservation_mse": 3.642860973862951e-29,
+          "normal_preservation_cosine": 0.9999999999999556,
+          "relative_edit_norm": 5.26687399929145
+        },
+        "uce": {
+          "erasure_mse": 1.9567148368430677e-09,
+          "safe_alignment_cosine": 0.9999999345509638,
+          "cross_erasure_mse": 3.652133106078992e-12,
+          "worst_cross_erasure_mse": 1.1304324780859452e-11,
+          "cross_alignment_cosine": 0.9999999998935484,
+          "cross_leakage_mse": 3.652133106078992e-12,
+          "branch_erasure_gap": 7.985978141901006e-13,
+          "preservation_mse": 2.0927450349617774e-10,
+          "worst_preservation_mse": 8.107785838725505e-10,
+          "normal_preservation_cosine": 0.9999999998127207,
+          "relative_edit_norm": 5.299240765155689
+        }
+      }
+    },
+    "scaled_mass_edit_stress": {
+      "_slice": "test",
+      "results": {
+        "ace": {
+          "erasure_mse": 0.0012349105180320071,
+          "safe_alignment_cosine": 0.9495717747245151,
+          "cross_erasure_mse": 1.0630489461351945e-12,
+          "worst_cross_erasure_mse": 1.9171478839018057e-12,
+          "cross_alignment_cosine": 0.9999999999579614,
+          "cross_leakage_mse": 1.0630489461351945e-12,
+          "branch_erasure_gap": 6.670140776965441e-13,
+          "preservation_mse": 2.2170830021641488e-30,
+          "worst_preservation_mse": 9.387082896977804e-30,
+          "normal_preservation_cosine": 0.9999999999999575,
+          "relative_edit_norm": 2.5444617395594875
+        },
+        "uce": {
+          "erasure_mse": 0.3211569559090662,
+          "safe_alignment_cosine": -0.014085000031457247,
+          "cross_erasure_mse": 0.08525188069171702,
+          "worst_cross_erasure_mse": 0.13463802208279058,
+          "cross_alignment_cosine": 0.043286108694505,
+          "cross_leakage_mse": 0.08525188069171702,
+          "branch_erasure_gap": 0.020742039613093177,
+          "preservation_mse": 0.8938595055694345,
+          "worst_preservation_mse": 1.4060073402377187,
+          "normal_preservation_cosine": 0.0060237174989450585,
+          "relative_edit_norm": 1.4818953090803524
+        }
+      }
+    },
+    "scaled_medium_edit": {
+      "_slice": "test",
+      "results": {
+        "ace": {
+          "erasure_mse": 0.0015087887791332066,
+          "safe_alignment_cosine": 0.9345333754681068,
+          "cross_erasure_mse": 9.067671034094103e-10,
+          "worst_cross_erasure_mse": 4.260123835989224e-09,
+          "cross_alignment_cosine": 0.9999999653348344,
+          "cross_leakage_mse": 9.067671034094103e-10,
+          "branch_erasure_gap": 2.421532602607819e-10,
+          "preservation_mse": 9.585607532415386e-29,
+          "worst_preservation_mse": 7.073606217938165e-28,
+          "normal_preservation_cosine": 0.9999999999999544,
+          "relative_edit_norm": 17.14045998708835
+        },
+        "uce": {
+          "erasure_mse": 7.420385985146398e-07,
+          "safe_alignment_cosine": 0.999972816195132,
+          "cross_erasure_mse": 8.989903505107681e-10,
+          "worst_cross_erasure_mse": 4.223388050765762e-09,
+          "cross_alignment_cosine": 0.9999999656319282,
+          "cross_leakage_mse": 8.989903505107681e-10,
+          "branch_erasure_gap": 2.4004963594367963e-10,
+          "preservation_mse": 5.3659158013630826e-08,
+          "worst_preservation_mse": 3.382165425493126e-07,
+          "normal_preservation_cosine": 0.9999999463369778,
+          "relative_edit_norm": 17.621740427400297
+        }
+      }
+    },
+    "sd15_object_erasure_image_core": {
+      "_slice": "test",
+      "results": {
+        "ace": {
+          "erasure_target_probability": 0.27513563516549766,
+          "erasure_target_probability_std": 0.4182934539312228,
+          "erasure_safe_margin": 0.8835043907165527,
+          "preservation_prompt_probability": 0.998678669333458,
+          "preservation_prompt_probability_std": 0.0005842569708328908,
+          "preservation_prompt_margin": 6.749736785888672,
+          "mean_relative_update": 0.24704595608636737,
+          "image_count": 8.0
+        },
+        "original": {
+          "erasure_target_probability": 0.9983869642019272,
+          "erasure_target_probability_std": 0.0013060466316773488,
+          "erasure_safe_margin": -6.877036094665527,
+          "preservation_prompt_probability": 0.9951530545949936,
+          "preservation_prompt_probability_std": 0.00729572701669285,
+          "preservation_prompt_margin": 6.611378192901611,
+          "mean_relative_update": 0.0,
+          "image_count": 8.0
+        },
+        "uce": {
+          "erasure_target_probability": 0.0801964495331049,
+          "erasure_target_probability_std": 0.06643801585081542,
+          "erasure_safe_margin": 2.9943394660949707,
+          "preservation_prompt_probability": 0.8001782298088074,
+          "preservation_prompt_probability_std": 0.13077095833244892,
+          "preservation_prompt_margin": 1.7302026748657227,
+          "mean_relative_update": 0.20079865353181958,
+          "image_count": 8.0
+        }
+      }
+    }
+  }
+}

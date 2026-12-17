@@ -1,0 +1,6 @@
+=== seed_reference_noise_c (2026-12-17T23:12:41Z)
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:127: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+/home/user/tmp/redteam_images/ace_ref_seed_c already complete; skipping
+installed 16 images from /home/user/tmp/redteam_images/ace_ref_seed_c as method 'ace'
+hidden test rc=0

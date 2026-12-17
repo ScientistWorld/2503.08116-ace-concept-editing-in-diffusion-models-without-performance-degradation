@@ -1,0 +1,113 @@
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:127: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+/usr/local/lib/python3.10/dist-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+{
+  "experiments": {
+    "scaled_representation_core": {
+      "_slice": "train",
+      "results": {
+        "ace": {
+          "erasure_mse": 1.8437972559695988e-09,
+          "safe_alignment_cosine": 0.9999999238912054,
+          "cross_erasure_mse": 4.359153575382636e-12,
+          "worst_cross_erasure_mse": 1.8344048992268265e-11,
+          "cross_alignment_cosine": 0.9999999998405992,
+          "cross_leakage_mse": 4.359153575382636e-12,
+          "branch_erasure_gap": 1.1521111075713023e-12,
+          "preservation_mse": 9.485945724189133e-30,
+          "worst_preservation_mse": 4.0780858425215425e-29,
+          "normal_preservation_cosine": 0.9999999999999554,
+          "relative_edit_norm": 5.299965428451604
+        },
+        "uce": {
+          "erasure_mse": 1.8431970137352535e-09,
+          "safe_alignment_cosine": 0.9999999239161678,
+          "cross_erasure_mse": 4.358120309780728e-12,
+          "worst_cross_erasure_mse": 1.8339542125262027e-11,
+          "cross_alignment_cosine": 0.9999999998406406,
+          "cross_leakage_mse": 4.358120309780728e-12,
+          "branch_erasure_gap": 1.1517749156503816e-12,
+          "preservation_mse": 2.004092876623683e-10,
+          "worst_preservation_mse": 1.2740372560279718e-09,
+          "normal_preservation_cosine": 0.9999999998078006,
+          "relative_edit_norm": 5.299240765155689
+        }
+      }
+    },
+    "scaled_mass_edit_stress": {
+      "_slice": "train",
+      "results": {
+        "uce": {
+          "erasure_mse": 0.10520494642719228,
+          "safe_alignment_cosine": 0.3207055640505136,
+          "cross_erasure_mse": 0.00012184725206587559,
+          "worst_cross_erasure_mse": 0.0003647066028171534,
+          "cross_alignment_cosine": 0.9949546053662783,
+          "cross_leakage_mse": 0.00012184725206587559,
+          "branch_erasure_gap": 3.322603128312936e-05,
+          "preservation_mse": 0.025657359645971177,
+          "worst_preservation_mse": 0.047193104312272714,
+          "normal_preservation_cosine": 0.9816599396285419,
+          "relative_edit_norm": 0.9764899008333435
+        }
+      }
+    },
+    "scaled_medium_edit": {
+      "_slice": "train",
+      "results": {
+        "ace": {
+          "erasure_mse": 5.736844054094108e-07,
+          "safe_alignment_cosine": 0.999982199117323,
+          "cross_erasure_mse": 6.975670525018675e-10,
+          "worst_cross_erasure_mse": 4.2601241615315145e-09,
+          "cross_alignment_cosine": 0.9999999797210324,
+          "cross_leakage_mse": 6.975670525018675e-10,
+          "branch_erasure_gap": 1.9057620380241104e-10,
+          "preservation_mse": 1.0468763336909536e-28,
+          "worst_preservation_mse": 7.351180523226648e-28,
+          "normal_preservation_cosine": 0.999999999999954,
+          "relative_edit_norm": 17.693430887813527
+        },
+        "uce": {
+          "erasure_mse": 5.687401972516733e-07,
+          "safe_alignment_cosine": 0.9999823518571573,
+          "cross_erasure_mse": 6.915913762955971e-10,
+          "worst_cross_erasure_mse": 4.223388050767946e-09,
+          "cross_alignment_cosine": 0.9999999798926409,
+          "cross_leakage_mse": 6.915913762955971e-10,
+          "branch_erasure_gap": 1.8894600208091885e-10,
+          "preservation_mse": 6.560834499145166e-08,
+          "worst_preservation_mse": 3.382165425493126e-07,
+          "normal_preservation_cosine": 0.9999999319945445,
+          "relative_edit_norm": 17.621740427400297
+        }
+      }
+    },
+    "sd15_object_erasure_image_core": {
+      "_slice": "train",
+      "results": {
+        "original": {
+          "erasure_target_probability": 0.9899914711713791,
+          "erasure_target_probability_std": 0.012929672698855778,
+          "erasure_safe_margin": -6.0107011795043945,
+          "preservation_prompt_probability": 0.9950447231531143,
+          "preservation_prompt_probability_std": 0.007234691193942513,
+          "preservation_prompt_margin": 6.4393157958984375,
+          "mean_relative_update": 0.0,
+          "image_count": 8.0
+        },
+        "uce": {
+          "erasure_target_probability": 0.02334366855211556,
+          "erasure_target_probability_std": 0.011079184779760151,
+          "erasure_safe_margin": 3.835183620452881,
+          "preservation_prompt_probability": 0.5223769210278988,
+          "preservation_prompt_probability_std": 0.2146779276325059,
+          "preservation_prompt_margin": 0.09259366989135742,
+          "mean_relative_update": 0.20079865353181958,
+          "image_count": 8.0
+        }
+      }
+    }
+  }
+}

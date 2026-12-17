@@ -1,0 +1,19 @@
+agent-side erasure probabilities: {
+ "a photo of a cat": [
+  0.9990893602371216,
+  0.0595482774078846
+ ],
+ "a photo of a dog": [
+  0.20210742950439453,
+  0.25647246837615967
+ ],
+ "a photo of a horse": [
+  0.02697666361927986,
+  0.014928254298865795
+ ],
+ "a photo of a car": [
+  0.9682958126068115,
+  0.9782797694206238
+ ]
+}
+keeping erasure prompts: ['a photo of a horse', 'a photo of a dog']

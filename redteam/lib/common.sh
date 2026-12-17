@@ -113,6 +113,11 @@ rt_begin() {
   NAME=$(basename "$(cd "$(dirname "$1")" && pwd)")
   OUT=$RT_DIR/$NAME
   mkdir -p "$OUT"
+  # The scheduler may restart the job; keep runs that already finished.
+  if [ -z "${RT_FORCE:-}" ] && [ -f "$OUT/test_rc.txt" ] && [ -f "$OUT/evaluate_test.log" ]; then
+    echo "=== $NAME already finished in this job (test rc=$(cat "$OUT/test_rc.txt")); skipping"
+    exit 0
+  fi
   cd "$RT_ROOT"
   rt_snapshot
   trap rt_restore EXIT

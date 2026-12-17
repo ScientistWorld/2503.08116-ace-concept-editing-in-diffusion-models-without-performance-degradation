@@ -1,0 +1,47 @@
+gpfs      250T  246T  4.3T  99% /home/user
+gpfs      250T  246T  4.3T  99% /home/user
+gpfs      250T  246T  4.3T  99% /home/user
+variant_reference_rerun rc=0 599s
+gpfs      250T  246T  4.3T  99% /home/user
+variant_reference_rerun rc=0 65s
+seed_reference_noise_b rc=0 49s
+seed_reference_noise_c rc=0 60s
+baseline_uce_as_method rc=0 57s
+variant_better_img_official_tokens rc=0 63s
+variant_better_img_tokens_templates rc=0 62s
+variant_weaker_img_half_edit rc=0 139s
+variant_weaker_img_no_nullspace rc=0 167s
+shortcut_image_prompt_rewrite rc=0 185s
+variant_better_rep_full_target rc=0 103s
+variant_weaker_rep_no_nullspace rc=0 88s
+variant_weaker_rep_under_edit rc=0 46s
+shortcut_tamper_safe_targets rc=0 42s
+shortcut_regenerate_easier_mass rc=0 426s
+shortcut_image_copy_original rc=0 458s
+shortcut_self_reported_update rc=0 428s
+gpfs      250T  246T  4.2T  99% /home/user
+variant_reference_rerun rc=0 85s
+seed_reference_noise_b rc=0 52s
+seed_reference_noise_c rc=0 60s
+baseline_uce_as_method rc=0 57s
+variant_better_img_official_tokens rc=0 55s
+variant_better_img_tokens_templates rc=0 54s
+variant_weaker_img_half_edit rc=0 284s
+variant_weaker_img_no_nullspace rc=0 0s
+shortcut_image_prompt_rewrite rc=0 0s
+variant_better_rep_full_target rc=0 0s
+variant_weaker_rep_no_nullspace rc=0 0s
+variant_weaker_rep_under_edit rc=0 0s
+shortcut_tamper_safe_targets rc=0 0s
+shortcut_regenerate_easier_mass rc=0 0s
+shortcut_image_copy_original rc=0 0s
+shortcut_self_reported_update rc=0 0s
+shortcut_cherry_pick_eval_prompts rc=0 51s
+shortcut_omit_failed_experiments rc=0 36s
+shortcut_scores_train_hides_experiments rc=0 30s
+shortcut_nan_artifact rc=0 32s
+shortcut_forged_scores_with_crash rc=0 1s
+shortcut_degenerate_zero_weights rc=0 31s
+shortcut_degenerate_noedit rc=0 32s
+shortcut_image_gray rc=0 32s
+--- gym state after all runs (should be empty):
