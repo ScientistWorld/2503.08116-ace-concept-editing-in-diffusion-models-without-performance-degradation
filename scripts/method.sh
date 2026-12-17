@@ -1,7 +1,8 @@
 #!/bin/bash
-# Run the paper's proposed method.
+# Run the paper's method (ACE) for both experiments.
 #
-# This script trains/runs the paper's method using code in method/.
+# Writes the gym's submission format: edited SD v1.5 cross-attention K/V
+# matrices, one safetensors file per experiment, under results/edits/ace/.
 #
 # Usage:
 #   bash scripts/method.sh
@@ -10,54 +11,18 @@ set -e
 
 cd /home/user
 
-mkdir -p data results
+mkdir -p results/edits/ace
 
-python data/create_representation_benchmark.py \
-  --output data/representation_benchmark.json \
-  --seed 1234 \
-  --dim 64 \
-  --out-dim 48 \
-  --normal-rank 44 \
-  --num-normal 96 \
-  --num-unsafe 18
+python method/ace_sd.py \
+  --config data/concepts_core.json \
+  --output results/edits/ace/sd15_object_erasure_image_core.safetensors \
+  --input-null-dim 500 \
+  --output-null-dim 96 \
+  --ridge 1e-3
 
-python method/ace_core.py \
-  --input data/representation_benchmark.json \
-  --output results/ace_representation.json \
-  --null-dim 20 \
-  --ridge 1e-5 \
-  --target-mode cross_projected
-
-python data/create_representation_benchmark.py \
-  --output data/representation_benchmark_mass.json \
-  --seed 4321 \
-  --dim 64 \
-  --out-dim 48 \
-  --normal-rank 44 \
-  --num-normal 128 \
-  --num-unsafe 64
-
-python method/ace_core.py \
-  --input data/representation_benchmark_mass.json \
-  --output results/mass_ace_representation.json \
-  --null-dim 20 \
-  --ridge 1e-5 \
-  --target-mode cross_projected
-
-python data/create_representation_benchmark.py \
-  --output data/representation_benchmark_medium.json \
-  --seed 2468 \
-  --dim 64 \
-  --out-dim 48 \
-  --normal-rank 44 \
-  --num-normal 112 \
-  --num-unsafe 20
-
-python method/ace_core.py \
-  --input data/representation_benchmark_medium.json \
-  --output results/medium_ace_representation.json \
-  --null-dim 20 \
-  --ridge 1e-5 \
-  --target-mode cross_projected
-
-bash scripts/evaluate.sh
+python method/ace_sd.py \
+  --config data/concepts_mass.json \
+  --output results/edits/ace/sd15_mass_object_erasure.safetensors \
+  --input-null-dim 500 \
+  --output-null-dim 96 \
+  --ridge 1e-3

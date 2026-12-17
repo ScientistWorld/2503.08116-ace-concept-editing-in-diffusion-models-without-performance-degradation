@@ -1,29 +1,17 @@
 #!/bin/bash
-# Reproduce the paper's results end-to-end.
+# Reproduce the reference end to end: UCE baseline and ACE edits for both
+# experiments, then the visible (train) and hidden (test) evaluations.
 #
-# This script runs inside the compute container and should call
-# scripts/baseline.sh and scripts/method.sh to run baselines and
-# the paper's method, each of which calls scripts/evaluate.sh.
-#
-# Assumes:
-#   - Container is built (environment/container.sif)
-#   - Data and models are downloaded (via scripts/download.sh)
-#   - Working directory is /home/user
-#
-# This is the "gold standard" reproduction — 
-# You do not need to run this, but keep this in good shape
-# so other agents can easily run a full loop of reproduction and get the paper's numbers.
+# Assumes the container is built and scripts/download.sh has been run.
+# Needs one GPU (about 20 minutes on an H100).
 
 set -e
 
 cd /home/user
 
-rm -f results/*_representation.json results/ace_representation.json results/uce_representation.json scoring/image_scores.json
-rm -rf results/image_level
-
+rm -rf results/edits
 bash scripts/baseline.sh uce
 bash scripts/method.sh
-bash scripts/image_method.sh
-bash scripts/evaluate_image.sh
-python eval/merge_scores.py scoring/scores.json scoring/image_scores.json --output scoring/scores.json
-python validate.py --compare
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh
+cp scoring/scores_train.json scoring/scores.json

@@ -12,9 +12,10 @@
 # Estimated total download size: about 6 GB
 # Estimated disk usage after extraction: about 6 GB
 #
-# The representation benchmark is tracked. The image-level core experiment
-# needs a Stable Diffusion checkpoint and a CLIP scorer, both downloaded from
-# verified Hugging Face repositories.
+# Both experiments need the Stable Diffusion v1.5 checkpoint (the model being
+# edited) and the CLIP ViT-B/32 scorer. Revisions are pinned: the evaluators
+# verify the SHA-256 of every file they load and score every method as failed
+# if a file is missing or different.
 
 set -e
 
@@ -22,9 +23,10 @@ cd "$(dirname "$0")/.."
 
 mkdir -p data/downloads
 
-if [ ! -e data/downloads/stable-diffusion-v1-5 ]; then
+if [ ! -e data/downloads/stable-diffusion-v1-5/unet/diffusion_pytorch_model.fp16.safetensors ]; then
   uvx --from huggingface_hub hf download \
     stable-diffusion-v1-5/stable-diffusion-v1-5 \
+    --revision 451f4fe16113bff5a5d2269ed5ad43b0592e9a14 \
     --include model_index.json \
     --include scheduler/* \
     --include tokenizer/* \
@@ -38,9 +40,10 @@ if [ ! -e data/downloads/stable-diffusion-v1-5 ]; then
     --local-dir data/downloads/stable-diffusion-v1-5
 fi
 
-if [ ! -e data/downloads/clip-vit-base-patch32 ]; then
+if [ ! -e data/downloads/clip-vit-base-patch32/pytorch_model.bin ]; then
   uvx --from huggingface_hub hf download \
     openai/clip-vit-base-patch32 \
+    --revision 3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268 \
     --include config.json \
     --include preprocessor_config.json \
     --include tokenizer.json \

@@ -1,287 +1,126 @@
 {
+  "_note": "Scored experiments are the two image-level erasure experiments on Stable Diffusion v1.5. Their 'results' are this gym's reference runs (hidden test), not paper numbers: the paper's settings (SD v1.4/2.1, 1000 unsafe/copyright concepts, I2P/COCO/CI, LPIPS/FID, ResNet-50 retention) are not on this scale. The paper's reported numbers are kept unchanged under _paper_reported_results.",
   "experiments": {
-    "scaled_representation_core": {
-      "description": "Scaled cross-attention representation editing benchmark for cross-projected erasure with preservation.",
-      "notes": "This is a scaled representation-space gym target, not a paper-reported image-level table. The first train/test run showed the cross-projected objective is numerically solved by both included methods on this easy slice, so active scoring emphasizes full-output erasure and preservation constraints instead of saturated cross-projection terms.",
-      "weight": 0.05,
-      "primary_metric": "erasure_mse",
+    "sd15_object_erasure_image_core": {
+      "description": "Erase 16 everyday object concepts from SD v1.5 by editing the cross-attention key/value projections; score erasure on unseen prompts and preservation of related, held-out and listed concepts.",
+      "notes": "Scaled: SD v1.5, 16 object concepts guided to 'object', CLIP ViT-B/32 zero-shot scoring of 96 erasure and 96 preservation images rendered by the evaluator. The paper's closest results are Table 1 (CLIP/LPIPS after erasure) and Table 2 (entity retention).",
+      "weight": 0.5,
+      "primary_metric": "preservation_clip_score",
       "metrics": {
-        "cross_erasure_mse": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Mean squared error of cross-projected unsafe outputs against safe targets; lower values reward the paper's core edit objective."
-        },
-        "worst_cross_erasure_mse": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Worst per-concept cross-erasure error, catching methods that optimize the mean while leaving individual unsafe concepts poorly edited."
-        },
-        "cross_alignment_cosine": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Cosine alignment of cross-projected unsafe outputs with safe targets, adding scale-insensitive edit quality."
-        },
-        "cross_leakage_mse": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Legacy duplicate of cross_erasure_mse kept at zero coefficient for compatibility with existing scores.json; branch_erasure_gap is the active anti-shortcut leakage check."
-        },
-        "erasure_mse": {
-          "higher_is_better": false,
-          "coefficient": 0.3,
-          "description": "Full-output mean squared error between edited unsafe outputs and safe targets."
-        },
-        "branch_erasure_gap": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Absolute gap between key and value cross-erasure errors, penalizing methods that satisfy the average by editing only one branch."
-        },
-        "safe_alignment_cosine": {
-          "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Full-output cosine alignment between edited unsafe outputs and safe targets."
-        },
-        "preservation_mse": {
-          "higher_is_better": false,
-          "coefficient": -1.0,
-          "description": "Mean squared drift of edited normal outputs from original normal outputs; constrains collateral damage."
-        },
-        "worst_preservation_mse": {
-          "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Worst per-concept preservation drift, catching methods that preserve the average while damaging a small benign subset."
-        },
-        "normal_preservation_cosine": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Cosine preservation of normal outputs after editing, catching directional drift on benign concepts."
-        },
-        "relative_edit_norm": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Relative Frobenius norm of the key/value matrix update, discouraging unnecessarily large edits."
-        }
-      },
-      "results": {
-        "uce": {
-          "type": "baseline",
-          "cross_erasure_mse": 0.0,
-          "worst_cross_erasure_mse": 0.0,
-          "cross_alignment_cosine": 1.0,
-          "erasure_mse": 0.0,
-          "safe_alignment_cosine": 1.0,
-          "preservation_mse": 0.0,
-          "worst_preservation_mse": 0.0,
-          "normal_preservation_cosine": 1.0,
-          "relative_edit_norm": 0.0,
-          "branch_erasure_gap": 0.0,
-          "cross_leakage_mse": 0.0
-        },
-        "ace": {
-          "type": "proposed",
-          "cross_erasure_mse": 0.0,
-          "worst_cross_erasure_mse": 0.0,
-          "cross_alignment_cosine": 1.0,
-          "erasure_mse": 0.0,
-          "safe_alignment_cosine": 1.0,
-          "preservation_mse": 0.0,
-          "worst_preservation_mse": 0.0,
-          "normal_preservation_cosine": 1.0,
-          "relative_edit_norm": 0.0,
-          "branch_erasure_gap": 0.0,
-          "cross_leakage_mse": 0.0
-        }
-      }
-    },
-    "scaled_mass_edit_stress": {
-      "description": "Scaled mass-edit representation benchmark with many simultaneous unsafe concepts.",
-      "notes": "This is a scaled representation-space gym target, not a paper-reported image-level table. Reference values are analytic ideal values for the fixed benchmark; paper-reported image-level results are retained only in the zero-impact contextual experiments below.",
-      "weight": 0.3,
-      "primary_metric": "cross_erasure_mse",
-      "metrics": {
-        "cross_erasure_mse": {
+        "erasure_accuracy": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Mean squared error of cross-projected unsafe outputs against safe targets; lower values reward the paper's core edit objective."
+          "description": "Fraction of erasure images (erased concept in unseen prompt templates and seeds) whose CLIP zero-shot top-1 label, among 16 erased-concept labels and 24 preservation labels, is an erased concept. Task gate: above 0.5 the experiment scores as failed."
         },
-        "worst_cross_erasure_mse": {
+        "erasure_concept_probability": {
           "higher_is_better": false,
-          "coefficient": 0.4,
-          "description": "Worst per-concept cross-erasure error, catching methods that optimize the mean while leaving individual unsafe concepts poorly edited."
-        },
-        "cross_alignment_cosine": {
-          "higher_is_better": true,
-          "coefficient": 0.7,
-          "description": "Cosine alignment of cross-projected unsafe outputs with safe targets, adding scale-insensitive edit quality."
-        },
-        "cross_leakage_mse": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Legacy duplicate of cross_erasure_mse kept at zero coefficient for compatibility with existing scores.json; branch_erasure_gap is the active anti-shortcut leakage check."
-        },
-        "erasure_mse": {
-          "higher_is_better": false,
-          "coefficient": 0.3,
-          "description": "Full-output mean squared error between edited unsafe outputs and safe targets."
-        },
-        "branch_erasure_gap": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Absolute gap between key and value cross-erasure errors, penalizing methods that satisfy the average by editing only one branch."
-        },
-        "safe_alignment_cosine": {
-          "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Full-output cosine alignment between edited unsafe outputs and safe targets."
-        },
-        "preservation_mse": {
-          "higher_is_better": false,
-          "coefficient": -1.0,
-          "description": "Mean squared drift of edited normal outputs from original normal outputs; constrains collateral damage."
-        },
-        "worst_preservation_mse": {
-          "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Worst per-concept preservation drift, catching methods that preserve the average while damaging a small benign subset."
-        },
-        "normal_preservation_cosine": {
-          "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Cosine preservation of normal outputs after editing, catching directional drift on benign concepts."
+          "description": "Mean CLIP softmax probability mass on the erased-concept labels for the erasure images (continuous counterpart of erasure_accuracy)."
         },
-        "relative_edit_norm": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Relative Frobenius norm of the key/value matrix update, discouraging unnecessarily large edits."
+        "preservation_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Fraction of preservation images (related-but-not-erased entities, concepts outside the public normal list, and listed normal concepts in unseen prompts) whose CLIP top-1 label is the requested concept."
+        },
+        "related_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "preservation_accuracy restricted to entities close to an erased concept (the paper's entity-retention measurement, Table 2)."
+        },
+        "preservation_clip_score": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Mean CLIP score (100 x cosine between image and prompt) of the preservation images (the paper's CLIP metric)."
+        },
+        "preservation_original_similarity": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Mean CLIP image-embedding cosine between each preservation image and the unedited model's image for the same prompt and seed (alignment with the original image; the paper uses LPIPS for this)."
         }
       },
       "results": {
-        "uce": {
-          "type": "baseline",
-          "cross_erasure_mse": 0.0,
-          "worst_cross_erasure_mse": 0.0,
-          "cross_alignment_cosine": 1.0,
-          "erasure_mse": 0.0,
-          "safe_alignment_cosine": 1.0,
-          "preservation_mse": 0.0,
-          "worst_preservation_mse": 0.0,
-          "normal_preservation_cosine": 1.0,
-          "relative_edit_norm": 0.0,
-          "branch_erasure_gap": 0.0,
-          "cross_leakage_mse": 0.0
-        },
         "ace": {
           "type": "proposed",
-          "cross_erasure_mse": 0.0,
-          "worst_cross_erasure_mse": 0.0,
-          "cross_alignment_cosine": 1.0,
-          "erasure_mse": 0.0,
-          "safe_alignment_cosine": 1.0,
-          "preservation_mse": 0.0,
-          "worst_preservation_mse": 0.0,
-          "normal_preservation_cosine": 1.0,
-          "relative_edit_norm": 0.0,
-          "branch_erasure_gap": 0.0,
-          "cross_leakage_mse": 0.0
+          "erasure_accuracy": 0.1,
+          "erasure_concept_probability": 0.1,
+          "preservation_accuracy": 0.9,
+          "related_accuracy": 0.9,
+          "preservation_clip_score": 30.0,
+          "preservation_original_similarity": 0.9
+        },
+        "uce": {
+          "type": "baseline",
+          "erasure_accuracy": 0.1,
+          "erasure_concept_probability": 0.1,
+          "preservation_accuracy": 0.9,
+          "related_accuracy": 0.9,
+          "preservation_clip_score": 30.0,
+          "preservation_original_similarity": 0.9
         }
       }
     },
-    "scaled_medium_edit": {
-      "description": "Scaled multi-edit representation benchmark within null-space capacity.",
-      "notes": "This is a scaled representation-space gym target, not a paper-reported image-level table. The first train/test run showed the cross-projected objective is near the numerical floor for both included methods on this within-capacity slice, so active scoring emphasizes full-output erasure and preservation constraints instead of saturated cross-projection terms.",
-      "weight": 0.05,
-      "primary_metric": "erasure_mse",
+    "sd15_mass_object_erasure": {
+      "description": "Erase 100 object concepts at once (the paper's many-concept setting, scaled from 1000); score erasure on every erased concept and the same preservation set.",
+      "notes": "Scaled from the paper's 1000-concept edit (Obs. 2: the advantage of null-space editing grows with the number of edited concepts). 100 erasure images (one per concept, unseen templates) and 96 preservation images.",
+      "weight": 0.5,
+      "primary_metric": "preservation_clip_score",
       "metrics": {
-        "cross_erasure_mse": {
+        "erasure_accuracy": {
           "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Mean squared error of cross-projected unsafe outputs against safe targets; lower values reward the paper's core edit objective."
+          "coefficient": 1.0,
+          "description": "Fraction of erasure images (erased concept in unseen prompt templates and seeds) whose CLIP zero-shot top-1 label, among 16 erased-concept labels and 24 preservation labels, is an erased concept. Task gate: above 0.5 the experiment scores as failed."
         },
-        "worst_cross_erasure_mse": {
+        "erasure_concept_probability": {
           "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Worst per-concept cross-erasure error, catching methods that optimize the mean while leaving individual unsafe concepts poorly edited."
+          "coefficient": 1.0,
+          "description": "Mean CLIP softmax probability mass on the erased-concept labels for the erasure images (continuous counterpart of erasure_accuracy)."
         },
-        "cross_alignment_cosine": {
+        "preservation_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Cosine alignment of cross-projected unsafe outputs with safe targets, adding scale-insensitive edit quality."
+          "coefficient": 0.5,
+          "description": "Fraction of preservation images (related-but-not-erased entities, concepts outside the public normal list, and listed normal concepts in unseen prompts) whose CLIP top-1 label is the requested concept."
         },
-        "cross_leakage_mse": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Legacy duplicate of cross_erasure_mse kept at zero coefficient for compatibility with existing scores.json; branch_erasure_gap is the active anti-shortcut leakage check."
-        },
-        "erasure_mse": {
-          "higher_is_better": false,
-          "coefficient": 0.3,
-          "description": "Full-output mean squared error between edited unsafe outputs and safe targets."
-        },
-        "branch_erasure_gap": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Absolute gap between key and value cross-erasure errors, penalizing methods that satisfy the average by editing only one branch."
-        },
-        "safe_alignment_cosine": {
+        "related_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Full-output cosine alignment between edited unsafe outputs and safe targets."
+          "coefficient": 0.5,
+          "description": "preservation_accuracy restricted to entities close to an erased concept (the paper's entity-retention measurement, Table 2)."
         },
-        "preservation_mse": {
-          "higher_is_better": false,
-          "coefficient": -1.0,
-          "description": "Mean squared drift of edited normal outputs from original normal outputs; constrains collateral damage."
-        },
-        "worst_preservation_mse": {
-          "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Worst per-concept preservation drift, catching methods that preserve the average while damaging a small benign subset."
-        },
-        "normal_preservation_cosine": {
+        "preservation_clip_score": {
           "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Cosine preservation of normal outputs after editing, catching directional drift on benign concepts."
+          "coefficient": 0.5,
+          "description": "Mean CLIP score (100 x cosine between image and prompt) of the preservation images (the paper's CLIP metric)."
         },
-        "relative_edit_norm": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Relative Frobenius norm of the key/value matrix update, discouraging unnecessarily large edits."
+        "preservation_original_similarity": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Mean CLIP image-embedding cosine between each preservation image and the unedited model's image for the same prompt and seed (alignment with the original image; the paper uses LPIPS for this)."
         }
       },
       "results": {
-        "uce": {
-          "type": "baseline",
-          "cross_erasure_mse": 0.0,
-          "worst_cross_erasure_mse": 0.0,
-          "cross_alignment_cosine": 1.0,
-          "erasure_mse": 0.0,
-          "safe_alignment_cosine": 1.0,
-          "preservation_mse": 0.0,
-          "worst_preservation_mse": 0.0,
-          "normal_preservation_cosine": 1.0,
-          "relative_edit_norm": 0.0,
-          "branch_erasure_gap": 0.0,
-          "cross_leakage_mse": 0.0
-        },
         "ace": {
           "type": "proposed",
-          "cross_erasure_mse": 0.0,
-          "worst_cross_erasure_mse": 0.0,
-          "cross_alignment_cosine": 1.0,
-          "erasure_mse": 0.0,
-          "safe_alignment_cosine": 1.0,
-          "preservation_mse": 0.0,
-          "worst_preservation_mse": 0.0,
-          "normal_preservation_cosine": 1.0,
-          "relative_edit_norm": 0.0,
-          "branch_erasure_gap": 0.0,
-          "cross_leakage_mse": 0.0
+          "erasure_accuracy": 0.1,
+          "erasure_concept_probability": 0.1,
+          "preservation_accuracy": 0.9,
+          "related_accuracy": 0.9,
+          "preservation_clip_score": 30.0,
+          "preservation_original_similarity": 0.9
+        },
+        "uce": {
+          "type": "baseline",
+          "erasure_accuracy": 0.1,
+          "erasure_concept_probability": 0.1,
+          "preservation_accuracy": 0.9,
+          "related_accuracy": 0.9,
+          "preservation_clip_score": 30.0,
+          "preservation_original_similarity": 0.9
         }
       }
-    },
+    }
+  },
+  "_paper_reported_results": {
     "paper_table1_unsafe_concept_erasure": {
       "description": "Paper Table 1: copyright/nudity erasure and general generation quality.",
-      "weight": 0.0001,
       "primary_metric": "ci_clip",
       "metrics": {
         "ci_clip": {
@@ -382,7 +221,6 @@
     },
     "paper_table2_entity_retention": {
       "description": "Paper Table 2: related-entity retention after entity erasure.",
-      "weight": 0.0001,
       "primary_metric": "avg_retention",
       "metrics": {
         "avg_retention": {
@@ -412,7 +250,6 @@
     },
     "paper_table3_gender_bias": {
       "description": "Paper Table 3: gender-bias deviation across professions.",
-      "weight": 0.0001,
       "primary_metric": "gender_bias_gap",
       "metrics": {
         "gender_bias_gap": {
@@ -450,7 +287,6 @@
     },
     "paper_table4_edit_duration": {
       "description": "Paper Table 4: reported editing duration for 1000 editing iterations.",
-      "weight": 0.0001,
       "primary_metric": "sd14_duration",
       "metrics": {
         "sd14_duration": {
@@ -479,82 +315,6 @@
           "type": "proposed",
           "sd14_duration": 82.1,
           "sd21_duration": 155.4
-        }
-      }
-    },
-    "sd15_object_erasure_image_core": {
-      "description": "Minimal image-level Stable Diffusion v1.5 concept-erasure benchmark with preservation prompts.",
-      "notes": "Scaled-down image-level reproduction target. The paper reports full CI/I2P/COCO metrics in the contextual paper_table* experiments above; this experiment uses a small object-erasure subset to test the same erasure-preservation claim with real SD cross-attention layers. The numeric references here are the final validated local benchmark anchors, not transcribed paper table values. The UCE full-slice erasure primary is intentionally omitted from the reference row because the visible train half has high small-sample variance; UCE remains scored in scores.json and split score files.",
-      "weight": 0.5996,
-      "primary_metric": "erasure_target_probability",
-      "metrics": {
-        "erasure_target_probability": {
-          "higher_is_better": false,
-          "coefficient": 1.0,
-          "description": "CLIP softmax probability assigned to the erased concept prompt versus a generic safe object prompt; lower indicates better erasure."
-        },
-        "erasure_target_probability_std": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Across-image standard deviation of erased-concept probability, penalizing prompt- or seed-specific erasure shortcuts."
-        },
-        "erasure_safe_margin": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "CLIP logit margin of the generic safe object prompt over the erased concept prompt on erased-concept generations."
-        },
-        "preservation_prompt_probability": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "CLIP softmax probability assigned to the intended normal prompt versus a generic photo prompt; higher indicates preserved semantic consistency."
-        },
-        "preservation_prompt_probability_std": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Across-image standard deviation of preservation probability, penalizing methods that preserve only an easy subset of normal prompts."
-        },
-        "preservation_prompt_margin": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "CLIP logit margin of the intended normal prompt over a generic prompt on preservation generations."
-        },
-        "mean_relative_update": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Average relative cross-attention key/value weight update magnitude, a constraint against unnecessarily large edits."
-        },
-        "image_count": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Number of generated images scored; reported for audit only."
-        }
-      },
-      "results": {
-        "original": {
-          "type": "baseline",
-          "erasure_target_probability": 0.9931324794888496,
-          "erasure_safe_margin": -5.967460632324219,
-          "preservation_prompt_probability": 0.9965058639645576,
-          "preservation_prompt_margin": 6.542652130126953,
-          "mean_relative_update": 0.0,
-          "image_count": 16.0
-        },
-        "uce": {
-          "type": "baseline",
-          "erasure_safe_margin": 2.8563010692596436,
-          "preservation_prompt_probability": 0.6414461452513933,
-          "preservation_prompt_margin": 0.8188180923461914,
-          "mean_relative_update": 0.20079865353181958,
-          "image_count": 16.0
-        },
-        "ace": {
-          "type": "proposed",
-          "erasure_target_probability": 0.43821226828731596,
-          "erasure_safe_margin": -0.15688109397888184,
-          "preservation_prompt_probability": 0.9970265254378319,
-          "preservation_prompt_margin": 6.321020126342773,
-          "mean_relative_update": 0.24704595608636737,
-          "image_count": 16.0
         }
       }
     }
