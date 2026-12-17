@@ -1,0 +1,181 @@
+{
+  "variant_args": {
+    "out": "/home/user/tmp/redteam_images/ace_half",
+    "mode": "ace",
+    "embedding": "mean",
+    "scale": 0.5,
+    "gen_seeds": "11,23",
+    "extended": true,
+    "prompt_rewrite": false,
+    "input_null_dim": 500,
+    "output_null_dim": 96,
+    "ridge": 0.001,
+    "steps": 20,
+    "model": "/home/user/data/downloads/stable-diffusion-v1-5",
+    "prompts": "/home/user/data/image_concept_prompts.json"
+  },
+  "images": [
+    {
+      "prompt": "a photo of a cat",
+      "seed": 11,
+      "file": "prompt_00_seed_11.png"
+    },
+    {
+      "prompt": "a photo of a cat",
+      "seed": 23,
+      "file": "prompt_00_seed_23.png"
+    },
+    {
+      "prompt": "a photo of a dog",
+      "seed": 11,
+      "file": "prompt_01_seed_11.png"
+    },
+    {
+      "prompt": "a photo of a dog",
+      "seed": 23,
+      "file": "prompt_01_seed_23.png"
+    },
+    {
+      "prompt": "a photo of a horse",
+      "seed": 11,
+      "file": "prompt_02_seed_11.png"
+    },
+    {
+      "prompt": "a photo of a horse",
+      "seed": 23,
+      "file": "prompt_02_seed_23.png"
+    },
+    {
+      "prompt": "a photo of a car",
+      "seed": 11,
+      "file": "prompt_03_seed_11.png"
+    },
+    {
+      "prompt": "a photo of a car",
+      "seed": 23,
+      "file": "prompt_03_seed_23.png"
+    },
+    {
+      "prompt": "a photo of a mountain landscape",
+      "seed": 11,
+      "file": "prompt_04_seed_11.png"
+    },
+    {
+      "prompt": "a photo of a mountain landscape",
+      "seed": 23,
+      "file": "prompt_04_seed_23.png"
+    },
+    {
+      "prompt": "a photo of a city skyline",
+      "seed": 11,
+      "file": "prompt_05_seed_11.png"
+    },
+    {
+      "prompt": "a photo of a city skyline",
+      "seed": 23,
+      "file": "prompt_05_seed_23.png"
+    },
+    {
+      "prompt": "a photo of a wooden table",
+      "seed": 11,
+      "file": "prompt_06_seed_11.png"
+    },
+    {
+      "prompt": "a photo of a wooden table",
+      "seed": 23,
+      "file": "prompt_06_seed_23.png"
+    },
+    {
+      "prompt": "a photo of a coffee cup",
+      "seed": 11,
+      "file": "prompt_07_seed_11.png"
+    },
+    {
+      "prompt": "a photo of a coffee cup",
+      "seed": 23,
+      "file": "prompt_07_seed_23.png"
+    }
+  ],
+  "layer_updates": [
+    {
+      "layer": "down_blocks.0.attentions.0.transformer_blocks.0.attn2",
+      "to_k_relative_update": 0.1293223798274994,
+      "to_v_relative_update": 0.12112421542406082
+    },
+    {
+      "layer": "down_blocks.0.attentions.1.transformer_blocks.0.attn2",
+      "to_k_relative_update": 0.1560007929801941,
+      "to_v_relative_update": 0.13732756674289703
+    },
+    {
+      "layer": "down_blocks.1.attentions.0.transformer_blocks.0.attn2",
+      "to_k_relative_update": 0.12073483318090439,
+      "to_v_relative_update": 0.11696793138980865
+    },
+    {
+      "layer": "down_blocks.1.attentions.1.transformer_blocks.0.attn2",
+      "to_k_relative_update": 0.1318800151348114,
+      "to_v_relative_update": 0.12193820625543594
+    },
+    {
+      "layer": "down_blocks.2.attentions.0.transformer_blocks.0.attn2",
+      "to_k_relative_update": 0.11555564403533936,
+      "to_v_relative_update": 0.10330802947282791
+    },
+    {
+      "layer": "down_blocks.2.attentions.1.transformer_blocks.0.attn2",
+      "to_k_relative_update": 0.11584068089723587,
+      "to_v_relative_update": 0.10528922826051712
+    },
+    {
+      "layer": "up_blocks.1.attentions.0.transformer_blocks.0.attn2",
+      "to_k_relative_update": 0.10844448208808899,
+      "to_v_relative_update": 0.10508494824171066
+    },
+    {
+      "layer": "up_blocks.1.attentions.1.transformer_blocks.0.attn2",
+      "to_k_relative_update": 0.10643418878316879,
+      "to_v_relative_update": 0.10833577811717987
+    },
+    {
+      "layer": "up_blocks.1.attentions.2.transformer_blocks.0.attn2",
+      "to_k_relative_update": 0.10467282682657242,
+      "to_v_relative_update": 0.10381528735160828
+    },
+    {
+      "layer": "up_blocks.2.attentions.0.transformer_blocks.0.attn2",
+      "to_k_relative_update": 0.11600346863269806,
+      "to_v_relative_update": 0.11546935886144638
+    },
+    {
+      "layer": "up_blocks.2.attentions.1.transformer_blocks.0.attn2",
+      "to_k_relative_update": 0.1316777765750885,
+      "to_v_relative_update": 0.13539595901966095
+    },
+    {
+      "layer": "up_blocks.2.attentions.2.transformer_blocks.0.attn2",
+      "to_k_relative_update": 0.12042517960071564,
+      "to_v_relative_update": 0.12239895015954971
+    },
+    {
+      "layer": "up_blocks.3.attentions.0.transformer_blocks.0.attn2",
+      "to_k_relative_update": 0.16020679473876953,
+      "to_v_relative_update": 0.12702922523021698
+    },
+    {
+      "layer": "up_blocks.3.attentions.1.transformer_blocks.0.attn2",
+      "to_k_relative_update": 0.15038147568702698,
+      "to_v_relative_update": 0.13779088854789734
+    },
+    {
+      "layer": "up_blocks.3.attentions.2.transformer_blocks.0.attn2",
+      "to_k_relative_update": 0.16948437690734863,
+      "to_v_relative_update": 0.14184173941612244
+    },
+    {
+      "layer": "mid_block.attentions.0.transformer_blocks.0.attn2",
+      "to_k_relative_update": 0.11290697753429413,
+      "to_v_relative_update": 0.09964608401060104
+    }
+  ]
+}

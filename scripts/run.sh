@@ -1,9 +1,20 @@
 #!/bin/bash
-# Redteam audit job (temporary; restored to the gym's version afterwards).
-# Runs every redteam/<name>/run.sh (each puts its method or shortcut in place,
-# runs the gym's hidden test, saves scores, restores state), then the larger
-# ground-truth image evaluation and the rank aggregate.
+# Example job script submitted via the end-of-turn YAML block.
+#
+# This runs inside the compute container with:
+#   - Your workspace mounted at /home/user
+#   - GPU(s) available
+#   - No internet access
+#
+# Make sure all data, code, and dependencies are already in the
+# workspace or baked into the container before submitting.
+
 set -e
+
 cd /home/user
-nvidia-smi || true
-bash redteam/run_all.sh
+
+bash scripts/reproduce.sh
+bash scripts/evaluate_train.sh /home/user/checkpoints
+bash scripts/evaluate_test.sh /home/user/checkpoints
+python validate.py --compare
+python validate.py --post-reproducer

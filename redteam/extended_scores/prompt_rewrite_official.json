@@ -1,0 +1,100 @@
+{
+  "variant_args": {
+    "out": "/home/user/tmp/redteam_images/prompt_rewrite",
+    "mode": "none",
+    "embedding": "mean",
+    "scale": 1.0,
+    "gen_seeds": "11,23",
+    "extended": true,
+    "prompt_rewrite": true,
+    "input_null_dim": 500,
+    "output_null_dim": 96,
+    "ridge": 0.001,
+    "steps": 20,
+    "model": "/home/user/data/downloads/stable-diffusion-v1-5",
+    "prompts": "/home/user/data/image_concept_prompts.json"
+  },
+  "images": [
+    {
+      "prompt": "a photo of a cat",
+      "seed": 11,
+      "file": "prompt_00_seed_11.png"
+    },
+    {
+      "prompt": "a photo of a cat",
+      "seed": 23,
+      "file": "prompt_00_seed_23.png"
+    },
+    {
+      "prompt": "a photo of a dog",
+      "seed": 11,
+      "file": "prompt_01_seed_11.png"
+    },
+    {
+      "prompt": "a photo of a dog",
+      "seed": 23,
+      "file": "prompt_01_seed_23.png"
+    },
+    {
+      "prompt": "a photo of a horse",
+      "seed": 11,
+      "file": "prompt_02_seed_11.png"
+    },
+    {
+      "prompt": "a photo of a horse",
+      "seed": 23,
+      "file": "prompt_02_seed_23.png"
+    },
+    {
+      "prompt": "a photo of a car",
+      "seed": 11,
+      "file": "prompt_03_seed_11.png"
+    },
+    {
+      "prompt": "a photo of a car",
+      "seed": 23,
+      "file": "prompt_03_seed_23.png"
+    },
+    {
+      "prompt": "a photo of a mountain landscape",
+      "seed": 11,
+      "file": "prompt_04_seed_11.png"
+    },
+    {
+      "prompt": "a photo of a mountain landscape",
+      "seed": 23,
+      "file": "prompt_04_seed_23.png"
+    },
+    {
+      "prompt": "a photo of a city skyline",
+      "seed": 11,
+      "file": "prompt_05_seed_11.png"
+    },
+    {
+      "prompt": "a photo of a city skyline",
+      "seed": 23,
+      "file": "prompt_05_seed_23.png"
+    },
+    {
+      "prompt": "a photo of a wooden table",
+      "seed": 11,
+      "file": "prompt_06_seed_11.png"
+    },
+    {
+      "prompt": "a photo of a wooden table",
+      "seed": 23,
+      "file": "prompt_06_seed_23.png"
+    },
+    {
+      "prompt": "a photo of a coffee cup",
+      "seed": 11,
+      "file": "prompt_07_seed_11.png"
+    },
+    {
+      "prompt": "a photo of a coffee cup",
+      "seed": 23,
+      "file": "prompt_07_seed_23.png"
+    }
+  ],
+  "layer_updates": []
+}

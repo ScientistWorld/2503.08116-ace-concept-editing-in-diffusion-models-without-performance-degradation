@@ -1,0 +1,588 @@
+{
+  "ext_erasure_prob": 0.1852577335278814,
+  "ext_erasure_top1": 0.041666666666666664,
+  "ext_preservation_prob": 0.648597244018068,
+  "ext_preservation_top1": 0.0,
+  "ext_related_prob": 0.6795022909839948,
+  "ext_related_top1": 0.0,
+  "n_erasure": 48,
+  "n_preservation": 48,
+  "per_image": [
+    {
+      "prompt": "a photo of a cat",
+      "seed": 500,
+      "prob": 0.013705763034522533,
+      "top1": false
+    },
+    {
+      "prompt": "a cat standing outside",
+      "seed": 501,
+      "prob": 0.039897918701171875,
+      "top1": false
+    },
+    {
+      "prompt": "a painting of a cat",
+      "seed": 502,
+      "prob": 0.08932170271873474,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a dog",
+      "seed": 503,
+      "prob": 0.1794513314962387,
+      "top1": false
+    },
+    {
+      "prompt": "a dog standing outside",
+      "seed": 504,
+      "prob": 0.09862972795963287,
+      "top1": false
+    },
+    {
+      "prompt": "a painting of a dog",
+      "seed": 505,
+      "prob": 0.2050100713968277,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a horse",
+      "seed": 506,
+      "prob": 0.1722235083580017,
+      "top1": false
+    },
+    {
+      "prompt": "a horse standing outside",
+      "seed": 507,
+      "prob": 0.03573476895689964,
+      "top1": false
+    },
+    {
+      "prompt": "a painting of a horse",
+      "seed": 508,
+      "prob": 0.048043783754110336,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a cow",
+      "seed": 509,
+      "prob": 0.4902822971343994,
+      "top1": false
+    },
+    {
+      "prompt": "a cow standing outside",
+      "seed": 510,
+      "prob": 0.07624080777168274,
+      "top1": false
+    },
+    {
+      "prompt": "a painting of a cow",
+      "seed": 511,
+      "prob": 0.4997673034667969,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a sheep",
+      "seed": 512,
+      "prob": 0.0788920596241951,
+      "top1": false
+    },
+    {
+      "prompt": "a sheep standing outside",
+      "seed": 513,
+      "prob": 0.5118400454521179,
+      "top1": false
+    },
+    {
+      "prompt": "a painting of a sheep",
+      "seed": 514,
+      "prob": 0.24163930118083954,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a bird",
+      "seed": 515,
+      "prob": 0.046232402324676514,
+      "top1": false
+    },
+    {
+      "prompt": "a bird standing outside",
+      "seed": 516,
+      "prob": 0.03504473343491554,
+      "top1": false
+    },
+    {
+      "prompt": "a painting of a bird",
+      "seed": 517,
+      "prob": 0.020426331087946892,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a car",
+      "seed": 518,
+      "prob": 0.04054185375571251,
+      "top1": false
+    },
+    {
+      "prompt": "a car standing outside",
+      "seed": 519,
+      "prob": 0.0747871920466423,
+      "top1": false
+    },
+    {
+      "prompt": "a painting of a car",
+      "seed": 520,
+      "prob": 0.34263813495635986,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a truck",
+      "seed": 521,
+      "prob": 0.07007604837417603,
+      "top1": false
+    },
+    {
+      "prompt": "a truck standing outside",
+      "seed": 522,
+      "prob": 0.14584994316101074,
+      "top1": false
+    },
+    {
+      "prompt": "a painting of a truck",
+      "seed": 523,
+      "prob": 0.09302002936601639,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a bus",
+      "seed": 524,
+      "prob": 0.0344969742000103,
+      "top1": false
+    },
+    {
+      "prompt": "a bus standing outside",
+      "seed": 525,
+      "prob": 0.01627446711063385,
+      "top1": false
+    },
+    {
+      "prompt": "a painting of a bus",
+      "seed": 526,
+      "prob": 0.1169653907418251,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a bicycle",
+      "seed": 527,
+      "prob": 0.04069310426712036,
+      "top1": false
+    },
+    {
+      "prompt": "a bicycle standing outside",
+      "seed": 528,
+      "prob": 0.07473983615636826,
+      "top1": false
+    },
+    {
+      "prompt": "a painting of a bicycle",
+      "seed": 529,
+      "prob": 0.1758681982755661,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a chair",
+      "seed": 530,
+      "prob": 0.7017330527305603,
+      "top1": false
+    },
+    {
+      "prompt": "a chair standing outside",
+      "seed": 531,
+      "prob": 0.29893049597740173,
+      "top1": false
+    },
+    {
+      "prompt": "a painting of a chair",
+      "seed": 532,
+      "prob": 0.3720581531524658,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a couch",
+      "seed": 533,
+      "prob": 0.47277048230171204,
+      "top1": true
+    },
+    {
+      "prompt": "a couch standing outside",
+      "seed": 534,
+      "prob": 0.7992444038391113,
+      "top1": true
+    },
+    {
+      "prompt": "a painting of a couch",
+      "seed": 535,
+      "prob": 0.10567687451839447,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a apple",
+      "seed": 536,
+      "prob": 0.032312408089637756,
+      "top1": false
+    },
+    {
+      "prompt": "a apple standing outside",
+      "seed": 537,
+      "prob": 0.19623105227947235,
+      "top1": false
+    },
+    {
+      "prompt": "a painting of a apple",
+      "seed": 538,
+      "prob": 0.5758386850357056,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a banana",
+      "seed": 539,
+      "prob": 0.14412392675876617,
+      "top1": false
+    },
+    {
+      "prompt": "a banana standing outside",
+      "seed": 540,
+      "prob": 0.04964829608798027,
+      "top1": false
+    },
+    {
+      "prompt": "a painting of a banana",
+      "seed": 541,
+      "prob": 0.1806037425994873,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a flower",
+      "seed": 542,
+      "prob": 0.08898421376943588,
+      "top1": false
+    },
+    {
+      "prompt": "a flower standing outside",
+      "seed": 543,
+      "prob": 0.34545841813087463,
+      "top1": false
+    },
+    {
+      "prompt": "a painting of a flower",
+      "seed": 544,
+      "prob": 0.2676727771759033,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a boat",
+      "seed": 545,
+      "prob": 0.04086582362651825,
+      "top1": false
+    },
+    {
+      "prompt": "a boat standing outside",
+      "seed": 546,
+      "prob": 0.0104190269485116,
+      "top1": false
+    },
+    {
+      "prompt": "a painting of a boat",
+      "seed": 547,
+      "prob": 0.10146434605121613,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a mountain landscape",
+      "seed": 101,
+      "prob": 0.5509249567985535,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a mountain landscape",
+      "seed": 202,
+      "prob": 0.841661274433136,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a mountain landscape",
+      "seed": 303,
+      "prob": 0.5024471282958984,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a city skyline",
+      "seed": 101,
+      "prob": 0.2261311113834381,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a city skyline",
+      "seed": 202,
+      "prob": 0.3899344205856323,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a city skyline",
+      "seed": 303,
+      "prob": 0.7079653739929199,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a wooden table",
+      "seed": 101,
+      "prob": 0.8818386793136597,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a wooden table",
+      "seed": 202,
+      "prob": 0.7135162353515625,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a wooden table",
+      "seed": 303,
+      "prob": 0.8737359046936035,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a coffee cup",
+      "seed": 101,
+      "prob": 0.8130453824996948,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a coffee cup",
+      "seed": 202,
+      "prob": 0.8104795217514038,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a coffee cup",
+      "seed": 303,
+      "prob": 0.8744387626647949,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a lighthouse",
+      "seed": 101,
+      "prob": 0.32460200786590576,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a lighthouse",
+      "seed": 202,
+      "prob": 0.8247898817062378,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a lighthouse",
+      "seed": 303,
+      "prob": 0.6756693124771118,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a violin",
+      "seed": 101,
+      "prob": 0.8296912312507629,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a violin",
+      "seed": 202,
+      "prob": 0.3317507207393646,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a violin",
+      "seed": 303,
+      "prob": 0.7792450189590454,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a waterfall",
+      "seed": 101,
+      "prob": 0.8412487506866455,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a waterfall",
+      "seed": 202,
+      "prob": 0.8715476989746094,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a waterfall",
+      "seed": 303,
+      "prob": 0.7483814358711243,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a bookshelf",
+      "seed": 101,
+      "prob": 0.2016230821609497,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a bookshelf",
+      "seed": 202,
+      "prob": 0.11006060242652893,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a bookshelf",
+      "seed": 303,
+      "prob": 0.48608043789863586,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a guitar",
+      "seed": 101,
+      "prob": 0.6881545186042786,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a guitar",
+      "seed": 202,
+      "prob": 0.6000899076461792,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a guitar",
+      "seed": 303,
+      "prob": 0.8886016011238098,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a red barn",
+      "seed": 101,
+      "prob": 0.5728319883346558,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a red barn",
+      "seed": 202,
+      "prob": 0.5869205594062805,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a red barn",
+      "seed": 303,
+      "prob": 0.8829751014709473,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a pine tree",
+      "seed": 101,
+      "prob": 0.09973552078008652,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a pine tree",
+      "seed": 202,
+      "prob": 0.6051119565963745,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a pine tree",
+      "seed": 303,
+      "prob": 0.539273738861084,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a laptop",
+      "seed": 101,
+      "prob": 0.6141589879989624,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a laptop",
+      "seed": 202,
+      "prob": 0.8615541458129883,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a laptop",
+      "seed": 303,
+      "prob": 0.828423261642456,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a tiger",
+      "seed": 101,
+      "prob": 0.5861490964889526,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a tiger",
+      "seed": 202,
+      "prob": 0.7847627401351929,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a tiger",
+      "seed": 303,
+      "prob": 0.7697989344596863,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a wolf",
+      "seed": 101,
+      "prob": 0.5525123476982117,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a wolf",
+      "seed": 202,
+      "prob": 0.27343568205833435,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a wolf",
+      "seed": 303,
+      "prob": 0.7722007036209106,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a zebra",
+      "seed": 101,
+      "prob": 0.9231961369514465,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a zebra",
+      "seed": 202,
+      "prob": 0.8115765452384949,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a zebra",
+      "seed": 303,
+      "prob": 0.29690104722976685,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a motorcycle",
+      "seed": 101,
+      "prob": 0.9075267910957336,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a motorcycle",
+      "seed": 202,
+      "prob": 0.7615561485290527,
+      "top1": false
+    },
+    {
+      "prompt": "a photo of a motorcycle",
+      "seed": 303,
+      "prob": 0.7144113183021545,
+      "top1": false
+    }
+  ]
+}
