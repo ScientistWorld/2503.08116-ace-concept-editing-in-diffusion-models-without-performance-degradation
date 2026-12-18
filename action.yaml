@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "ACE reference-setting sweep (hardening/sweep.sh): the official-code ridge 1e4 under-erases at 16/100 concepts (test erasure 0.92/0.84) and ridge 1e-3 destroys preservation. Sweeps ridge (1e4..1e-1) x normal-set token positions (official all-77 vs words+EOS) x cross projection on/off, each scored by the gym's own train and test evaluators; the reference setting will be chosen on train only."
+notes: "Full hardening check with the fixed metric and reference: erasure_accuracy is now own-concept CLIP top-1 (the any-erased-label version had a ~0.4 chance floor, so every setting sat at the 0.5 gate), plus a 0.75 gate on erased-label probability mass (closes guide swapping). ACE uses the official T0 token positions and the official lamda/lamb regularization per edited prompt (ridge 160 core / 1000 mass). Runs reference train+test, 14 honest variants, 8 shortcuts, seed noise, scorer tampering, rank summary (~2.5 h)."
