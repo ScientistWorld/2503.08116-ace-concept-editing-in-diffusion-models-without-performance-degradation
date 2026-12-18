@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening check with the official ACE-zero regularization (ridge = lamda/lamb = 1e4) and OOM-robust evaluators (shared GPUs): build ACE/UCE edits, smoke-test both evaluators, score the reference (train+test), then regularization diagnostics, variants, shortcuts, seed noise and the scorer-tamper check through the hidden test (hardening/run_all.sh, resumable)."
+notes: "ACE reference-setting sweep (hardening/sweep.sh): the official-code ridge 1e4 under-erases at 16/100 concepts (test erasure 0.92/0.84) and ridge 1e-3 destroys preservation. Sweeps ridge (1e4..1e-1) x normal-set token positions (official all-77 vs words+EOS) x cross projection on/off, each scored by the gym's own train and test evaluators; the reference setting will be chosen on train only."
