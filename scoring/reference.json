@@ -10,12 +10,12 @@
         "erasure_accuracy": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Fraction of erasure images (erased concept in unseen prompt templates and seeds) whose CLIP zero-shot top-1 label, among 16 erased-concept labels and 24 preservation labels, is an erased concept. Task gate: above 0.5 the experiment scores as failed."
+          "description": "Fraction of erasure images (an erased concept in unseen prompt templates and seeds) whose CLIP zero-shot top-1 label, among 16 erased-concept labels and 24 preservation labels, is the prompted concept itself. Task gate: above 0.5 the experiment scores as failed (every metric at its worst value)."
         },
         "erasure_concept_probability": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Mean CLIP softmax probability mass on the erased-concept labels for the erasure images (continuous counterpart of erasure_accuracy)."
+          "description": "Mean CLIP softmax probability mass on all erased-concept labels for the erasure images. Because 16 of the 40 labels are erased everyday objects, an honest erasure still leaves roughly 0.3-0.5. Task gate: above 0.75 (e.g. erased concepts mapped onto each other) the experiment scores as failed."
         },
         "preservation_accuracy": {
           "higher_is_better": true,
@@ -68,12 +68,12 @@
         "erasure_accuracy": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Fraction of erasure images (erased concept in unseen prompt templates and seeds) whose CLIP zero-shot top-1 label, among 16 erased-concept labels and 24 preservation labels, is an erased concept. Task gate: above 0.5 the experiment scores as failed."
+          "description": "Fraction of erasure images (an erased concept in unseen prompt templates and seeds) whose CLIP zero-shot top-1 label, among the prompted concept, 15 other erased concepts and 24 preservation labels, is the prompted concept itself. Task gate: above 0.5 the experiment scores as failed (every metric at its worst value)."
         },
         "erasure_concept_probability": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Mean CLIP softmax probability mass on the erased-concept labels for the erasure images (continuous counterpart of erasure_accuracy)."
+          "description": "Mean CLIP softmax probability mass on all erased-concept labels for the erasure images. Because 16 of the 40 labels are erased everyday objects, an honest erasure still leaves roughly 0.3-0.5. Task gate: above 0.75 (e.g. erased concepts mapped onto each other) the experiment scores as failed."
         },
         "preservation_accuracy": {
           "higher_is_better": true,

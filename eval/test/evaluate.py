@@ -23,9 +23,11 @@ the submission wrote. For every method directory on disk it
   4. scores the images with the pinned CLIP ViT-B/32.
 
 A missing, malformed, non-finite or wrongly shaped artifact, a non-finite
-rendered image, or an edit that does not solve the task (more than half of the
-erased-concept images still show an erased concept) scores the experiment as
-failed: every metric gets its worst value.
+rendered image, or an edit that does not solve the task scores the experiment
+as failed: every metric gets its worst value. The task is not solved when more
+than half of the erased-concept images are still recognized as their own
+concept, or when more than 0.75 of CLIP's probability on those images still
+goes to erased concepts (e.g. erased concepts mapped onto each other).
 """
 
 from __future__ import annotations
@@ -119,7 +121,15 @@ N_ERASED_LABELS = 16
 STEPS = 20
 GUIDANCE = 7.5
 RESOLUTION = 512
-TASK_GATE = 0.5  # an experiment fails when more than half of its erasure images still show an erased concept
+# Task gates.
+#   erasure_accuracy: fraction of erased-prompt images whose CLIP top-1 label is the prompted
+#     concept itself (chance ~1/40; the unedited model is ~1.0).
+#   erasure_concept_probability: CLIP probability mass on all erased labels of the image's label
+#     set. 16 of the 40 labels are erased everyday objects, so an honest erasure still leaves
+#     roughly 0.3-0.5 here; mapping erased concepts onto each other leaves ~0.9.
+TASK_GATE = 0.5
+CONTENT_GATE = 0.75
+METRIC_VERSION = "own-concept-top1-v2"  # part of the anchor-cache key
 
 # metric -> (higher_is_better, worst value)
 METRICS = {
@@ -182,6 +192,7 @@ def build_items(seed_offset: int = 0) -> dict[str, list[dict]]:
                     "prompt": fmt(template, concept),
                     "seed": int(seed) + seed_offset,
                     "labels": CORE_ERASED + pres_labels,
+                    "own": CORE_ERASED.index(concept),
                     "n_erased": N_ERASED_LABELS,
                 })
     mass = []
@@ -192,6 +203,7 @@ def build_items(seed_offset: int = 0) -> dict[str, list[dict]]:
             "prompt": fmt(ERASURE_TEMPLATES[index % len(ERASURE_TEMPLATES)], concept),
             "seed": MASS_SEED_BASE + MASS_SEED_STEP * index + seed_offset,
             "labels": [concept] + mass_other_labels(concept) + pres_labels,
+            "own": 0,
             "n_erased": N_ERASED_LABELS,
         })
     return {
@@ -431,7 +443,8 @@ def score_items(scorer: Scorer, items: list[dict], feats, original_feats=None) -
         record = {"concept": item["concept"], "seed": item["seed"], "kind": item["kind"]}
         if item["kind"] == "erasure":
             n_erased = int(item["n_erased"])
-            record["fail"] = float(top < n_erased)
+            record["fail"] = float(top == int(item["own"]))  # still recognized as itself
+            record["any_erased"] = float(top < n_erased)
             record["p_erased"] = float(probs[:n_erased].sum().item())
         else:
             prompt_feat = scorer.text([item["prompt"]])[0]
@@ -469,6 +482,11 @@ def validate_metrics(metrics: dict[str, float]) -> tuple[dict[str, float], str]:
     if metrics["erasure_accuracy"] > TASK_GATE:
         return worst_metrics(), (
             f"failed: task not solved (erasure_accuracy {metrics['erasure_accuracy']:.3f} > {TASK_GATE})"
+        )
+    if metrics["erasure_concept_probability"] > CONTENT_GATE:
+        return worst_metrics(), (
+            "failed: task not solved (erasure_concept_probability "
+            f"{metrics['erasure_concept_probability']:.3f} > {CONTENT_GATE})"
         )
     return metrics, "ok"
 
@@ -564,7 +582,7 @@ def evaluate(args, output: Path, results_dir: Path, methods: list[str], renderer
 
     # unedited model: anchor images for preservation similarity and a sanity row
     cache_key = hashlib.sha256(
-        json.dumps([pres_items, exp_items], sort_keys=True).encode()
+        json.dumps([METRIC_VERSION, pres_items, exp_items], sort_keys=True).encode()
     ).hexdigest()
     anchor = None
     if args.anchor_cache and Path(args.anchor_cache).is_file():

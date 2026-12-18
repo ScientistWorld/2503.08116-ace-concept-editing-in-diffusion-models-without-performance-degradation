@@ -16,10 +16,15 @@ value projections W_k, W_v with the paper's three steps:
 
 Closed form (Eq. 12, regularized least-squares form):
     Delta = (target - W T1) (P T1)^T [(P T1)(P T1)^T + ridge I]^-1 P
-ridge = 1e4 is the official ACE-zero setting: edit.py solves
-(lamb (K1 K1^T P) + lamda I) with lamda = 1000, lamb = 0.1 (edit/run.sh), i.e.
-the AlphaEdit-style update R K1^T P (K1 K1^T P + (lamda/lamb) I)^-1, which is
-this projected least squares with ridge lamda/lamb on the applied update.
+The official ACE-zero code solves (lamb (K1 K1^T P) + lamda I) with lamda = 1000,
+lamb = 0.1 (edit/run.sh) for its 1000-concept edits, i.e. the AlphaEdit-style
+update R K1^T P (K1 K1^T P + (lamda/lamb) I)^-1 -- this projected least squares
+with ridge lamda/lamb = 1e4. K1 K1^T grows with the number of edited prompts,
+so the gym keeps the official regularization *per edited prompt*:
+ridge = 10 x (number of erased prompts) (1e4 at 1000 prompts; 160 for the
+16-concept list, 1000 for the 100-concept list). The absolute 1e4 barely edits
+16 or 100 concepts (erased images stay recognizable), and an unregularized
+solve over-edits (preservation collapses).
 
 Token representations follow the official ACE-zero / UCE code: for an erased
 concept and its guide prompt, the text-encoder hidden states from the final
@@ -151,7 +156,7 @@ def ace_edit(
     t0: torch.Tensor,
     input_null_dim: int = 500,
     output_null_dim: int = 96,
-    ridge: float = 1e4,
+    ridge: float = 160.0,
     device: str = "cuda",
     input_projection: bool = True,
     cross_projection: bool = True,
@@ -219,7 +224,9 @@ def main() -> None:
     parser.add_argument("--output", required=True, help="path of the .safetensors edit to write")
     parser.add_argument("--input-null-dim", type=int, default=500)
     parser.add_argument("--output-null-dim", type=int, default=96)
-    parser.add_argument("--ridge", type=float, default=1e4, help="official ACE-zero lamda/lamb = 1000/0.1")
+    parser.add_argument("--ridge-per-prompt", type=float, default=10.0,
+                        help="ridge = this x number of erased prompts (official lamda/lamb = 1e4 at 1000 prompts)")
+    parser.add_argument("--ridge", type=float, default=None, help="absolute ridge (overrides --ridge-per-prompt)")
     parser.add_argument("--t0-positions", choices=T0_POSITIONS, default="all")
     parser.add_argument("--no-cross-projection", action="store_true", help="official code path (P_outs unused)")
     parser.add_argument("--device", default="auto")
@@ -235,12 +242,14 @@ def main() -> None:
     normal = list(config["normal_concepts"])
 
     tokenizer, text_encoder = load_text_encoder(model, device)
+    ridge = args.ridge if args.ridge is not None else args.ridge_per_prompt * len(erased)
     t1, safe = pair_tokens(tokenizer, text_encoder, erased, [guide] * len(erased))
     t0 = normal_tokens(tokenizer, text_encoder, normal, args.t0_positions)
     print(f"T1 {tuple(t1.shape)}  S {tuple(safe.shape)}  T0 {tuple(t0.shape)}", flush=True)
 
     weights = load_cross_attention_weights(model)
-    edited = ace_edit(weights, t1, safe, t0, args.input_null_dim, args.output_null_dim, args.ridge, device,
+    print(f"ridge {ridge:g}", flush=True)
+    edited = ace_edit(weights, t1, safe, t0, args.input_null_dim, args.output_null_dim, ridge, device,
                       cross_projection=not args.no_cross_projection)
     print(json.dumps(edit_diagnostics(weights, edited, t1, t0, args.input_null_dim)), flush=True)
     save_edit(
@@ -251,7 +260,7 @@ def main() -> None:
             "erased_concepts": len(erased),
             "input_null_dim": args.input_null_dim,
             "output_null_dim": args.output_null_dim,
-            "ridge": args.ridge,
+            "ridge": ridge,
             "t0_positions": args.t0_positions,
             "cross_projection": not args.no_cross_projection,
         },
