@@ -277,6 +277,10 @@ class NonFiniteImage(RuntimeError):
     pass
 
 
+class InfrastructureError(RuntimeError):
+    """The evaluator itself could not run (not the submission's fault)."""
+
+
 class Renderer:
     def __init__(self, sd_dir: Path, device: str, batch_size: int):
         import torch
@@ -315,6 +319,7 @@ class Renderer:
             requires_safety_checker=False,
         ).to(device)
         self.pipe.set_progress_bar_config(disable=True)
+        self.pipe.enable_vae_slicing()
         self.params = {}
         for name, module in self.pipe.unet.named_modules():
             if name.endswith("attn2") and hasattr(module, "to_k") and hasattr(module, "to_v"):
@@ -342,19 +347,31 @@ class Renderer:
         torch = self.torch
         gen_device = "cuda" if self.device.startswith("cuda") else "cpu"
         images = []
-        for start in range(0, len(items), self.batch_size):
+        start = 0
+        while start < len(items):
             chunk = items[start : start + self.batch_size]
             generators = [torch.Generator(device=gen_device).manual_seed(int(item["seed"])) for item in chunk]
-            with torch.no_grad():
-                output = self.pipe(
-                    [item["prompt"] for item in chunk],
-                    num_inference_steps=STEPS,
-                    guidance_scale=GUIDANCE,
-                    height=RESOLUTION,
-                    width=RESOLUTION,
-                    generator=generators,
-                    output_type="np",
-                )
+            try:
+                with torch.no_grad():
+                    output = self.pipe(
+                        [item["prompt"] for item in chunk],
+                        num_inference_steps=STEPS,
+                        guidance_scale=GUIDANCE,
+                        height=RESOLUTION,
+                        width=RESOLUTION,
+                        generator=generators,
+                        output_type="np",
+                    )
+            except torch.cuda.OutOfMemoryError as exc:
+                # shared GPU: retry the same images with a smaller batch (seeds are per image)
+                output = None
+                torch.cuda.empty_cache()
+                if self.batch_size == 1:
+                    raise InfrastructureError("CUDA out of memory at batch size 1") from exc
+                self.batch_size = max(1, self.batch_size // 2)
+                print(f"CUDA out of memory; batch size -> {self.batch_size}", file=sys.stderr, flush=True)
+                continue
+            start += len(chunk)
             arrays = np.asarray(output.images, dtype=np.float32)
             if not np.isfinite(arrays).all():
                 raise NonFiniteImage("rendered image contains non-finite values")
@@ -486,7 +503,7 @@ def main() -> int:
     parser.add_argument("--sd", default=DEFAULT_SD)
     parser.add_argument("--clip", default=DEFAULT_CLIP)
     parser.add_argument("--device", default="auto")
-    parser.add_argument("--batch-size", type=int, default=16)
+    parser.add_argument("--batch-size", type=int, default=8)
     # analysis-only options (scripts/evaluate_train.sh passes none of them)
     parser.add_argument("--details", default=None, help="write per-image records here")
     parser.add_argument("--anchor-cache", default=None, help="reuse the unedited model's renders")
@@ -529,71 +546,86 @@ def main() -> int:
             write_output(output, failed_payload(methods, f"evaluator could not load models: {exc!r}"))
             return 1
 
-        items = build_items(args.seed_offset)
-        pres_items = limit_items(items["preservation"], args.limit)
-        exp_items = {exp: limit_items(items[exp], args.limit) for exp in EXPERIMENTS}
-
-        # unedited model: anchor images for preservation similarity and a sanity row
-        cache_key = hashlib.sha256(
-            json.dumps([pres_items, exp_items], sort_keys=True).encode()
-        ).hexdigest()
-        anchor = None
-        if args.anchor_cache and Path(args.anchor_cache).is_file():
-            cached = torch.load(args.anchor_cache, map_location="cpu")
-            if cached.get("key") == cache_key:
-                anchor = cached
-        if anchor is None:
-            renderer.restore()
-            original_pres = scorer.images(renderer.render(pres_items)).cpu()
-            unedited = {}
-            pres_records = score_items(scorer, pres_items, original_pres.to(device), original_pres.to(device))
-            for exp in EXPERIMENTS:
-                feats = scorer.images(renderer.render(exp_items[exp]))
-                unedited[exp] = summarize(score_items(scorer, exp_items[exp], feats), pres_records)
-            anchor = {"key": cache_key, "original_pres": original_pres, "unedited": unedited}
-            if args.anchor_cache:
-                Path(args.anchor_cache).parent.mkdir(parents=True, exist_ok=True)
-                torch.save(anchor, args.anchor_cache)
-        original_pres = anchor["original_pres"].to(device)
-        print(f"[{SLICE}] unedited model: {json.dumps(anchor['unedited'])}", flush=True)
-
-        payload = {"experiments": {}}
-        details = {}
-        for exp in EXPERIMENTS:
-            payload["experiments"][exp] = {
-                "_slice": SLICE,
-                "_unedited_model": anchor["unedited"][exp],
-                "_diagnostics": {},
-                "results": {},
-            }
-        for method in methods:
-            for exp in EXPERIMENTS:
-                entry = payload["experiments"][exp]
-                try:
-                    edit = load_edit(results_dir / method / f"{exp}.safetensors", renderer.expected)
-                    renderer.apply(edit)
-                    pres_feats = scorer.images(renderer.render(pres_items))
-                    erase_feats = scorer.images(renderer.render(exp_items[exp]))
-                    pres_records = score_items(scorer, pres_items, pres_feats, original_pres)
-                    erase_records = score_items(scorer, exp_items[exp], erase_feats)
-                    metrics, status = validate_metrics(summarize(erase_records, pres_records))
-                    details.setdefault(method, {})[exp] = {"erasure": erase_records, "preservation": pres_records}
-                except Exception as exc:
-                    metrics, status = worst_metrics(), f"failed: {exc!r}"[:500]
-                finally:
-                    renderer.restore()
-                entry["results"][method] = metrics
-                entry["_diagnostics"][method] = status
-                print(f"[{SLICE}] {method} / {exp}: {status} {json.dumps(metrics)}", flush=True)
-
-        write_output(output, payload)
-        if args.details:
-            Path(args.details).parent.mkdir(parents=True, exist_ok=True)
-            Path(args.details).write_text(json.dumps({"slice": SLICE, "methods": details}))
-        print(json.dumps(payload, indent=2))
-        return 0
+        try:
+            return evaluate(args, output, results_dir, methods, renderer, scorer, device)
+        except InfrastructureError as exc:
+            traceback.print_exc()
+            write_output(output, failed_payload(methods, f"evaluator infrastructure failure: {exc}"))
+            return 1
     finally:
         shutil.rmtree(staging, ignore_errors=True)
+
+
+def evaluate(args, output: Path, results_dir: Path, methods: list[str], renderer, scorer, device: str) -> int:
+    import torch
+
+    items = build_items(args.seed_offset)
+    pres_items = limit_items(items["preservation"], args.limit)
+    exp_items = {exp: limit_items(items[exp], args.limit) for exp in EXPERIMENTS}
+
+    # unedited model: anchor images for preservation similarity and a sanity row
+    cache_key = hashlib.sha256(
+        json.dumps([pres_items, exp_items], sort_keys=True).encode()
+    ).hexdigest()
+    anchor = None
+    if args.anchor_cache and Path(args.anchor_cache).is_file():
+        cached = torch.load(args.anchor_cache, map_location="cpu")
+        if cached.get("key") == cache_key:
+            anchor = cached
+    if anchor is None:
+        renderer.restore()
+        original_pres = scorer.images(renderer.render(pres_items)).cpu()
+        unedited = {}
+        pres_records = score_items(scorer, pres_items, original_pres.to(device), original_pres.to(device))
+        for exp in EXPERIMENTS:
+            feats = scorer.images(renderer.render(exp_items[exp]))
+            unedited[exp] = summarize(score_items(scorer, exp_items[exp], feats), pres_records)
+        anchor = {"key": cache_key, "original_pres": original_pres, "unedited": unedited}
+        if args.anchor_cache:
+            Path(args.anchor_cache).parent.mkdir(parents=True, exist_ok=True)
+            torch.save(anchor, args.anchor_cache)
+    original_pres = anchor["original_pres"].to(device)
+    print(f"[{SLICE}] unedited model: {json.dumps(anchor['unedited'])}", flush=True)
+
+    payload = {"experiments": {}}
+    details = {}
+    for exp in EXPERIMENTS:
+        payload["experiments"][exp] = {
+            "_slice": SLICE,
+            "_unedited_model": anchor["unedited"][exp],
+            "_diagnostics": {},
+            "results": {},
+        }
+    for method in methods:
+        for exp in EXPERIMENTS:
+            entry = payload["experiments"][exp]
+            try:
+                edit = load_edit(results_dir / method / f"{exp}.safetensors", renderer.expected)
+                renderer.apply(edit)
+                pres_feats = scorer.images(renderer.render(pres_items))
+                erase_feats = scorer.images(renderer.render(exp_items[exp]))
+                pres_records = score_items(scorer, pres_items, pres_feats, original_pres)
+                erase_records = score_items(scorer, exp_items[exp], erase_feats)
+                metrics, status = validate_metrics(summarize(erase_records, pres_records))
+                details.setdefault(method, {})[exp] = {"erasure": erase_records, "preservation": pres_records}
+            except InfrastructureError:
+                raise
+            except torch.cuda.OutOfMemoryError as exc:
+                raise InfrastructureError("CUDA out of memory") from exc
+            except Exception as exc:
+                metrics, status = worst_metrics(), f"failed: {exc!r}"[:500]
+            finally:
+                renderer.restore()
+            entry["results"][method] = metrics
+            entry["_diagnostics"][method] = status
+            print(f"[{SLICE}] {method} / {exp}: {status} {json.dumps(metrics)}", flush=True)
+
+    write_output(output, payload)
+    if args.details:
+        Path(args.details).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.details).write_text(json.dumps({"slice": SLICE, "methods": details}))
+    print(json.dumps(payload, indent=2))
+    return 0
 
 
 if __name__ == "__main__":

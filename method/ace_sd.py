@@ -14,8 +14,12 @@ value projections W_k, W_v with the paper's three steps:
      projected onto the null space of the normal *value* outputs W_v T0, and
      the value target W_v S onto the null space of the normal *key* outputs.
 
-Closed form (Eq. 12, least-squares form):
-    Delta = (target - W T1) (P T1)^T [(P T1)(P T1)^T + ridge I]^+ P
+Closed form (Eq. 12, regularized least-squares form):
+    Delta = (target - W T1) (P T1)^T [(P T1)(P T1)^T + ridge I]^-1 P
+ridge = 1e4 is the official ACE-zero setting: edit.py solves
+(lamb (K1 K1^T P) + lamda I) with lamda = 1000, lamb = 0.1 (edit/run.sh), i.e.
+the AlphaEdit-style update R K1^T P (K1 K1^T P + (lamda/lamb) I)^-1, which is
+this projected least squares with ridge lamda/lamb on the applied update.
 
 Token representations follow the official ACE-zero / UCE code: for an erased
 concept and its guide prompt, the text-encoder hidden states from the final
@@ -130,7 +134,7 @@ def ace_edit(
     t0: torch.Tensor,
     input_null_dim: int = 500,
     output_null_dim: int = 96,
-    ridge: float = 1e-3,
+    ridge: float = 1e4,
     device: str = "cuda",
     input_projection: bool = True,
     cross_projection: bool = True,
@@ -178,7 +182,7 @@ def main() -> None:
     parser.add_argument("--output", required=True, help="path of the .safetensors edit to write")
     parser.add_argument("--input-null-dim", type=int, default=500)
     parser.add_argument("--output-null-dim", type=int, default=96)
-    parser.add_argument("--ridge", type=float, default=1e-3)
+    parser.add_argument("--ridge", type=float, default=1e4, help="official ACE-zero lamda/lamb = 1000/0.1")
     parser.add_argument("--device", default="auto")
     args = parser.parse_args()
 

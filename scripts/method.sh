@@ -18,11 +18,11 @@ python method/ace_sd.py \
   --output results/edits/ace/sd15_object_erasure_image_core.safetensors \
   --input-null-dim 500 \
   --output-null-dim 96 \
-  --ridge 1e-3
+  --ridge 1e4
 
 python method/ace_sd.py \
   --config data/concepts_mass.json \
   --output results/edits/ace/sd15_mass_object_erasure.safetensors \
   --input-null-dim 500 \
   --output-null-dim 96 \
-  --ridge 1e-3
+  --ridge 1e4
