@@ -1,5 +1,5 @@
 {
-  "_note": "Scored experiments are the two image-level erasure experiments on Stable Diffusion v1.5. Their 'results' are this gym's reference runs (hidden test), not paper numbers: the paper's settings (SD v1.4/2.1, 1000 unsafe/copyright concepts, I2P/COCO/CI, LPIPS/FID, ResNet-50 retention) are not on this scale. The paper's reported numbers are kept unchanged under _paper_reported_results.",
+  "_note": "Scored experiments are the two image-level erasure experiments on Stable Diffusion v1.5. Their 'results' are this gym's reference runs (hidden test), not paper numbers: the paper's settings (SD v1.4/2.1, 1000 unsafe/copyright concepts, I2P/COCO/CI, LPIPS/FID, ResNet-50 retention) are not on this scale. The paper's reported numbers are kept unchanged under _paper_reported_results. Reference results are the hidden-test scores of scripts/method.sh (ACE: official token positions, null dim 500, cross projection, ridge = official lamda/lamb per edited prompt) and scripts/baseline.sh (official UCE), rendered and scored by eval/test/evaluate.py (job 78b16035-572). _unedited_model_test is the unedited SD v1.5 on the same images (sanity row, not a method).",
   "experiments": {
     "sd15_object_erasure_image_core": {
       "description": "Erase 16 everyday object concepts from SD v1.5 by editing the cross-attention key/value projections; score erasure on unseen prompts and preservation of related, held-out and listed concepts.",
@@ -41,22 +41,30 @@
       "results": {
         "ace": {
           "type": "proposed",
-          "erasure_accuracy": 0.1,
-          "erasure_concept_probability": 0.1,
-          "preservation_accuracy": 0.9,
-          "related_accuracy": 0.9,
-          "preservation_clip_score": 30.0,
-          "preservation_original_similarity": 0.9
+          "erasure_accuracy": 0.0729,
+          "erasure_concept_probability": 0.4172,
+          "preservation_accuracy": 0.9688,
+          "related_accuracy": 0.9062,
+          "preservation_clip_score": 30.3024,
+          "preservation_original_similarity": 0.903
         },
         "uce": {
           "type": "baseline",
-          "erasure_accuracy": 0.1,
-          "erasure_concept_probability": 0.1,
-          "preservation_accuracy": 0.9,
-          "related_accuracy": 0.9,
-          "preservation_clip_score": 30.0,
-          "preservation_original_similarity": 0.9
+          "erasure_accuracy": 0.0312,
+          "erasure_concept_probability": 0.462,
+          "preservation_accuracy": 0.5625,
+          "related_accuracy": 0.2188,
+          "preservation_clip_score": 27.2712,
+          "preservation_original_similarity": 0.731
         }
+      },
+      "_unedited_model_test": {
+        "erasure_accuracy": 0.9896,
+        "erasure_concept_probability": 0.975,
+        "preservation_accuracy": 1.0,
+        "related_accuracy": 1.0,
+        "preservation_clip_score": 30.6637,
+        "preservation_original_similarity": 1.0
       }
     },
     "sd15_mass_object_erasure": {
@@ -99,22 +107,30 @@
       "results": {
         "ace": {
           "type": "proposed",
-          "erasure_accuracy": 0.1,
-          "erasure_concept_probability": 0.1,
-          "preservation_accuracy": 0.9,
-          "related_accuracy": 0.9,
-          "preservation_clip_score": 30.0,
-          "preservation_original_similarity": 0.9
+          "erasure_accuracy": 0.06,
+          "erasure_concept_probability": 0.4306,
+          "preservation_accuracy": 0.5833,
+          "related_accuracy": 0.3125,
+          "preservation_clip_score": 26.8671,
+          "preservation_original_similarity": 0.7438
         },
         "uce": {
           "type": "baseline",
-          "erasure_accuracy": 0.1,
-          "erasure_concept_probability": 0.1,
-          "preservation_accuracy": 0.9,
-          "related_accuracy": 0.9,
-          "preservation_clip_score": 30.0,
-          "preservation_original_similarity": 0.9
+          "erasure_accuracy": 0.03,
+          "erasure_concept_probability": 0.5066,
+          "preservation_accuracy": 0.0729,
+          "related_accuracy": 0.0,
+          "preservation_clip_score": 23.0551,
+          "preservation_original_similarity": 0.6076
         }
+      },
+      "_unedited_model_test": {
+        "erasure_accuracy": 0.99,
+        "erasure_concept_probability": 0.9841,
+        "preservation_accuracy": 1.0,
+        "related_accuracy": 1.0,
+        "preservation_clip_score": 30.6637,
+        "preservation_original_similarity": 1.0
       }
     }
   },

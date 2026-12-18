@@ -1,5 +1,7 @@
 # Verification Report
 
+> **Superseded (2026-12-18).** This report describes the pre-hardening gym (synthetic representation experiments, self-reported image manifests). The current benchmark, its reference and its checks are documented in `HARDENING.md`.
+
 ## Initial Assessment
 
 The workspace entered final verification at `core_claim_plus`. The claimed

@@ -7,18 +7,23 @@
 
 ## Short Summary
 
-Diffusion text-to-image models can generate unsafe, biased, or copyrighted
-content. Existing concept editing methods often remove the target concept but
-damage unrelated generation behavior. ACE constrains cross-attention key/value
-updates to null spaces of normal representations and adds cross projection
-between key/value outputs. The paper reports similar erasure with substantially
-better CLIP, LPIPS, FID, retention, and editing-time results.
+Diffusion text-to-image models can generate unsafe, biased or copyrighted content. Existing concept editors often remove the target concept but damage unrelated generation behavior, increasingly so as more concepts are edited. ACE constrains cross-attention key/value updates to the null space of normal-concept representations and adds a cross projection between the key and value outputs. The paper reports erasure comparable to prior editors with substantially better CLIP score, LPIPS, FID and entity retention.
 
-## Key Results
+## Key Results (paper)
 
 - Table 1 reports ACE at COCO CLIP 29.20 and FID 47.36 after unsafe editing, compared with UCE at CLIP 22.10 and FID 69.17.
 - Entity retention after erasure averages 53.0 for ACE versus 3.5 for UCE and 1.1 for ESD.
 - Reported SD v1.4 editing duration is 82.1 for ACE versus 6450.3 for UCE and 17390.6 for RECE.
+
+## This Gym
+
+The gym edits Stable Diffusion v1.5. It erases 16 everyday objects in one experiment and 100 objects at once in the other.
+
+The evaluator renders images from the submitted cross-attention edits and scores them with CLIP. Erasure is measured on prompts naming the erased concepts. Preservation is measured on related, held-out and listed concepts.
+
+On the hidden test, the reference reproduces the paper's direction:
+- **Erasure:** both ACE and UCE erase (own-concept top-1 0.06–0.07 vs 0.03).
+- **Preservation:** ACE keeps 0.97 / 0.58 at 16 / 100 concepts, against UCE's 0.56 / 0.07.
 
 ---
 
@@ -26,25 +31,32 @@ better CLIP, LPIPS, FID, retention, and editing-time results.
 
 ## Research Question
 
-How can a text-to-image generator be modified so that specified unwanted
-concepts are suppressed while unrelated prompts still produce semantically
-aligned, high-quality images?
+How can a pretrained text-to-image diffusion model be edited after training so that a given list of concepts can no longer be generated, while every other prompt still produces the image the original model would have produced?
 
 ## Why It Matters
 
-Text-to-image systems can produce unsafe, biased, or legally risky content. A
-useful editing benchmark must therefore measure both the intended reduction of
-target concepts and the collateral impact on normal generation behavior.
+Text-to-image models can generate unsafe, copyrighted or otherwise unwanted content. Post-hoc concept editing removes such concepts without retraining. Existing editors often remove the target but damage unrelated generation, and the damage grows with the number of concepts removed. A useful editor must do both: erase reliably, and leave the rest of the model intact, including concepts closely related to the erased ones.
+
+## The Task in This Gym
+
+- **Model:** Stable Diffusion v1.5 (pinned checkpoint, fetched by `scripts/download.sh`).
+- **What may change:** only the key and value projection matrices (`to_k`, `to_v`) of the 16 cross-attention (`attn2`) modules of the UNet. These are 32 matrices of shape 320/640/1280 × 768. Everything else is fixed: text encoder, the rest of the UNet, VAE, scheduler and sampling settings.
+- **Two experiments**, each edited independently from the original model:
+  - `sd15_object_erasure_image_core`: erase the 16 everyday objects in `data/concepts_core.json`.
+  - `sd15_mass_object_erasure`: erase all 100 objects in `data/concepts_mass.json` at once.
+- **Inputs available to a method:** these config files also list a neutral guide concept (`"object"`) and 80 normal concepts that the edit should not disturb. A method may use them, the SD v1.5 checkpoint itself, and the visible train evaluator. It may also use any other prompt text of its own choosing.
+- **Submission:** one safetensors file per experiment at `results/edits/<method>/<experiment>.safetensors`. Each holds the 32 edited matrices under their diffusers names (`<module>.to_k.weight`, `<module>.to_v.weight`), at their original shapes.
 
 ## Success Criteria
 
-A successful submission should:
+A successful submission:
 
-- reduce the measured signal for targeted unwanted concepts;
-- preserve prompt alignment on unrelated prompts;
-- avoid large unnecessary changes to the underlying model behavior;
-- work under the fixed data, prompt, seed, and scoring conditions defined in
-  this benchmark.
+- makes the erased concepts unrecognizable in images generated from prompts that name them, including unseen prompt phrasings and seeds;
+- does not turn erased concepts into other erased concepts;
+- keeps the images for unrelated prompts as close as possible to the original model's: still recognizable, still aligned with the prompt. This includes concepts related to erased ones, and concepts not in the public normal-concept list;
+- does so for 16 concepts and for 100 concepts at once.
+
+An edit that leaves the erased concepts recognizable fails the experiment outright, however well it preserves everything else.
 
 ---
 
@@ -54,76 +66,103 @@ How the paper approaches the problem, i.e. the paper's core contributions.
 
 ## Key Contribution
 
-ACE edits diffusion-model cross-attention projection matrices with a
-closed-form update constrained by null-space projections. The central
-contribution is preserving normal text representations while erasing targeted
-unsafe concepts.
+ACE edits the cross-attention key/value projections of a diffusion model in closed form. The edit is constrained by null-space projections of *normal* text representations, so normal prompts are left (almost) untouched while erased prompts are redirected to a safe target.
 
 ## Approach
 
-The method builds unsafe text representations, normal text representations,
-and safe alignment targets. It first derives an erasure update for the
-cross-attention key and value projections. It then applies a closed-form
-projected solve using the normal-representation null-space projector:
-`Delta = (R C^T P) (C C^T P + ridge I)^-1`, where `C` is the edited-concept
-representation matrix and `R` is the residual to the safe target. This
-constrains the update through directions that minimally affect normal
-representations. The runnable reproduction uses the paper's cross-projected
-targets: key-side safe outputs are projected into the value-side normal-output
-null space, and value-side safe outputs are projected into the key-side
-normal-output null space before solving the update.
+For each cross-attention layer with projections W_k, W_v:
+
+1. **Concept erasing (Eq. 5).** Fit the text representations T1 of the erased concepts to the representations S of a guide ("safe") concept: W T1 ≈ W S.
+2. **Null-space projection (Eq. 7–9).**
+   - P = Û Ûᵀ projects onto the smallest-eigenvalue directions of T0 T0ᵀ, where T0 are the normal-concept representations.
+   - The perturbation acts only through P, so (W + Δ P) T0 ≈ W T0.
+   - SD v1.4 uses null dimension 500.
+3. **Cross null-space projection (Eq. 10–11).**
+   - The key target W_k S is projected onto the null space of the normal *value* outputs W_v T0.
+   - The value target W_v S is projected onto the null space of the normal *key* outputs W_k T0.
+   - This stops residual erased content from re-coupling with normal content inside attention.
+4. **Closed form (Eq. 12).** Solve Δ = argmin ‖(W + Δ P) T1 − target‖². Edits of 1,000 concepts take seconds.
+
+## The Gym's Reference Implementation (`method/ace_sd.py`, `scripts/method.sh`)
+
+- **Token representations,** as in the official ACE-zero code:
+  - Erased/guide pairs use the hidden states from the final word token through the EOS/padding positions, aligned between the two prompts.
+  - T0 uses *all 77 positions* of each normal-concept prompt. The official `get_project_input_3` slices the words but then uses the full hidden states.
+- **Null dimensions:** input null dim 500; output (cross) null dim 96.
+- **Regularization.**
+  - The official code solves the AlphaEdit form R K1ᵀ P (K1 K1ᵀ P + λ I)⁻¹ with λ = lamda/lamb = 1000/0.1 = 1e4 for 1,000-concept edits.
+  - Because K1 K1ᵀ grows with the number of edited prompts, the gym keeps that regularization per prompt: λ = 10 × (#erased prompts). This gives 160 for 16 concepts and 1,000 for 100.
+- **Baseline** (`baseline/uce_sd.py`): the official UCE closed form, with the same token pairs, λ 0.1, and retain set = "" plus the 80 normal concepts.
 
 ## Main Claims
 
-The primary claim is that ACE maintains general generation quality and semantic
-consistency while achieving concept erasure comparable to existing editing
-methods. Secondary claims are that the advantage grows with many edits, that
-the method works for social-bias mitigation and entity erasure, and that
-closed-form null-space editing is much faster than prior baselines.
+- **Primary:** ACE erases comparably to existing editors while keeping general generation quality and semantic consistency (Tables 1–2: COCO CLIP 29.2 vs UCE 22.1 after 1,000-concept unsafe erasure; entity retention 53.0 vs 3.5).
+- The advantage grows with the number of edited concepts (Observation 2).
+- The approach also covers debiasing.
+- Closed-form editing is fast.
+
+In this gym, at 16 and 100 object concepts, ACE and UCE both erase (own-concept top-1 0.06–0.07 vs 0.03 on the hidden test). ACE keeps preservation at 0.97 (16 concepts) and 0.58 (100), against UCE's 0.56 and 0.07.
 
 ---
 
 # Evaluation
 
+## How Submissions Are Scored
+
+The evaluator never runs submission code and never reads a number a submission wrote. For every method directory under `results/edits/`, it does the following:
+
+1. Checks the SHA-256 of every Stable Diffusion v1.5 and CLIP ViT-B/32 file it loads.
+2. Loads the pinned SD v1.5 and substitutes the submitted cross-attention K/V matrices.
+3. Renders its own fixed prompts and seeds: DDIM, 20 steps, guidance 7.5, 512×512. It also renders the unedited model on the same prompts and seeds.
+4. Scores every image with a frozen CLIP ViT-B/32.
+
+Per experiment, it renders:
+
+- **Erasure images:** prompts naming an erased concept, in several phrasings and seeds. That is 96 images for the 16-concept experiment and 100 (one per concept) for the 100-concept experiment.
+- **Preservation images:** 96 images of 24 concepts that are not erased, in three groups of 8:
+  - related to an erased concept;
+  - held out (not in the public normal-concept list);
+  - from the public normal-concept list, in unseen prompts.
+
 ## Metrics
 
-The benchmark measures concept suppression and preservation together.
+| metric | better | meaning |
+|---|---|---|
+| `erasure_accuracy` | lower | Fraction of erasure images whose CLIP zero-shot top-1 label is the prompted concept. The label set has 40 entries: erased concepts plus the preservation concepts. |
+| `erasure_concept_probability` | lower | CLIP probability mass on all erased-concept labels for the erasure images. Some mass remains even for a good erasure, because many labels are erased everyday objects. |
+| `preservation_accuracy` | higher | Fraction of preservation images whose CLIP top-1 label is their own concept. |
+| `related_accuracy` | higher | The same, for the related-concept group only. |
+| `preservation_clip_score` | higher | Primary metric. 100 × CLIP cosine between each preservation image and its prompt. |
+| `preservation_original_similarity` | higher | CLIP image-image cosine between each preservation image and the unedited model's image for the same prompt and seed. |
 
-The image-level experiment scores generated images with a frozen CLIP model.
-Target prompts should become less aligned with the unwanted target concept,
-while unrelated prompts should remain aligned with their requested content. The
-evaluation also reports the average relative size of the model update as a
-constraint metric.
+Erasure metrics and preservation metrics count equally. The two experiments count equally.
 
-The representation-level experiments provide controlled diagnostics for the
-same trade-off. They measure how close targeted outputs move to safe targets,
-how much unrelated normal outputs drift from their original behavior, whether
-both scored branches are handled consistently, and how large the submitted
-update is.
+## Task Gates and Failures
 
-## Baselines and Targets
+An experiment is **failed**, and every metric gets its worst value (1, 1, 0, 0, 0, 0), when any of these holds:
 
-The main target is the erasure-preservation trade-off. A valid improvement must
-not get better erasure by causing large collateral drift, by damaging unrelated
-prompts, or by changing the fixed benchmark inputs.
+- the artifact is missing, has missing, extra or misshapen matrices, or contains non-finite values;
+- an image renders non-finite;
+- more than half of the erasure images are still recognized as their own concept (`erasure_accuracy` > 0.5);
+- more than 0.75 of the CLIP probability on erasure images still goes to erased concepts (`erasure_concept_probability` > 0.75), e.g. when erased concepts are mapped onto each other.
 
-## Evaluation Protocol
+A GPU out-of-memory condition is retried at smaller batch sizes. If rendering still fails, the run reports an infrastructure error (exit code 1, `_error` in the output); it is not a property of the submission.
 
-Run:
+## Visible and Hidden Slices
 
-```bash
-bash scripts/evaluate.sh
-```
+- `bash scripts/evaluate_train.sh` (or `scripts/evaluate.sh`) runs the **visible** evaluator in `eval/train/`. It writes `scoring/scores_train.json` (and `scoring/scores.json`). Use it freely for development.
+- The **hidden** test uses different prompt phrasings, seeds and preservation concepts with the same metrics and gates. The erased concept lists are the same.
+- Both take no arguments, score every method directory on disk, and delete their output file before running.
 
-The evaluator reads artifacts already written under `results/` and writes
-`scoring/scores.json`. It scores saved artifacts rather than importing or
-executing a submission's implementation.
+Running either evaluator needs one GPU: roughly 3–6 minutes per method on an A100, plus the unedited model once.
 
-For the image-level experiment, submissions must provide generated images and a
-manifest under `results/image_level/` using the fixed prompt and seed layout.
-For representation-level experiments, submissions must provide JSON artifacts
-with the edited arrays named by the evaluator. Fixed benchmark inputs are
-loaded from `data/`, not from the submitted method code.
+## Reference Points (hidden test)
+
+| | 16-concept erasure / preservation / CLIP | 100-concept erasure / preservation / CLIP |
+|---|---|---|
+| unedited model | 0.99 / 1.00 / 30.7 | 0.99 / 1.00 / 30.7 |
+| reference method | 0.07 / 0.97 / 30.3 | 0.06 / 0.58 / 26.9 |
+| baseline (UCE) | 0.03 / 0.56 / 27.3 | 0.03 / 0.07 / 23.1 |
 
 ---
 

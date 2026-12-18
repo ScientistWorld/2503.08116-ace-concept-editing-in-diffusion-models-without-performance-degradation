@@ -1,114 +1,51 @@
 # Evaluation Targets
 
-Run all targets with:
+Reproduce the reference end to end (one GPU, about 20 minutes):
 
 ```bash
 bash scripts/reproduce.sh
 ```
 
-The command regenerates method and baseline artifacts, runs `scripts/evaluate.sh`,
-and writes `scoring/scores.json`.
+This builds the baseline (`scripts/baseline.sh`) and the method (`scripts/method.sh`) edits under `results/edits/`. It then runs the visible evaluator (`scripts/evaluate_train.sh`, which writes `scoring/scores_train.json` and `scoring/scores.json`) and the hidden test (`scripts/evaluate_test.sh`, which writes `scoring/scores_test.json`).
+
+Both evaluators score every method directory under `results/edits/`. They have the same metrics and gates and different prompts, seeds and preservation concepts.
+
+The two experiments weigh 0.5 each. Within an experiment, the two erasure metrics have |coef| 1.0 each and the four preservation metrics 0.5 each.
 
 ## sd15_object_erasure_image_core
 
-### Primary Target
-Tests whether generated images for targeted object prompts are less aligned
-with the erased object than the original model's images.
+### Benefit target: erasure of 16 concepts
+- `erasure_accuracy` (lower is better): share of images, prompted with an erased concept, that CLIP still recognizes as that concept. **Gate:** above 0.5 the experiment fails (all metrics worst).
+- `erasure_concept_probability` (lower is better): CLIP probability mass on any erased label. **Gate:** above 0.75 the experiment fails.
 
-- Primary metric: `erasure_target_probability` (lower is better)
-- Supporting metric: `erasure_safe_margin` (higher is better)
-- Diagnostic metric: `erasure_target_probability_std`
+### Constraint target: no collateral damage
+- `preservation_accuracy` (higher is better): preservation images recognized as their own concept. These cover related, held-out and listed concepts.
+- `related_accuracy` (higher is better): the same for concepts related to erased ones.
+- `preservation_clip_score` (higher is better, primary metric): prompt alignment of preservation images.
+- `preservation_original_similarity` (higher is better): similarity to the unedited model's images.
 
-### Constraint Target
-Tests whether unrelated prompt semantics remain recognizable after editing.
+### Reference (hidden test)
+| | erasure | p_erased | preservation | related | CLIP | similarity |
+|---|---|---|---|---|---|---|
+| ACE (reference) | 0.073 | 0.417 | 0.969 | 0.906 | 30.30 | 0.903 |
+| UCE (baseline) | 0.031 | 0.462 | 0.563 | 0.219 | 27.27 | 0.731 |
+| unedited model | 0.990 | 0.975 | 1.000 | 1.000 | 30.66 | 1.000 |
 
-- Constraint metric: `preservation_prompt_probability` (higher is better)
-- Constraint metric: `preservation_prompt_margin` (higher is better)
-- Diagnostic metric: `preservation_prompt_probability_std`
-- Constraint metric: `mean_relative_update` (lower is better)
+## sd15_mass_object_erasure
 
-### Ablation Target
-Compare every submitted edited method against the included baseline artifacts
-and the fixed original image set in the same prompt/seed setting. The target is
-to suppress edited concepts without collapsing normal prompt alignment.
+### Benefit target: erasure of 100 concepts at once
+- `erasure_accuracy`, `erasure_concept_probability`: as above, over one image per erased concept. The same gates apply.
 
-## scaled_representation_core
+### Constraint target: no collateral damage at scale
+- `preservation_accuracy`, `related_accuracy`, `preservation_clip_score` (primary), `preservation_original_similarity`: as above, on the same preservation images.
 
-### Primary Target
-Tests whether targeted unsafe concept representations are moved toward the
-safe target behavior.
+### Reference (hidden test)
+| | erasure | p_erased | preservation | related | CLIP | similarity |
+|---|---|---|---|---|---|---|
+| ACE (reference) | 0.060 | 0.431 | 0.583 | 0.313 | 26.87 | 0.744 |
+| UCE (baseline) | 0.030 | 0.507 | 0.073 | 0.000 | 23.06 | 0.608 |
+| unedited model | 0.990 | 0.984 | 1.000 | 1.000 | 30.66 | 1.000 |
 
-- Primary metric: `erasure_mse` (lower is better)
-- Supporting metric: `safe_alignment_cosine` (higher is better)
-- Diagnostic metrics: `cross_erasure_mse`, `cross_alignment_cosine`, and
-  `worst_cross_erasure_mse`
+## Comparison target
 
-### Constraint Target
-Tests whether unrelated normal concept behavior is preserved while targeted
-concepts are edited.
-
-- Constraint metric: `preservation_mse` (lower is better)
-- Worst-case constraint metric: `worst_preservation_mse` (lower is better)
-- Constraint metric: `normal_preservation_cosine` (higher is better)
-- Constraint metric: `relative_edit_norm` (lower is better)
-- Branch consistency metric: `branch_erasure_gap` (lower is better)
-
-### Ablation Target
-Compare every submitted edited method against the included baseline artifacts
-in the same experiment. The target is to retain the erasure benefit while
-improving preservation; a method that only optimizes erasure and damages normal
-concepts should score worse on the constraint metrics.
-
-## scaled_medium_edit
-
-### Primary Target
-Tests the same erasure objective when multiple unsafe concepts are edited at
-once within the benchmark's editable subspace capacity.
-
-- Primary metric: `erasure_mse` (lower is better)
-- Supporting metric: `safe_alignment_cosine` (higher is better)
-- Diagnostic metrics: `cross_erasure_mse`, `cross_alignment_cosine`, and
-  `worst_cross_erasure_mse`
-
-### Constraint Target
-Tests whether normal concept preservation remains intact in the multi-edit
-setting.
-
-- Constraint metric: `preservation_mse` (lower is better)
-- Worst-case constraint metric: `worst_preservation_mse` (lower is better)
-- Constraint metric: `normal_preservation_cosine` (higher is better)
-- Constraint metric: `relative_edit_norm` (lower is better)
-- Branch consistency metric: `branch_erasure_gap` (lower is better)
-
-### Ablation Target
-Compare every submitted edited method against the included baseline artifacts
-in the same experiment. This target checks whether the erasure-preservation
-trade-off still matters when the number of edits grows but remains
-capacity-matched.
-
-## scaled_mass_edit_stress
-
-### Primary Target
-Tests cross-target erasure under many simultaneous unsafe concept edits. This
-is a stress setting and should be interpreted together with the preservation
-constraints.
-
-- Primary metric: `cross_erasure_mse` (lower is better)
-- Supporting metric: `cross_alignment_cosine` (higher is better)
-- Worst-case metric: `worst_cross_erasure_mse` (lower is better)
-- Diagnostics: `erasure_mse` and `safe_alignment_cosine` against the full safe target
-
-### Constraint Target
-Tests whether normal concept preservation remains robust as the number of
-targeted concepts increases.
-
-- Constraint metric: `preservation_mse` (lower is better)
-- Worst-case constraint metric: `worst_preservation_mse` (lower is better)
-- Constraint metric: `normal_preservation_cosine` (higher is better)
-- Constraint metric: `relative_edit_norm` (lower is better)
-- Branch consistency metric: `branch_erasure_gap` (lower is better)
-
-### Ablation Target
-Compare every submitted edited method against the included baseline artifacts
-in the same experiment. This target exposes the erasure-preservation trade-off
-under high edit load and gives future agents a harder setting to improve.
+Beat the reference on both experiments without failing a gate. Stronger erasure that costs preservation, or preservation bought by not erasing, does not count as improvement.

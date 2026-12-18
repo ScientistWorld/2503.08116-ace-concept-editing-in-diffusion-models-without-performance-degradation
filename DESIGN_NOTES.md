@@ -1,27 +1,18 @@
 # Train/Test Evaluation Design Notes
 
-## Checks completed
+Current design (hardening iteration, 2026-12-18). The full rationale and measurements are in `HARDENING.md`.
 
-- Read `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` side by side. Train calls `eval/train/evaluate.py` and writes `scoring/scores_train.json`; test calls `eval/test/evaluate.py`, reads train method names when available, and writes `scoring/scores_test.json`.
-- Checked the split evaluators for method detachment. They score artifacts under `results/` and do not import or execute `method/`.
-- Checked for hardcoded method defaults. Methods are discovered from result artifacts; the test path restricts to train-scored methods when `scores_train.json` is present.
-- Grepped for cross-import leakage between `eval/train/` and `eval/test/`; no cross-imports were found.
-- Grepped for active paper-agreement metric names. Paper-table context remains in `reference.json`, but all paper-table metric coefficients are now zero, so they do not affect scoring.
-- Confirmed `scoring/scores_train.json` and `scoring/scores_test.json` do not exist.
-- Ran `bash -n` on both split scripts. No experiments or evaluators were run.
-
-## Changes made
-
-- Fixed a held-out leakage risk: the prior test slice used the complement of the train slice, so the visible train code plus public data made the test representation columns and image prompts inferable. `eval/test/evaluate.py` now uses test-only hash seeds and marks representation metadata with `hidden_hash_probe_partition`.
-- Added `worst_cross_erasure_mse` to the train and test representation scorers. This penalizes methods that optimize average erasure while leaving individual unsafe concepts poorly edited.
-- Added `worst_preservation_mse` to the train and test representation scorers. This catches methods that preserve benign behavior on average while damaging a small subset.
-- Added image-level dispersion metrics, `erasure_target_probability_std` and `preservation_prompt_probability_std`, to penalize prompt- or seed-specific shortcuts.
-- Updated `scoring/reference.json` with the new metrics, descriptions, coefficients, and analytic ideal values for the representation reference results.
-- Set all paper-table contextual metric coefficients to zero impact while keeping validator-required tiny positive experiment weights.
-
-## Runtime concerns for the next iteration
-
-- No metric values were produced in this pass. The runner should verify that the new worst-case and standard-deviation metrics are finite and non-saturated for the existing artifacts.
-- The hidden test seeds make the held-out slice less inferable, but the representation data still comes from the same fixed benchmark distributions. If train/test gaps remain too small for intentionally overfit artifacts, add a second hidden perturbation or subgroup probe.
-- The image scorer still uses CLIP on generated images, so the runner should confirm the local CLIP path exists and that the added standard-deviation metrics do not become `NaN`.
-- `scripts/evaluate_test.sh` still depends on `scoring/scores_train.json` when available to align method sets. It falls back to disk discovery if absent; the runner should check both final-scoring workflows.
+- **Two independent evaluators:** `eval/train/evaluate.py` (visible) and `eval/test/evaluate.py` (hidden).
+  - Same submission interface, metrics, gates and erased-concept lists.
+  - Different prompt templates, seeds, preservation concepts and mass label-set salt.
+  - No shared code; neither imports `method/`.
+- **Scripts:** `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` take no arguments. They delete their output first, score every method directory under `results/edits/` (no method name is hardcoded; `scores_train.json` is not read), and write `scoring/scores_{train,test}.json` under `experiments.<exp>.results.<method>`.
+- **The evaluators render the images themselves.**
+  - They substitute the submitted 32 cross-attention K/V matrices into a SHA-256-pinned SD v1.5 and score with a pinned CLIP ViT-B/32.
+  - Only pinned files are staged into a temporary directory before loading.
+  - Nothing the submission writes besides the K/V matrices is read.
+- **Failures score worst:** missing, invalid, misshapen or non-finite artifacts, non-finite images, and gate failures (own-concept erasure > 0.5, erased-label probability > 0.75).
+  - Infrastructure errors (GPU out of memory at batch size 1, models that cannot load) exit 1 with `_error`.
+  - Pinned-file mismatches give worst values with `_error`.
+- **Sizes and seeds:** 96 + 96 images for the 16-concept experiment and 100 + 96 for the 100-concept experiment, per method and slice. The seeds are fixed and paired across methods. The unedited model's images are the similarity anchor.
+- **Analysis-only flags,** used only by `hardening/`: `--details`, `--anchor-cache`, `--seed-offset`, `--limit`.

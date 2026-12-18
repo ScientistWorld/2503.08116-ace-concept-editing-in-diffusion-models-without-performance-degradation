@@ -4,6 +4,23 @@
 
 ## Progress Log
 
+### [2026-12-18] - core_claim_plus (hardening iteration)
+- The gym was rebuilt into a hidden-test benchmark; see `HARDENING.md`.
+- **Evaluators:** the evaluator renders images itself from the submitted SD v1.5 cross-attention K/V edits.
+  - Models are SHA-256 pinned, and prompts, seeds and preservation concepts are hidden.
+  - Worst values for invalid or failed runs; gates on own-concept erasure (0.5) and erased-label probability (0.75).
+  - Two experiments: 16 concepts and 100 concepts.
+- **Reference ACE restored to the official ACE-zero computation:**
+  - token pairs from the final word token through padding;
+  - T0 over all 77 positions;
+  - null dim 500 and the paper's cross projection;
+  - the official lamda/lamb regularization per edited prompt.
+- **Hidden-test results** (job `78b16035-572`): ACE erasure 0.07 / 0.06 with preservation 0.97 / 0.58 (16 / 100 concepts), vs UCE 0.03 / 0.03 with 0.56 / 0.07.
+  - UCE ranks −4.9 (bootstrap CI excludes 0; reference seed-noise sd 1.1).
+  - The direction of the paper's claim, including its growth with the number of concepts, is reproduced.
+  - Every redteam shortcut is closed or scores below the reference.
+  - A better variant exists: +1.6, CI excludes 0.
+
 ### [2026-06-06 23:48] - core_claim_plus
 - CPU validation job `08dd6087-32d` completed with exit code 0.
 - The job exercised the generalized representation evaluator, image scorer,

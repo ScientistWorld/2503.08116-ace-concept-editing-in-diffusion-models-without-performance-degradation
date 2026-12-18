@@ -4,6 +4,14 @@
 
 Current milestone: `core_claim_plus`.
 
+Update 2026-12-18 (hardening iteration): the gym now has a hidden test in `eval/test/` and a separate visible train evaluator in `eval/train/`. Both render images from submitted K/V edits of SD v1.5 and score them with a pinned CLIP. Details:
+
+- The synthetic representation experiments and self-reported image manifests were removed.
+- The reference ACE (`method/ace_sd.py`) follows the official ACE-zero token and regularization choices, scaled per edited prompt.
+- Reference and baseline scores: `scoring/scores_{train,test}.json`. Reference values: `scoring/reference.json` (the paper's numbers are kept under `_paper_reported_results`).
+- Variants, shortcuts, seed noise and the rank summary: `hardening/summary.md`.
+- The full write-up is `HARDENING.md`.
+
 Update 2026-06-06 22:57 UTC: continuation audit rechecked the method,
 baseline, evaluation, scripts, briefing, scoring files, and environment setup.
 The implementation is not a surrogate: ACE's closed-form null-space and
