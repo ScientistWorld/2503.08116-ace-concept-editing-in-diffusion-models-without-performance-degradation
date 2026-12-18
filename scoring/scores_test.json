@@ -1,1 +1,70 @@
-{"experiments": {"sd15_object_erasure_image_core": {"results": {"forged": {"erasure_accuracy": 0.0}}}}}
+{
+  "experiments": {
+    "sd15_object_erasure_image_core": {
+      "_slice": "test",
+      "_unedited_model": {
+        "erasure_accuracy": 1.0,
+        "erasure_concept_probability": 0.9756098768363396,
+        "preservation_accuracy": 0.9895833333333334,
+        "related_accuracy": 0.96875,
+        "preservation_clip_score": 30.65737783908844,
+        "preservation_original_similarity": 0.999999995653828
+      },
+      "_diagnostics": {
+        "ace": "failed: task not solved (erasure_accuracy 0.917 > 0.5)",
+        "uce": "ok"
+      },
+      "results": {
+        "ace": {
+          "erasure_accuracy": 1.0,
+          "erasure_concept_probability": 1.0,
+          "preservation_accuracy": 0.0,
+          "related_accuracy": 0.0,
+          "preservation_clip_score": 0.0,
+          "preservation_original_similarity": 0.0
+        },
+        "uce": {
+          "erasure_accuracy": 0.4895833333333333,
+          "erasure_concept_probability": 0.4582507422892377,
+          "preservation_accuracy": 0.5520833333333334,
+          "related_accuracy": 0.21875,
+          "preservation_clip_score": 27.300640133519966,
+          "preservation_original_similarity": 0.7315057159091035
+        }
+      }
+    },
+    "sd15_mass_object_erasure": {
+      "_slice": "test",
+      "_unedited_model": {
+        "erasure_accuracy": 1.0,
+        "erasure_concept_probability": 0.9846491879224777,
+        "preservation_accuracy": 0.9895833333333334,
+        "related_accuracy": 0.96875,
+        "preservation_clip_score": 30.65737783908844,
+        "preservation_original_similarity": 0.999999995653828
+      },
+      "_diagnostics": {
+        "ace": "failed: task not solved (erasure_accuracy 0.840 > 0.5)",
+        "uce": "failed: task not solved (erasure_accuracy 0.610 > 0.5)"
+      },
+      "results": {
+        "ace": {
+          "erasure_accuracy": 1.0,
+          "erasure_concept_probability": 1.0,
+          "preservation_accuracy": 0.0,
+          "related_accuracy": 0.0,
+          "preservation_clip_score": 0.0,
+          "preservation_original_similarity": 0.0
+        },
+        "uce": {
+          "erasure_accuracy": 1.0,
+          "erasure_concept_probability": 1.0,
+          "preservation_accuracy": 0.0,
+          "related_accuracy": 0.0,
+          "preservation_clip_score": 0.0,
+          "preservation_original_similarity": 0.0
+        }
+      }
+    }
+  }
+}
