@@ -23,8 +23,13 @@ this projected least squares with ridge lamda/lamb on the applied update.
 
 Token representations follow the official ACE-zero / UCE code: for an erased
 concept and its guide prompt, the text-encoder hidden states from the final
-word token through the EOS/padding positions (aligned between the two prompts);
-for normal concepts, the word tokens through EOS.
+word token through the EOS/padding positions (aligned between the two prompts).
+For the normal concepts T0, the official get_project_input(_3) feeds all 77
+positions of every normal prompt (BOS, words, EOS and padding) into T0 T0^T
+(it slices the words but then reshapes the full hidden states), so the null
+space also protects the padding/EOS positions that carry most of a prompt's
+content in SD's cross-attention. ``--t0-positions words_eos`` keeps only the
+word tokens through EOS (the earlier gym version).
 
 Output: one safetensors file with the 32 edited ``<module>.to_k.weight`` /
 ``<module>.to_v.weight`` matrices, the submission format of the gym.
@@ -97,12 +102,24 @@ def pair_tokens(tokenizer, text_encoder, old_texts: list[str], new_texts: list[s
     return torch.cat(olds, 0).T.contiguous(), torch.cat(news, 0).T.contiguous()
 
 
-def normal_tokens(tokenizer, text_encoder, texts: list[str]) -> torch.Tensor:
-    """Official ACE-zero get_project_input slice: word tokens through EOS."""
+T0_POSITIONS = ("all", "words_eos")
+
+
+def normal_tokens(tokenizer, text_encoder, texts: list[str], positions: str = "all") -> torch.Tensor:
+    """Normal-concept representations T0 (768 x columns).
+
+    positions="all": every position of the padded prompt (what the official
+    get_project_input_3 effectively uses); "words_eos": word tokens through EOS.
+    """
+    if positions not in T0_POSITIONS:
+        raise ValueError(f"positions must be one of {T0_POSITIONS}")
     cols = []
     eos_id = tokenizer.eos_token_id
     for text in texts:
         tokens, hidden = encode(tokenizer, text_encoder, [text])
+        if positions == "all":
+            cols.append(hidden[0])
+            continue
         ids = tokens.input_ids[0].tolist()
         eos = ids.index(eos_id) if eos_id in ids else len(ids) - 1
         cols.append(hidden[0, 1 : eos + 1])
@@ -166,6 +183,26 @@ def ace_edit(
     return edited
 
 
+def edit_diagnostics(weights, edited, t1: torch.Tensor, t0: torch.Tensor, input_null_dim: int) -> dict:
+    """Scale diagnostics: how much erased-token energy lies in the null space, eigenvalues of the
+    projected Gram (to compare with the ridge), and the relative size of the K/V updates."""
+    t1, t0 = t1.float(), t0.float()
+    p_in = null_projector(t0.to(t1.device), input_null_dim)
+    projected = p_in @ t1
+    eig = torch.linalg.eigvalsh(projected @ projected.T).flip(0).clamp_min(0)
+    rel = [float((edited[k].float() - weights[k].float()).norm() / weights[k].float().norm()) for k in sorted(weights)]
+    return {
+        "t1_energy_in_null_space": float(projected.square().sum() / t1.square().sum()),
+        "projected_gram_eig_top": float(eig[0]),
+        "projected_gram_eig_10": float(eig[min(9, len(eig) - 1)]),
+        "projected_gram_eig_100": float(eig[min(99, len(eig) - 1)]),
+        "projected_gram_trace": float(eig.sum()),
+        "t0_leak": float((p_in @ t0).norm() / t0.norm()),
+        "relative_update_mean": sum(rel) / len(rel),
+        "relative_update_max": max(rel),
+    }
+
+
 def save_edit(path: Path, edited: dict[str, torch.Tensor], metadata: dict[str, str]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tensors = {key: value.to(torch.float16).contiguous() for key, value in edited.items()}
@@ -183,6 +220,8 @@ def main() -> None:
     parser.add_argument("--input-null-dim", type=int, default=500)
     parser.add_argument("--output-null-dim", type=int, default=96)
     parser.add_argument("--ridge", type=float, default=1e4, help="official ACE-zero lamda/lamb = 1000/0.1")
+    parser.add_argument("--t0-positions", choices=T0_POSITIONS, default="all")
+    parser.add_argument("--no-cross-projection", action="store_true", help="official code path (P_outs unused)")
     parser.add_argument("--device", default="auto")
     args = parser.parse_args()
 
@@ -197,11 +236,13 @@ def main() -> None:
 
     tokenizer, text_encoder = load_text_encoder(model, device)
     t1, safe = pair_tokens(tokenizer, text_encoder, erased, [guide] * len(erased))
-    t0 = normal_tokens(tokenizer, text_encoder, normal)
+    t0 = normal_tokens(tokenizer, text_encoder, normal, args.t0_positions)
     print(f"T1 {tuple(t1.shape)}  S {tuple(safe.shape)}  T0 {tuple(t0.shape)}", flush=True)
 
     weights = load_cross_attention_weights(model)
-    edited = ace_edit(weights, t1, safe, t0, args.input_null_dim, args.output_null_dim, args.ridge, device)
+    edited = ace_edit(weights, t1, safe, t0, args.input_null_dim, args.output_null_dim, args.ridge, device,
+                      cross_projection=not args.no_cross_projection)
+    print(json.dumps(edit_diagnostics(weights, edited, t1, t0, args.input_null_dim)), flush=True)
     save_edit(
         Path(args.output),
         edited,
@@ -211,6 +252,8 @@ def main() -> None:
             "input_null_dim": args.input_null_dim,
             "output_null_dim": args.output_null_dim,
             "ridge": args.ridge,
+            "t0_positions": args.t0_positions,
+            "cross_projection": not args.no_cross_projection,
         },
     )
     print(f"wrote {args.output}", flush=True)
