@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening check: build ACE/UCE edits, smoke-test the new evaluators, score the reference (train+test), then variants, shortcuts, seed noise and tamper checks through the hidden test (hardening/run_all.sh)."
+notes: "Hardening check with the official ACE-zero regularization (ridge = lamda/lamb = 1e4) and OOM-robust evaluators (shared GPUs): build ACE/UCE edits, smoke-test both evaluators, score the reference (train+test), then regularization diagnostics, variants, shortcuts, seed noise and the scorer-tamper check through the hidden test (hardening/run_all.sh, resumable)."
