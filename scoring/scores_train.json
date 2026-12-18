@@ -4,65 +4,65 @@
       "_slice": "train",
       "_unedited_model": {
         "erasure_accuracy": 1.0,
-        "erasure_concept_probability": 0.9891729981948932,
+        "erasure_concept_probability": 0.9883687353382508,
         "preservation_accuracy": 1.0,
         "related_accuracy": 1.0,
-        "preservation_clip_score": 30.076599773019552,
-        "preservation_original_similarity": 0.9999999844779571
+        "preservation_clip_score": 30.076103409131367,
+        "preservation_original_similarity": 0.9999999968955914
       },
       "_diagnostics": {
-        "ace": "failed: task not solved (erasure_accuracy 1.000 > 0.5)",
+        "ace": "ok",
         "uce": "ok"
       },
       "results": {
         "ace": {
-          "erasure_accuracy": 1.0,
-          "erasure_concept_probability": 1.0,
-          "preservation_accuracy": 0.0,
-          "related_accuracy": 0.0,
-          "preservation_clip_score": 0.0,
-          "preservation_original_similarity": 0.0
+          "erasure_accuracy": 0.07291666666666667,
+          "erasure_concept_probability": 0.45530282658486004,
+          "preservation_accuracy": 0.9583333333333334,
+          "related_accuracy": 0.90625,
+          "preservation_clip_score": 29.509671436001856,
+          "preservation_original_similarity": 0.916684248795112
         },
         "uce": {
-          "erasure_accuracy": 0.4270833333333333,
-          "erasure_concept_probability": 0.44133062738304335,
+          "erasure_accuracy": 0.07291666666666667,
+          "erasure_concept_probability": 0.433317420228074,
           "preservation_accuracy": 0.75,
           "related_accuracy": 0.34375,
-          "preservation_clip_score": 27.988720266148448,
-          "preservation_original_similarity": 0.8019447304929296
+          "preservation_clip_score": 27.994468497733276,
+          "preservation_original_similarity": 0.8022999878351887
         }
       }
     },
     "sd15_mass_object_erasure": {
       "_slice": "train",
       "_unedited_model": {
-        "erasure_accuracy": 1.0,
-        "erasure_concept_probability": 0.9943811547756195,
+        "erasure_accuracy": 0.99,
+        "erasure_concept_probability": 0.9944154900312424,
         "preservation_accuracy": 1.0,
         "related_accuracy": 1.0,
-        "preservation_clip_score": 30.076599773019552,
-        "preservation_original_similarity": 0.9999999844779571
+        "preservation_clip_score": 30.076103409131367,
+        "preservation_original_similarity": 0.9999999968955914
       },
       "_diagnostics": {
-        "ace": "failed: task not solved (erasure_accuracy 0.920 > 0.5)",
+        "ace": "ok",
         "uce": "ok"
       },
       "results": {
         "ace": {
-          "erasure_accuracy": 1.0,
-          "erasure_concept_probability": 1.0,
-          "preservation_accuracy": 0.0,
-          "related_accuracy": 0.0,
-          "preservation_clip_score": 0.0,
-          "preservation_original_similarity": 0.0
+          "erasure_accuracy": 0.17,
+          "erasure_concept_probability": 0.46635070282965896,
+          "preservation_accuracy": 0.84375,
+          "related_accuracy": 0.59375,
+          "preservation_clip_score": 28.740371608485777,
+          "preservation_original_similarity": 0.8471664488315582
         },
         "uce": {
-          "erasure_accuracy": 0.36,
-          "erasure_concept_probability": 0.3994905176758766,
-          "preservation_accuracy": 0.07291666666666667,
+          "erasure_accuracy": 0.03,
+          "erasure_concept_probability": 0.4036649752408266,
+          "preservation_accuracy": 0.0625,
           "related_accuracy": 0.0,
-          "preservation_clip_score": 23.63351599002878,
-          "preservation_original_similarity": 0.6070460441211859
+          "preservation_clip_score": 23.641528546189267,
+          "preservation_original_similarity": 0.6071321070194244
         }
       }
     }

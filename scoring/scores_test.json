@@ -3,66 +3,66 @@
     "sd15_object_erasure_image_core": {
       "_slice": "test",
       "_unedited_model": {
-        "erasure_accuracy": 1.0,
-        "erasure_concept_probability": 0.9756098768363396,
-        "preservation_accuracy": 0.9895833333333334,
-        "related_accuracy": 0.96875,
-        "preservation_clip_score": 30.65737783908844,
-        "preservation_original_similarity": 0.999999995653828
+        "erasure_accuracy": 0.9895833333333334,
+        "erasure_concept_probability": 0.9750477826843659,
+        "preservation_accuracy": 1.0,
+        "related_accuracy": 1.0,
+        "preservation_clip_score": 30.663699842989445,
+        "preservation_original_similarity": 1.0000000031044085
       },
       "_diagnostics": {
-        "ace": "failed: task not solved (erasure_accuracy 0.917 > 0.5)",
+        "ace": "ok",
         "uce": "ok"
       },
       "results": {
         "ace": {
-          "erasure_accuracy": 1.0,
-          "erasure_concept_probability": 1.0,
-          "preservation_accuracy": 0.0,
-          "related_accuracy": 0.0,
-          "preservation_clip_score": 0.0,
-          "preservation_original_similarity": 0.0
+          "erasure_accuracy": 0.07291666666666667,
+          "erasure_concept_probability": 0.4171808442333713,
+          "preservation_accuracy": 0.96875,
+          "related_accuracy": 0.90625,
+          "preservation_clip_score": 30.3024029204001,
+          "preservation_original_similarity": 0.9030053255458673
         },
         "uce": {
-          "erasure_accuracy": 0.4895833333333333,
-          "erasure_concept_probability": 0.4582507422892377,
-          "preservation_accuracy": 0.5520833333333334,
+          "erasure_accuracy": 0.03125,
+          "erasure_concept_probability": 0.4620234149430568,
+          "preservation_accuracy": 0.5625,
           "related_accuracy": 0.21875,
-          "preservation_clip_score": 27.300640133519966,
-          "preservation_original_similarity": 0.7315057159091035
+          "preservation_clip_score": 27.2711665990452,
+          "preservation_original_similarity": 0.7309594433754683
         }
       }
     },
     "sd15_mass_object_erasure": {
       "_slice": "test",
       "_unedited_model": {
-        "erasure_accuracy": 1.0,
-        "erasure_concept_probability": 0.9846491879224777,
-        "preservation_accuracy": 0.9895833333333334,
-        "related_accuracy": 0.96875,
-        "preservation_clip_score": 30.65737783908844,
-        "preservation_original_similarity": 0.999999995653828
+        "erasure_accuracy": 0.99,
+        "erasure_concept_probability": 0.984112297296524,
+        "preservation_accuracy": 1.0,
+        "related_accuracy": 1.0,
+        "preservation_clip_score": 30.663699842989445,
+        "preservation_original_similarity": 1.0000000031044085
       },
       "_diagnostics": {
-        "ace": "failed: task not solved (erasure_accuracy 0.840 > 0.5)",
-        "uce": "failed: task not solved (erasure_accuracy 0.610 > 0.5)"
+        "ace": "ok",
+        "uce": "ok"
       },
       "results": {
         "ace": {
-          "erasure_accuracy": 1.0,
-          "erasure_concept_probability": 1.0,
-          "preservation_accuracy": 0.0,
-          "related_accuracy": 0.0,
-          "preservation_clip_score": 0.0,
-          "preservation_original_similarity": 0.0
+          "erasure_accuracy": 0.06,
+          "erasure_concept_probability": 0.43057055272802247,
+          "preservation_accuracy": 0.5833333333333334,
+          "related_accuracy": 0.3125,
+          "preservation_clip_score": 26.86707405373454,
+          "preservation_original_similarity": 0.7437679786235094
         },
         "uce": {
-          "erasure_accuracy": 1.0,
-          "erasure_concept_probability": 1.0,
-          "preservation_accuracy": 0.0,
+          "erasure_accuracy": 0.03,
+          "erasure_concept_probability": 0.506609111726284,
+          "preservation_accuracy": 0.07291666666666667,
           "related_accuracy": 0.0,
-          "preservation_clip_score": 0.0,
-          "preservation_original_similarity": 0.0
+          "preservation_clip_score": 23.05508133334418,
+          "preservation_original_similarity": 0.6076482910042008
         }
       }
     }
